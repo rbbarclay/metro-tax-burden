@@ -23,11 +23,16 @@ export function bracketTax(rows, taxable) {
   return tax;
 }
 
-/** Personal exemption, or zero above the table's income limit if it has one. */
+/**
+ * Personal exemption: zero above the table's income limit if it has one, or the
+ * phase-out step for the wage if it has a phase-out.
+ */
 export function personalExemption(table, wage, status) {
   const fs = table.filing_status[status];
   const limit = fs.personal_exemption_income_limit;
-  return limit && wage > v(limit) ? 0 : v(fs.personal_exemption);
+  if (limit && wage > v(limit)) return 0;
+  const step = fs.personal_exemption_phaseout && v(fs.personal_exemption_phaseout).findLast((s) => wage > s.over);
+  return step ? step.value : v(fs.personal_exemption);
 }
 
 /** Wage minus the standard deduction and personal exemption, never below zero. */

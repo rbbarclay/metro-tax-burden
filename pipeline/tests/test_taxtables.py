@@ -51,6 +51,18 @@ def test_prior_year_values_and_exemption_limit_are_allowed():
     assert taxtables.check_table("t", mutated(change)) == []
 
 
+PHASEOUT = {"value": [{"over": 100000, "value": 1600}, {"over": 125000, "value": 0}],
+            "tier": "observed", "method": "xx_2026"}
+
+
+def test_exemption_phaseout_is_allowed():
+    assert taxtables.check_table("t", mutated(lambda t: single(t).update(personal_exemption_phaseout=PHASEOUT))) == []
+
+
+def phaseout_with(*rows):
+    return lambda t: single(t).update(personal_exemption_phaseout={**PHASEOUT, "value": list(rows)})
+
+
 def test_rows_with_published_bases_pass():
     t = mutated(lambda t: [r.update(base=b) for r, b in zip(single(t)["brackets"]["value"], [0, 200])])
     assert taxtables.check_table("t", t) == []
@@ -85,6 +97,13 @@ def test_no_income_tax_is_an_empty_bracket_list():
      "personal_exemption_income_limit: value must be a non-negative number"),
     (lambda t: single(t).update(personal_exemption_credit={"value": 110, "tier": "observed"}),
      "personal_exemption_credit"),
+    (phaseout_with(), "value must be a non-empty list"),
+    (phaseout_with({"over": 100000}), "must have exactly over, value"),
+    (phaseout_with({"over": 100000, "value": -1}), "non-negative numbers"),
+    (phaseout_with({"over": 100000, "value": 800}, {"over": 90000, "value": 0}), "thresholds must increase"),
+    (phaseout_with({"over": 100000, "value": 800}, {"over": 125000, "value": 1600}), "values must not rise"),
+    (lambda t: single(t).update(personal_exemption_phaseout=PHASEOUT, personal_exemption_income_limit=
+                                {"value": 250000, "tier": "observed", "method": "xx_2026"}), "not both"),
 ])
 def test_invalid_tables_are_rejected(change, message):
     errors = taxtables.check_table("t", mutated(change))

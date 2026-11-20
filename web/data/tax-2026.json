@@ -813,6 +813,236 @@
     "tax_year": 2026
    }
   },
+  "state:MD": {
+   "income_tax": {
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "md_10_105",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.02
+        },
+        {
+         "over": 1000,
+         "rate": 0.03
+        },
+        {
+         "over": 2000,
+         "rate": 0.04
+        },
+        {
+         "over": 3000,
+         "rate": 0.0475
+        },
+        {
+         "over": 150000,
+         "rate": 0.05
+        },
+        {
+         "over": 175000,
+         "rate": 0.0525
+        },
+        {
+         "over": 225000,
+         "rate": 0.055
+        },
+        {
+         "over": 300000,
+         "rate": 0.0575
+        },
+        {
+         "over": 600000,
+         "rate": 0.0625
+        },
+        {
+         "over": 1200000,
+         "rate": 0.065
+        }
+       ]
+      },
+      "personal_exemption": {
+       "method": "md_10_211",
+       "tier": "observed",
+       "value": 6400
+      },
+      "personal_exemption_phaseout": {
+       "method": "md_10_211",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 150000,
+         "value": 3200
+        },
+        {
+         "over": 175000,
+         "value": 1600
+        },
+        {
+         "over": 200000,
+         "value": 0
+        }
+       ]
+      },
+      "standard_deduction": {
+       "method": "md_std_2025_joint",
+       "tier": "observed",
+       "value": 6700,
+       "year": 2025
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "md_10_105",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.02
+        },
+        {
+         "over": 1000,
+         "rate": 0.03
+        },
+        {
+         "over": 2000,
+         "rate": 0.04
+        },
+        {
+         "over": 3000,
+         "rate": 0.0475
+        },
+        {
+         "over": 100000,
+         "rate": 0.05
+        },
+        {
+         "over": 125000,
+         "rate": 0.0525
+        },
+        {
+         "over": 150000,
+         "rate": 0.055
+        },
+        {
+         "over": 250000,
+         "rate": 0.0575
+        },
+        {
+         "over": 500000,
+         "rate": 0.0625
+        },
+        {
+         "over": 1000000,
+         "rate": 0.065
+        }
+       ]
+      },
+      "personal_exemption": {
+       "method": "md_10_211",
+       "tier": "observed",
+       "value": 3200
+      },
+      "personal_exemption_phaseout": {
+       "method": "md_10_211",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 100000,
+         "value": 1600
+        },
+        {
+         "over": 125000,
+         "value": 800
+        },
+        {
+         "over": 150000,
+         "value": 0
+        }
+       ]
+      },
+      "standard_deduction": {
+       "method": "md_std_2026_single",
+       "tier": "observed",
+       "value": 3400
+      }
+     }
+    },
+    "jurisdiction": "state:MD",
+    "kind": "income_tax",
+    "methods": {
+     "md_10_105": {
+      "as_of": "2025-12-22",
+      "description": "Graduated rates from 2% to 6.5% (Tax-General § 10-105(a)), including the 6.25% and 6.5% brackets in effect for tax years after 2024.",
+      "inputs": [
+       {
+        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "source": "Maryland General Assembly",
+        "title": "Tax-General § 10-105",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-105&enactments=false"
+       },
+       {
+        "license": "State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); reuse terms UNVERIFIED",
+        "source": "Comptroller of Maryland",
+        "title": "Tax Alert, Changes to Standard and Itemized Deductions and to State and Local Income Tax Rates from the 2025 Legislative Session",
+        "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/alerts/tax-alert-changes-to-standard-and-itemized-deductions-and-to-state-and-local-income-tax-rates-from-the-2025-legislative-session.pdf"
+       }
+      ]
+     },
+     "md_10_211": {
+      "as_of": "2025-12",
+      "description": "$3,200 exemption for the taxpayer and for a spouse on a joint return, stepping down to half, a quarter, then zero as federal AGI rises (Tax-General § 10-211).",
+      "inputs": [
+       {
+        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "source": "Maryland General Assembly",
+        "title": "Tax-General § 10-211",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-211&enactments=false"
+       },
+       {
+        "license": "State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); reuse terms UNVERIFIED",
+        "source": "Comptroller of Maryland",
+        "title": "2026 Maryland Employer Withholding Guide",
+        "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/withholding/2026/withholding-guide.pdf"
+       }
+      ]
+     },
+     "md_std_2025_joint": {
+      "as_of": "2025-12-22",
+      "description": "Joint standard deduction of $6,700 for 2025 (Tax-General § 10-217(b)(3)). Used for 2026 until the Comptroller publishes the indexed 2026 joint amount.",
+      "inputs": [
+       {
+        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "source": "Maryland General Assembly",
+        "title": "Tax-General § 10-217",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-217&enactments=false"
+       },
+       {
+        "license": "State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); reuse terms UNVERIFIED",
+        "source": "Comptroller of Maryland",
+        "title": "Tax Alert, Changes to Standard and Itemized Deductions and to State and Local Income Tax Rates from the 2025 Legislative Session",
+        "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/alerts/tax-alert-changes-to-standard-and-itemized-deductions-and-to-state-and-local-income-tax-rates-from-the-2025-legislative-session.pdf"
+       }
+      ]
+     },
+     "md_std_2026_single": {
+      "as_of": "2025-12",
+      "description": "Single standard deduction for 2026, $3,400, the $3,350 base indexed under Tax-General § 10-217(c), as given in the Comptroller's 2026 withholding guide.",
+      "inputs": [
+       {
+        "license": "State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); reuse terms UNVERIFIED",
+        "source": "Comptroller of Maryland",
+        "title": "2026 Maryland Employer Withholding Guide",
+        "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/withholding/2026/withholding-guide.pdf"
+       }
+      ]
+     }
+    },
+    "tax_year": 2026
+   }
+  },
   "state:MO": {
    "income_tax": {
     "filing_status": {

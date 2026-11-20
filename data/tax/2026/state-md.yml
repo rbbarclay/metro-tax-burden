@@ -1,0 +1,91 @@
+# Maryland state income tax, tax year 2026. County income taxes are separate (M5); the 2% tax on net
+# capital gains over $350,000 FAGI is not a wage tax.
+# Rates: Tax-General § 10-105(a)(1) (single) and (a)(2) (joint), with the 6.25% and 6.5% brackets added by
+#   the Budget Reconciliation and Financing Act of 2025 (HB 352, Ch. 604) "for tax years beginning after
+#   December 31, 2024" (Comptroller tax alert, Dec. 22, 2025, Section III). The statute bands are
+#   "$1 through $1,000", "$1,001 through $2,000" and so on; below they are written as thresholds.
+# Standard deduction: § 10-217(b): $3,350 single, $6,700 joint, for 2025 (tax alert, Section IV.A); from 2026
+#   indexed under § 10-217(c), increase rounded down to a multiple of $50.
+#   - Single, 2026: $3,400. Comptroller 2026 Employer Withholding Guide (revised Dec. 2025), p. 2: "For the
+#     purpose of the percentage method calculation the Standard Deduction is $3,400." The guide gives no
+#     indexed joint amount.
+#   - Joint: the 2025 figure, $6,700, until the 2026 joint amount is published (plan 13.12).
+# Exemption: § 10-211(b)(1): $3,200 per exemption (taxpayer and spouse); not indexed (also $3,200 in the 2026
+#   withholding guide). § 10-211(c) phase-out by federal AGI, per exemption: single over $100,000 to
+#   $125,000, $1,600; over $125,000 to $150,000, $800; over $150,000, $0. Joint over $150,000 to $175,000,
+#   $1,600; over $175,000 to $200,000, $800; over $200,000, $0. Joint rows below are for two exemptions.
+kind: income_tax
+jurisdiction: state:MD
+tax_year: 2026
+methods:
+  md_10_105:
+    description: Graduated rates from 2% to 6.5% (Tax-General § 10-105(a)), including the 6.25% and 6.5% brackets in effect for tax years after 2024.
+    as_of: "2025-12-22"
+    inputs:
+      - source: Maryland General Assembly
+        title: Tax-General § 10-105
+        url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-105&enactments=false
+        license: State statute (public law); site reuse terms UNVERIFIED
+      - source: Comptroller of Maryland
+        title: Tax Alert, Changes to Standard and Itemized Deductions and to State and Local Income Tax Rates from the 2025 Legislative Session
+        url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/alerts/tax-alert-changes-to-standard-and-itemized-deductions-and-to-state-and-local-income-tax-rates-from-the-2025-legislative-session.pdf
+        license: State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); reuse terms UNVERIFIED
+  md_std_2026_single:
+    description: Single standard deduction for 2026, $3,400, the $3,350 base indexed under Tax-General § 10-217(c), as given in the Comptroller's 2026 withholding guide.
+    as_of: "2025-12"
+    inputs:
+      - source: Comptroller of Maryland
+        title: 2026 Maryland Employer Withholding Guide
+        url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/withholding/2026/withholding-guide.pdf
+        license: State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); reuse terms UNVERIFIED
+  md_std_2025_joint:
+    description: Joint standard deduction of $6,700 for 2025 (Tax-General § 10-217(b)(3)). Used for 2026 until the Comptroller publishes the indexed 2026 joint amount.
+    as_of: "2025-12-22"
+    inputs:
+      - source: Maryland General Assembly
+        title: Tax-General § 10-217
+        url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-217&enactments=false
+        license: State statute (public law); site reuse terms UNVERIFIED
+      - source: Comptroller of Maryland
+        title: Tax Alert, Changes to Standard and Itemized Deductions and to State and Local Income Tax Rates from the 2025 Legislative Session
+        url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/alerts/tax-alert-changes-to-standard-and-itemized-deductions-and-to-state-and-local-income-tax-rates-from-the-2025-legislative-session.pdf
+        license: State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); reuse terms UNVERIFIED
+  md_10_211:
+    description: $3,200 exemption for the taxpayer and for a spouse on a joint return, stepping down to half, a quarter, then zero as federal AGI rises (Tax-General § 10-211).
+    as_of: "2025-12"
+    inputs:
+      - source: Maryland General Assembly
+        title: Tax-General § 10-211
+        url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-211&enactments=false
+        license: State statute (public law); site reuse terms UNVERIFIED
+      - source: Comptroller of Maryland
+        title: 2026 Maryland Employer Withholding Guide
+        url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/withholding/2026/withholding-guide.pdf
+        license: State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); reuse terms UNVERIFIED
+filing_status:
+  single:
+    standard_deduction: {value: 3400, tier: observed, method: md_std_2026_single}
+    personal_exemption: {value: 3200, tier: observed, method: md_10_211}
+    personal_exemption_phaseout:
+      value: [{over: 100000, value: 1600}, {over: 125000, value: 800}, {over: 150000, value: 0}]
+      tier: observed
+      method: md_10_211
+    brackets:
+      value: [{over: 0, rate: 0.02}, {over: 1000, rate: 0.03}, {over: 2000, rate: 0.04}, {over: 3000, rate: 0.0475},
+              {over: 100000, rate: 0.05}, {over: 125000, rate: 0.0525}, {over: 150000, rate: 0.055},
+              {over: 250000, rate: 0.0575}, {over: 500000, rate: 0.0625}, {over: 1000000, rate: 0.065}]
+      tier: observed
+      method: md_10_105
+  married_joint:
+    standard_deduction: {value: 6700, year: 2025, tier: observed, method: md_std_2025_joint}
+    personal_exemption: {value: 6400, tier: observed, method: md_10_211}   # 2 x $3,200
+    personal_exemption_phaseout:
+      value: [{over: 150000, value: 3200}, {over: 175000, value: 1600}, {over: 200000, value: 0}]
+      tier: observed
+      method: md_10_211
+    brackets:
+      value: [{over: 0, rate: 0.02}, {over: 1000, rate: 0.03}, {over: 2000, rate: 0.04}, {over: 3000, rate: 0.0475},
+              {over: 150000, rate: 0.05}, {over: 175000, rate: 0.0525}, {over: 225000, rate: 0.055},
+              {over: 300000, rate: 0.0575}, {over: 600000, rate: 0.0625}, {over: 1200000, rate: 0.065}]
+      tier: observed
+      method: md_10_105

@@ -109,6 +109,18 @@ test("Delaware: matches the 2025 tax table and schedule; $110 credit per person,
   near(incomeTax(de, 5500, "single"), 0); // $5.50 of tax, wiped out by the credit
 });
 
+test("Maryland 2026: § 10-105 bands; exemption steps down with income (§ 10-211)", () => {
+  const md = state("MD");
+  near(bracketTax(md.filing_status.single.brackets.value, 1000000), 58385); // sum of the bands to $1,000,000
+  near(incomeTax(md, 60000, "single"), 90 + (60000 - 3400 - 3200 - 3000) * 0.0475);
+  near(incomeTax(md, 100000, "single"), 90 + (100000 - 3400 - 3200 - 3000) * 0.0475); // not over $100,000: full
+  near(incomeTax(md, 110000, "single"), 4697.5 + (110000 - 3400 - 1600 - 100000) * 0.05); // $1,600 step
+  near(incomeTax(md, 200000, "single"), 7260 + (200000 - 3400 - 150000) * 0.055); // no exemption
+  near(incomeTax(md, 60000, "married_joint"), 90 + (60000 - 6700 - 6400 - 3000) * 0.0475);
+  near(incomeTax(md, 160000, "married_joint"), 7072.5 + (160000 - 6700 - 3200 - 150000) * 0.05); // $3,200 step
+  near(incomeTax(md, 250000, "married_joint"), 10947.5 + (250000 - 6700 - 225000) * 0.055); // no exemption
+});
+
 test("New Jersey: matches the published 'multiply, then subtract' rate schedules", () => {
   const nj = state("NJ");
   // [taxable income, rate, subtraction] from each row of Tables A and B.

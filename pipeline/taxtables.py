@@ -23,6 +23,10 @@ row's threshold ("$X plus Y% of the excess over $Z"); then every row must, and
 the calculation uses the bases as published (some schedules round them or
 step up at a threshold, which adding rates up from zero can't reproduce). A filing status may also have
 `personal_exemption_income_limit`: above that income the exemption is $0.
+Or, for an exemption that steps down, `personal_exemption_phaseout`: rows of
+{over, value}, the exemption for the whole return once income is over each
+threshold (thresholds increase, values never rise). A filing status has one
+or the other, not both.
 Where a state gives its exemption as a tax credit instead (plan 13.10), the
 filing status has `personal_exemption_credit`: dollars off the tax, never
 below zero, for the whole return (e.g. two credits for a joint return).
@@ -115,6 +119,11 @@ def _check_income_tax(label: str, t: dict, methods: dict) -> list[str]:
         for field in ("personal_exemption_income_limit", "personal_exemption_credit"):
             if field in entry:
                 errors += _check_amount(f"{where}.{field}", entry[field], methods)
+        if "personal_exemption_phaseout" in entry:
+            if "personal_exemption_income_limit" in entry:
+                errors.append(f"{where}: use personal_exemption_income_limit or personal_exemption_phaseout, not both")
+            errors += _check_phaseout(f"{where}.personal_exemption_phaseout",
+                                      entry["personal_exemption_phaseout"], methods)
         errors += _check_brackets(f"{where}.brackets", entry.get("brackets"), methods)
     return errors
 
@@ -169,6 +178,29 @@ def _check_rate(where: str, v, methods: dict) -> list[str]:
     errors = _check_tagged(where, v, methods)
     if not errors and not (_is_number(v.get("value")) and 0 <= v["value"] < 1):
         errors.append(f"{where}: value must be a fraction from 0 to under 1")
+    return errors
+
+
+def _check_phaseout(where: str, v, methods: dict) -> list[str]:
+    errors = _check_tagged(where, v, methods)
+    if errors:
+        return errors
+    rows = v.get("value")
+    if not isinstance(rows, list) or not rows:
+        return [f"{where}: value must be a non-empty list"]
+    prev = None
+    for i, row in enumerate(rows):
+        if not isinstance(row, dict) or set(row) != {"over", "value"}:
+            errors.append(f"{where}[{i}]: must have exactly over, value")
+            continue
+        if not all(_is_number(row[k]) and row[k] >= 0 for k in ("over", "value")):
+            errors.append(f"{where}[{i}]: over and value must be non-negative numbers")
+            continue
+        if prev is not None and row["over"] <= prev["over"]:
+            errors.append(f"{where}[{i}]: thresholds must increase")
+        if prev is not None and row["value"] > prev["value"]:
+            errors.append(f"{where}[{i}]: values must not rise")
+        prev = row
     return errors
 
 
