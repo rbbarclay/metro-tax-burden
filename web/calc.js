@@ -35,20 +35,41 @@ export function personalExemption(table, wage, status) {
   return step ? step.value : v(fs.personal_exemption);
 }
 
-/** Wage minus the standard deduction and personal exemption, never below zero. */
-export function taxableIncome(table, wage, status) {
+/**
+ * Federal income tax the state lets be subtracted: the tax itself, capped by the
+ * table's phase-out step for the wage. Zero if the table has no subtraction.
+ */
+export function federalTaxSubtraction(table, wage, status, federalTax) {
+  const rows = table.filing_status[status].federal_tax_subtraction;
+  if (!rows) return 0;
+  if (federalTax === undefined) throw new Error(`${table.jurisdiction} subtracts federal tax; pass federalTax`);
+  return Math.min(federalTax, v(rows).findLast((s) => wage >= s.at_least).value);
+}
+
+/** Wage minus the standard deduction, personal exemption and any federal tax subtraction, never below zero. */
+export function taxableIncome(table, wage, status, federalTax) {
   const fs = table.filing_status[status];
-  return Math.max(0, wage - v(fs.standard_deduction) - personalExemption(table, wage, status));
+  return Math.max(0, wage - v(fs.standard_deduction) - personalExemption(table, wage, status)
+    - federalTaxSubtraction(table, wage, status, federalTax));
+}
+
+/** Personal exemption credit, or zero above the table's credit income limit if it has one. */
+export function personalExemptionCredit(table, wage, status) {
+  const fs = table.filing_status[status];
+  const limit = fs.personal_exemption_credit_income_limit;
+  if (!fs.personal_exemption_credit || (limit && wage > v(limit))) return 0;
+  return v(fs.personal_exemption_credit);
 }
 
 /**
  * Income tax on annual wage income under an income_tax table (federal or state),
- * less any personal exemption credit, never below zero.
+ * less any personal exemption credit, never below zero. `federalTax` is needed
+ * only for tables that subtract federal income tax.
  */
-export function incomeTax(table, wage, status) {
+export function incomeTax(table, wage, status, federalTax) {
   const fs = table.filing_status[status];
-  const tax = bracketTax(v(fs.brackets), taxableIncome(table, wage, status));
-  return Math.max(0, tax - (fs.personal_exemption_credit ? v(fs.personal_exemption_credit) : 0));
+  const tax = bracketTax(v(fs.brackets), taxableIncome(table, wage, status, federalTax));
+  return Math.max(0, tax - personalExemptionCredit(table, wage, status));
 }
 
 /**

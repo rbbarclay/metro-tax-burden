@@ -1,0 +1,66 @@
+# Oregon personal income tax, tax year 2026. Local taxes (Portland Metro SHS, Multnomah County PFA) come in M5.
+# Source for the 2026 inflation-adjusted figures: DOR, Oregon Withholding Tax Formulas, 150-206-436
+#   (Rev. 12-31-25), "Effective January 1, 2026". It says it "reflects changes to the inflation adjusted amounts
+#   (such as exemption credit, standard deduction, and federal tax subtractions)". Some example text in it still
+#   shows 2025 amounts ($256 credit, $8,500 cap); the formulas on pp. 6-7 and FAQ 2 and 11 give the 2026 ones.
+# Brackets: pp. 6-7. Single: 4.75% to $4,550, 6.75% to $11,400, 8.75% to $125,000, 9.9% above.
+#   Married: $9,100 / $22,800 / $250,000, double the single thresholds (joint tax is twice the tax on half the
+#   income, ORS 316.042). Formula bases match: single $10,618 at $125,000; married $21,237 at $250,000.
+#   (The formulas' lower-bracket bases include one $263 allowance; the rates and thresholds are the same.)
+# Standard deduction: FAQ 2: "$2,910" single, "$5,820" married.
+# Exemption credit: "263 x allowances", one per person; ORS 316.085(5): none if federal AGI "exceeds $200,000
+#   for joint return filers ... or $100,000" single. Formulas: "If single and wages are greater than $100,000
+#   then allowances = 0"; married, greater than $200,000.
+# Federal tax subtraction: ORS 316.680 / 316.695; capped at $8,750 and phased out by income, p. 7:
+#   single "wages ≥ $125,000 and <$130,000 = $7,000" ... "wages ≥ $145,000 = $0"; married from $250,000 to
+#   $290,000. The subtraction is the federal income tax itself, up to the cap; calc.js takes it from the
+#   federal table's result for the same wage.
+kind: income_tax
+jurisdiction: state:OR
+tax_year: 2026
+methods:
+  or_wh_2026:
+    description: Oregon's 2026 inflation-adjusted brackets, standard deduction, $263 exemption credit and $8,750 federal tax subtraction cap with its phase-out, from the DOR's 2026 withholding formulas.
+    as_of: "2025-12-31"
+    inputs:
+      - source: Oregon Department of Revenue
+        title: Oregon Withholding Tax Formulas, 150-206-436 (Rev. 12-31-25)
+        url: https://www.oregon.gov/dor/forms/FormsPubs/withholding-tax-formulas_206-436_2026.pdf
+        license: State publication; reuse terms UNVERIFIED
+  ors_316_085_limit:
+    description: No personal exemption credit if federal AGI exceeds $100,000 (single) or $200,000 (joint) (ORS 316.085(5)); not indexed.
+    as_of: "2026-11-20"
+    inputs:
+      - source: Oregon State Legislature
+        title: ORS chapter 316 (2025 edition), § 316.085
+        url: https://www.oregonlegislature.gov/bills_laws/ors/ors316.html
+        license: State statute (public law); site reuse terms UNVERIFIED
+filing_status:
+  single:
+    standard_deduction: {value: 2910, tier: observed, method: or_wh_2026}
+    personal_exemption: {value: 0, tier: observed, method: or_wh_2026}
+    personal_exemption_credit: {value: 263, tier: observed, method: or_wh_2026}
+    personal_exemption_credit_income_limit: {value: 100000, tier: observed, method: ors_316_085_limit}
+    federal_tax_subtraction:
+      value: [{at_least: 0, value: 8750}, {at_least: 125000, value: 7000}, {at_least: 130000, value: 5250},
+              {at_least: 135000, value: 3500}, {at_least: 140000, value: 1750}, {at_least: 145000, value: 0}]
+      tier: observed
+      method: or_wh_2026
+    brackets:
+      value: [{over: 0, rate: 0.0475}, {over: 4550, rate: 0.0675}, {over: 11400, rate: 0.0875}, {over: 125000, rate: 0.099}]
+      tier: observed
+      method: or_wh_2026
+  married_joint:
+    standard_deduction: {value: 5820, tier: observed, method: or_wh_2026}
+    personal_exemption: {value: 0, tier: observed, method: or_wh_2026}
+    personal_exemption_credit: {value: 526, tier: observed, method: or_wh_2026}   # 2 x $263
+    personal_exemption_credit_income_limit: {value: 200000, tier: observed, method: ors_316_085_limit}
+    federal_tax_subtraction:
+      value: [{at_least: 0, value: 8750}, {at_least: 250000, value: 7000}, {at_least: 260000, value: 5250},
+              {at_least: 270000, value: 3500}, {at_least: 280000, value: 1750}, {at_least: 290000, value: 0}]
+      tier: observed
+      method: or_wh_2026
+    brackets:
+      value: [{over: 0, rate: 0.0475}, {over: 9100, rate: 0.0675}, {over: 22800, rate: 0.0875}, {over: 250000, rate: 0.099}]
+      tier: observed
+      method: or_wh_2026

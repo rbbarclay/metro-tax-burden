@@ -63,6 +63,22 @@ def phaseout_with(*rows):
     return lambda t: single(t).update(personal_exemption_phaseout={**PHASEOUT, "value": list(rows)})
 
 
+SUBTRACTION = {"value": [{"at_least": 0, "value": 8000}, {"at_least": 125000, "value": 0}],
+               "tier": "observed", "method": "xx_2026"}
+CREDIT = {"value": 250, "tier": "observed", "method": "xx_2026"}
+
+
+def test_federal_subtraction_and_credit_income_limit_are_allowed():
+    def change(t):
+        single(t).update(federal_tax_subtraction=SUBTRACTION, personal_exemption_credit=CREDIT,
+                         personal_exemption_credit_income_limit={**CREDIT, "value": 100000})
+    assert taxtables.check_table("t", mutated(change)) == []
+
+
+def subtraction_with(*rows):
+    return lambda t: single(t).update(federal_tax_subtraction={**SUBTRACTION, "value": list(rows)})
+
+
 def test_rows_with_published_bases_pass():
     t = mutated(lambda t: [r.update(base=b) for r, b in zip(single(t)["brackets"]["value"], [0, 200])])
     assert taxtables.check_table("t", t) == []
@@ -104,6 +120,11 @@ def test_no_income_tax_is_an_empty_bracket_list():
     (phaseout_with({"over": 100000, "value": 800}, {"over": 125000, "value": 1600}), "values must not rise"),
     (lambda t: single(t).update(personal_exemption_phaseout=PHASEOUT, personal_exemption_income_limit=
                                 {"value": 250000, "tier": "observed", "method": "xx_2026"}), "not both"),
+    (subtraction_with({"at_least": 100, "value": 8000}), "first row must start at 0"),
+    (subtraction_with({"over": 0, "value": 8000}), "must have exactly at_least, value"),
+    (subtraction_with({"at_least": 0, "value": 0}, {"at_least": 125000, "value": 10}), "values must not rise"),
+    (lambda t: single(t).update(personal_exemption_credit_income_limit={**CREDIT, "value": 100000}),
+     "needs personal_exemption_credit"),
 ])
 def test_invalid_tables_are_rejected(change, message):
     errors = taxtables.check_table("t", mutated(change))

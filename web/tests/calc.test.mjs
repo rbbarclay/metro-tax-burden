@@ -121,6 +121,21 @@ test("Maryland 2026: § 10-105 bands; exemption steps down with income (§ 10-21
   near(incomeTax(md, 250000, "married_joint"), 10947.5 + (250000 - 6700 - 225000) * 0.055); // no exemption
 });
 
+test("Oregon 2026: federal tax subtraction phases out; credit stops above the income limit (withholding formulas)", () => {
+  const or = state("OR");
+  near(bracketTax(or.filing_status.single.brackets.value, 125000), 10618.5); // formula: $10,618 at $125,000
+  near(bracketTax(or.filing_status.married_joint.brackets.value, 250000), 21237); // formula: $21,237 at $250,000
+  const s = (taxable) => 678.5 + (taxable - 11400) * 0.0875; // single tax in the 8.75% bracket
+  near(incomeTax(or, 60000, "single", 5000), s(60000 - 5000 - 2910) - 263);
+  near(incomeTax(or, 60000, "single", 10000), s(60000 - 8750 - 2910) - 263); // capped at $8,750
+  near(incomeTax(or, 100000, "single", 15000), s(100000 - 8750 - 2910) - 263); // not over $100,000: credit
+  near(incomeTax(or, 125000, "single", 20000), s(125000 - 7000 - 2910)); // at least $125,000: $7,000; no credit
+  near(incomeTax(or, 200000, "single", 40000), 10618.5 + (200000 - 2910 - 125000) * 0.099); // no subtraction
+  near(incomeTax(or, 60000, "married_joint", 3000), 1357 + (60000 - 3000 - 5820 - 22800) * 0.0875 - 526);
+  near(incomeTax(or, 250000, "married_joint", 35000), 1357 + (250000 - 7000 - 5820 - 22800) * 0.0875);
+  assert.throws(() => incomeTax(or, 60000, "single"), /pass federalTax/);
+});
+
 test("New Jersey: matches the published 'multiply, then subtract' rate schedules", () => {
   const nj = state("NJ");
   // [taxable income, rate, subtraction] from each row of Tables A and B.

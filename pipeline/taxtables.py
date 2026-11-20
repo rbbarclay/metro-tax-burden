@@ -29,7 +29,12 @@ threshold (thresholds increase, values never rise). A filing status has one
 or the other, not both.
 Where a state gives its exemption as a tax credit instead (plan 13.10), the
 filing status has `personal_exemption_credit`: dollars off the tax, never
-below zero, for the whole return (e.g. two credits for a joint return).
+below zero, for the whole return (e.g. two credits for a joint return), and
+optionally `personal_exemption_credit_income_limit`: above that income, no credit.
+Where a state lets federal income tax be subtracted (Oregon), the filing status
+has `federal_tax_subtraction`: rows of {at_least, value}, the most federal tax
+that may be subtracted once income is at least each threshold. The first row
+starts at 0; thresholds increase, values never rise.
 
 Any value may carry `year: <tax_year - 1>` when the state hasn't published the
 figure for the tax year yet (plan 13.12). It is used as is, not adjusted, and
@@ -116,9 +121,15 @@ def _check_income_tax(label: str, t: dict, methods: dict) -> list[str]:
             continue
         for field in ("standard_deduction", "personal_exemption"):
             errors += _check_amount(f"{where}.{field}", entry.get(field), methods)
-        for field in ("personal_exemption_income_limit", "personal_exemption_credit"):
+        for field in ("personal_exemption_income_limit", "personal_exemption_credit",
+                      "personal_exemption_credit_income_limit"):
             if field in entry:
                 errors += _check_amount(f"{where}.{field}", entry[field], methods)
+        if "personal_exemption_credit_income_limit" in entry and "personal_exemption_credit" not in entry:
+            errors.append(f"{where}: personal_exemption_credit_income_limit needs personal_exemption_credit")
+        if "federal_tax_subtraction" in entry:
+            errors += _check_phaseout(f"{where}.federal_tax_subtraction",
+                                      entry["federal_tax_subtraction"], methods, key="at_least")
         if "personal_exemption_phaseout" in entry:
             if "personal_exemption_income_limit" in entry:
                 errors.append(f"{where}: use personal_exemption_income_limit or personal_exemption_phaseout, not both")
@@ -181,7 +192,9 @@ def _check_rate(where: str, v, methods: dict) -> list[str]:
     return errors
 
 
-def _check_phaseout(where: str, v, methods: dict) -> list[str]:
+def _check_phaseout(where: str, v, methods: dict, key: str = "over") -> list[str]:
+    """Step rows of {key, value}: thresholds increase and values never rise.
+    With key "at_least" the rows cover all income, so the first must start at 0."""
     errors = _check_tagged(where, v, methods)
     if errors:
         return errors
@@ -190,13 +203,15 @@ def _check_phaseout(where: str, v, methods: dict) -> list[str]:
         return [f"{where}: value must be a non-empty list"]
     prev = None
     for i, row in enumerate(rows):
-        if not isinstance(row, dict) or set(row) != {"over", "value"}:
-            errors.append(f"{where}[{i}]: must have exactly over, value")
+        if not isinstance(row, dict) or set(row) != {key, "value"}:
+            errors.append(f"{where}[{i}]: must have exactly {key}, value")
             continue
-        if not all(_is_number(row[k]) and row[k] >= 0 for k in ("over", "value")):
-            errors.append(f"{where}[{i}]: over and value must be non-negative numbers")
+        if not all(_is_number(row[k]) and row[k] >= 0 for k in (key, "value")):
+            errors.append(f"{where}[{i}]: {key} and value must be non-negative numbers")
             continue
-        if prev is not None and row["over"] <= prev["over"]:
+        if i == 0 and key == "at_least" and row[key] != 0:
+            errors.append(f"{where}[0]: first row must start at 0")
+        if prev is not None and row[key] <= prev[key]:
             errors.append(f"{where}[{i}]: thresholds must increase")
         if prev is not None and row["value"] > prev["value"]:
             errors.append(f"{where}[{i}]: values must not rise")

@@ -1362,6 +1362,189 @@
     "tax_year": 2026
    }
   },
+  "state:OR": {
+   "income_tax": {
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "or_wh_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.0475
+        },
+        {
+         "over": 9100,
+         "rate": 0.0675
+        },
+        {
+         "over": 22800,
+         "rate": 0.0875
+        },
+        {
+         "over": 250000,
+         "rate": 0.099
+        }
+       ]
+      },
+      "federal_tax_subtraction": {
+       "method": "or_wh_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "at_least": 0,
+         "value": 8750
+        },
+        {
+         "at_least": 250000,
+         "value": 7000
+        },
+        {
+         "at_least": 260000,
+         "value": 5250
+        },
+        {
+         "at_least": 270000,
+         "value": 3500
+        },
+        {
+         "at_least": 280000,
+         "value": 1750
+        },
+        {
+         "at_least": 290000,
+         "value": 0
+        }
+       ]
+      },
+      "personal_exemption": {
+       "method": "or_wh_2026",
+       "tier": "observed",
+       "value": 0
+      },
+      "personal_exemption_credit": {
+       "method": "or_wh_2026",
+       "tier": "observed",
+       "value": 526
+      },
+      "personal_exemption_credit_income_limit": {
+       "method": "ors_316_085_limit",
+       "tier": "observed",
+       "value": 200000
+      },
+      "standard_deduction": {
+       "method": "or_wh_2026",
+       "tier": "observed",
+       "value": 5820
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "or_wh_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.0475
+        },
+        {
+         "over": 4550,
+         "rate": 0.0675
+        },
+        {
+         "over": 11400,
+         "rate": 0.0875
+        },
+        {
+         "over": 125000,
+         "rate": 0.099
+        }
+       ]
+      },
+      "federal_tax_subtraction": {
+       "method": "or_wh_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "at_least": 0,
+         "value": 8750
+        },
+        {
+         "at_least": 125000,
+         "value": 7000
+        },
+        {
+         "at_least": 130000,
+         "value": 5250
+        },
+        {
+         "at_least": 135000,
+         "value": 3500
+        },
+        {
+         "at_least": 140000,
+         "value": 1750
+        },
+        {
+         "at_least": 145000,
+         "value": 0
+        }
+       ]
+      },
+      "personal_exemption": {
+       "method": "or_wh_2026",
+       "tier": "observed",
+       "value": 0
+      },
+      "personal_exemption_credit": {
+       "method": "or_wh_2026",
+       "tier": "observed",
+       "value": 263
+      },
+      "personal_exemption_credit_income_limit": {
+       "method": "ors_316_085_limit",
+       "tier": "observed",
+       "value": 100000
+      },
+      "standard_deduction": {
+       "method": "or_wh_2026",
+       "tier": "observed",
+       "value": 2910
+      }
+     }
+    },
+    "jurisdiction": "state:OR",
+    "kind": "income_tax",
+    "methods": {
+     "or_wh_2026": {
+      "as_of": "2025-12-31",
+      "description": "Oregon's 2026 inflation-adjusted brackets, standard deduction, $263 exemption credit and $8,750 federal tax subtraction cap with its phase-out, from the DOR's 2026 withholding formulas.",
+      "inputs": [
+       {
+        "license": "State publication; reuse terms UNVERIFIED",
+        "source": "Oregon Department of Revenue",
+        "title": "Oregon Withholding Tax Formulas, 150-206-436 (Rev. 12-31-25)",
+        "url": "https://www.oregon.gov/dor/forms/FormsPubs/withholding-tax-formulas_206-436_2026.pdf"
+       }
+      ]
+     },
+     "ors_316_085_limit": {
+      "as_of": "2026-11-20",
+      "description": "No personal exemption credit if federal AGI exceeds $100,000 (single) or $200,000 (joint) (ORS 316.085(5)); not indexed.",
+      "inputs": [
+       {
+        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "source": "Oregon State Legislature",
+        "title": "ORS chapter 316 (2025 edition), § 316.085",
+        "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors316.html"
+       }
+      ]
+     }
+    },
+    "tax_year": 2026
+   }
+  },
   "state:PA": {
    "income_tax": {
     "filing_status": {
