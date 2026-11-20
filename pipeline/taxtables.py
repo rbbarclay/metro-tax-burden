@@ -23,6 +23,9 @@ row's threshold ("$X plus Y% of the excess over $Z"); then every row must, and
 the calculation uses the bases as published (some schedules round them or
 step up at a threshold, which adding rates up from zero can't reproduce). A filing status may also have
 `personal_exemption_income_limit`: above that income the exemption is $0.
+Where a state gives its exemption as a tax credit instead (plan 13.10), the
+filing status has `personal_exemption_credit`: dollars off the tax, never
+below zero, for the whole return (e.g. two credits for a joint return).
 
 Any value may carry `year: <tax_year - 1>` when the state hasn't published the
 figure for the tax year yet (plan 13.12). It is used as is, not adjusted, and
@@ -109,9 +112,9 @@ def _check_income_tax(label: str, t: dict, methods: dict) -> list[str]:
             continue
         for field in ("standard_deduction", "personal_exemption"):
             errors += _check_amount(f"{where}.{field}", entry.get(field), methods)
-        if "personal_exemption_income_limit" in entry:
-            errors += _check_amount(f"{where}.personal_exemption_income_limit",
-                                    entry["personal_exemption_income_limit"], methods)
+        for field in ("personal_exemption_income_limit", "personal_exemption_credit"):
+            if field in entry:
+                errors += _check_amount(f"{where}.{field}", entry[field], methods)
         errors += _check_brackets(f"{where}.brackets", entry.get("brackets"), methods)
     return errors
 

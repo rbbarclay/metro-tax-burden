@@ -96,6 +96,19 @@ test("Indiana 2026: 2.95% after $1,000 per person (DOR rates page, 2025 IT-40 bo
   near(incomeTax(state("IN"), 500, "single"), 0); // below the exemption
 });
 
+test("Delaware: matches the 2025 tax table and schedule; $110 credit per person, capped at the tax", () => {
+  const de = state("DE");
+  const rows = de.filing_status.single.brackets.value;
+  // [row "at least", tax due] from the 2025 State Income Tax Table ($50 rows, figured at the midpoint).
+  for (const [atLeast, due] of [[2000, 1], [5000, 67], [10000, 262], [20000, 742], [30000, 1280], [45000, 2112], [59950, 2942]]) {
+    within(bracketTax(rows, atLeast + 25), due, 0.5);
+  }
+  near(bracketTax(rows, 60000), 2943.5); // schedule: "$2,943.50 plus 6.60% ... over $60,000"
+  near(incomeTax(de, 50000, "single"), 1001 + (50000 - 3250 - 25000) * 0.0555 - 110);
+  near(incomeTax(de, 50000, "married_joint"), 1001 + (50000 - 6500 - 25000) * 0.0555 - 220);
+  near(incomeTax(de, 5500, "single"), 0); // $5.50 of tax, wiped out by the credit
+});
+
 test("New Jersey: matches the published 'multiply, then subtract' rate schedules", () => {
   const nj = state("NJ");
   // [taxable income, rate, subtraction] from each row of Tables A and B.

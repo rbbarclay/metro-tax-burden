@@ -36,9 +36,14 @@ export function taxableIncome(table, wage, status) {
   return Math.max(0, wage - v(fs.standard_deduction) - personalExemption(table, wage, status));
 }
 
-/** Income tax on annual wage income under an income_tax table (federal or state). */
+/**
+ * Income tax on annual wage income under an income_tax table (federal or state),
+ * less any personal exemption credit, never below zero.
+ */
 export function incomeTax(table, wage, status) {
-  return bracketTax(v(table.filing_status[status].brackets), taxableIncome(table, wage, status));
+  const fs = table.filing_status[status];
+  const tax = bracketTax(v(fs.brackets), taxableIncome(table, wage, status));
+  return Math.max(0, tax - (fs.personal_exemption_credit ? v(fs.personal_exemption_credit) : 0));
 }
 
 /**

@@ -1,0 +1,75 @@
+# Delaware personal income tax, tax year 2026. No 2026 instructions yet; the statute figures below
+# have been unchanged since 2014 and no 2025 legislation changing them was found.
+# Rates: 30 Del. C. § 1102(a)(14), "For taxable years beginning after December 31, 2013": 2.2% over $2,000,
+#   3.9% over $5,000, 4.8% over $10,000, 5.2% over $20,000, 5.55% over $25,000, 6.6% over $60,000.
+#   Below $60,000 the return uses the Director's tax table ($50 rows, § 1102(d)); this table uses the rates
+#   directly, which differs from the table by under $2. 2025 schedule: "$2,943.50 plus 6.60% (.066) over,
+#   for the portion over $60,000."
+# Standard deduction: § 1108(a)(3): $3,250 for an individual; $6,500 for spouses filing a joint return.
+#   2025 PIT-RES instructions, Line 20a: filing status 1, $3,250; filing status 2 (joint), $6,500.
+# Personal credit: § 1110(b)(1): "$110 for each personal exemption to which such individual is entitled ...
+#   for federal income tax purposes"; § 1110(c): may not exceed the tax. 2025 PIT-RES instructions,
+#   Line 27a: "If you filed your federal return as married filing jointly and have no dependents, enter
+#   $220", and still allowed although federal personal exemptions are $0. Applied per plan 13.10.
+kind: income_tax
+jurisdiction: state:DE
+tax_year: 2026
+methods:
+  de_1102_rates:
+    description: Graduated rates from 2.2% to 6.6% on taxable income over $2,000, in effect for taxable years after 2013 (30 Del. C. § 1102(a)(14)).
+    as_of: "2026-11-20"
+    inputs:
+      - source: Delaware General Assembly
+        title: Delaware Code, Title 30, Chapter 11, Subchapter I (§ 1102)
+        url: https://delcode.delaware.gov/title30/c011/sc01/index.html
+        license: State statute (public law); site reuse terms UNVERIFIED
+      - source: Delaware Division of Revenue
+        title: 2025 State Income Tax Table and Schedule
+        url: https://revenuefiles.delaware.gov/2025/TY25_taxtable.pdf
+        license: State publication (©MMXXVI Delaware.gov); reuse terms UNVERIFIED
+  de_1108_std:
+    description: Standard deduction of $3,250, or $6,500 for a joint return (30 Del. C. § 1108(a)(3)).
+    as_of: "2026-11-20"
+    inputs:
+      - source: Delaware General Assembly
+        title: Delaware Code, Title 30, Chapter 11, Subchapter II (§ 1108)
+        url: https://delcode.delaware.gov/title30/c011/sc02/index.html
+        license: State statute (public law); site reuse terms UNVERIFIED
+      - source: Delaware Division of Revenue
+        title: 2025 Resident Individual Income Tax Return Instructions, Line 20a
+        url: https://revenuefiles.delaware.gov/2025/PITForms_Instructions/Instructions/PIT-RES_Instructions_2025-01.pdf
+        license: State publication (©MMXXVI Delaware.gov); reuse terms UNVERIFIED
+  de_1110_credit:
+    description: >-
+      Delaware gives its personal exemption as a nonrefundable $110 credit per person ($220 for a
+      single-earner joint return with no dependents), capped at the tax (30 Del. C. § 1110). There is
+      no personal exemption deduction.
+    as_of: "2026-11-20"
+    inputs:
+      - source: Delaware General Assembly
+        title: Delaware Code, Title 30, Chapter 11, Subchapter II (§ 1110)
+        url: https://delcode.delaware.gov/title30/c011/sc02/index.html
+        license: State statute (public law); site reuse terms UNVERIFIED
+      - source: Delaware Division of Revenue
+        title: 2025 Resident Individual Income Tax Return Instructions, Line 27a
+        url: https://revenuefiles.delaware.gov/2025/PITForms_Instructions/Instructions/PIT-RES_Instructions_2025-01.pdf
+        license: State publication (©MMXXVI Delaware.gov); reuse terms UNVERIFIED
+filing_status:
+  single:
+    standard_deduction: {value: 3250, tier: observed, method: de_1108_std}
+    personal_exemption: {value: 0, tier: observed, method: de_1110_credit}
+    personal_exemption_credit: {value: 110, tier: observed, method: de_1110_credit}
+    brackets:
+      value: [{over: 0, rate: 0}, {over: 2000, rate: 0.022}, {over: 5000, rate: 0.039}, {over: 10000, rate: 0.048},
+              {over: 20000, rate: 0.052}, {over: 25000, rate: 0.0555}, {over: 60000, rate: 0.066}]
+      tier: observed
+      method: de_1102_rates
+  married_joint:
+    standard_deduction: {value: 6500, tier: observed, method: de_1108_std}
+    personal_exemption: {value: 0, tier: observed, method: de_1110_credit}
+    personal_exemption_credit: {value: 220, tier: observed, method: de_1110_credit}   # 2 x $110
+    brackets:
+      value: [{over: 0, rate: 0}, {over: 2000, rate: 0.022}, {over: 5000, rate: 0.039}, {over: 10000, rate: 0.048},
+              {over: 20000, rate: 0.052}, {over: 25000, rate: 0.0555}, {over: 60000, rate: 0.066}]
+      tier: observed
+      method: de_1102_rates
