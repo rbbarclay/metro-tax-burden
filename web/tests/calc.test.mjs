@@ -68,7 +68,7 @@ const state = (code) => bundle.tables[`state:${code}`].income_tax;
 const within = (actual, expected, tol) => assert.ok(Math.abs(actual - expected) <= tol, `${actual} not within ${tol} of ${expected}`);
 
 test("no-income-tax states tax nothing", () => {
-  for (const code of ["AK", "SD", "WA"]) {
+  for (const code of ["AK", "SD", "TX", "WA"]) {
     for (const status of ["single", "married_joint"]) assert.equal(incomeTax(state(code), 250000, status), 0);
   }
 });
@@ -88,6 +88,12 @@ test("Illinois 2026: 4.95% after $2,925 per person; no exemption above the AGI l
   near(incomeTax(state("IL"), 250000, "single"), 0.0495 * (250000 - 2925)); // at the limit: allowed
   near(incomeTax(state("IL"), 250001, "single"), 0.0495 * 250001); // over $250,000: none
   near(incomeTax(state("IL"), 400000, "married_joint"), 0.0495 * (400000 - 5850));
+});
+
+test("Indiana 2026: 2.95% after $1,000 per person (DOR rates page, 2025 IT-40 booklet)", () => {
+  near(incomeTax(state("IN"), 60000, "single"), 0.0295 * (60000 - 1000));
+  near(incomeTax(state("IN"), 60000, "married_joint"), 0.0295 * (60000 - 2000));
+  near(incomeTax(state("IN"), 500, "single"), 0); // below the exemption
 });
 
 test("New Jersey: matches the published 'multiply, then subtract' rate schedules", () => {

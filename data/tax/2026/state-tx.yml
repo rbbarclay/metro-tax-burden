@@ -1,0 +1,26 @@
+# Texas: no individual income tax on wages.
+# Source: Texas Constitution, Art. 8, Sec. 24-a (added by HJR 38, 86th Legislature; approved by voters Nov. 5, 2019):
+#   "The legislature may not impose a tax on the net incomes of individuals, including an individual's share
+#   of partnership and unincorporated association income."
+# The franchise tax is a tax on businesses, not on wages.
+kind: income_tax
+jurisdiction: state:TX
+tax_year: 2026
+methods:
+  no_income_tax:
+    description: The Texas Constitution bars a tax on the net incomes of individuals, so wages are not taxed by the state.
+    as_of: "2026-11-20"
+    inputs:
+      - source: Texas Legislature
+        title: Texas Constitution, Article 8, Section 24-a
+        url: https://statutes.capitol.texas.gov/Docs/CN/htm/CN.8/CN.8.24-a.htm
+        license: State constitution (public law); site reuse terms UNVERIFIED
+filing_status:
+  single:
+    standard_deduction: {value: 0, tier: observed, method: no_income_tax}
+    personal_exemption: {value: 0, tier: observed, method: no_income_tax}
+    brackets: {value: [], tier: observed, method: no_income_tax}
+  married_joint:
+    standard_deduction: {value: 0, tier: observed, method: no_income_tax}
+    personal_exemption: {value: 0, tier: observed, method: no_income_tax}
+    brackets: {value: [], tier: observed, method: no_income_tax}

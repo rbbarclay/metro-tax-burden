@@ -363,6 +363,99 @@
     "tax_year": 2026
    }
   },
+  "state:IN": {
+   "income_tax": {
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "in_rate_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.0295
+        }
+       ]
+      },
+      "personal_exemption": {
+       "method": "in_exemption_2025",
+       "tier": "observed",
+       "value": 2000,
+       "year": 2025
+      },
+      "standard_deduction": {
+       "method": "in_no_standard_deduction",
+       "tier": "observed",
+       "value": 0
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "in_rate_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.0295
+        }
+       ]
+      },
+      "personal_exemption": {
+       "method": "in_exemption_2025",
+       "tier": "observed",
+       "value": 1000,
+       "year": 2025
+      },
+      "standard_deduction": {
+       "method": "in_no_standard_deduction",
+       "tier": "observed",
+       "value": 0
+      }
+     }
+    },
+    "jurisdiction": "state:IN",
+    "kind": "income_tax",
+    "methods": {
+     "in_exemption_2025": {
+      "as_of": "2025-12",
+      "description": "$1,000 exemption for the taxpayer and $1,000 for a spouse on a joint return, with no income limit. 2025 booklet figure, used for 2026 until the 2026 booklet is published.",
+      "inputs": [
+       {
+        "license": "State publication (Copyright © 2026 State of Indiana - All rights reserved.); reuse terms UNVERIFIED",
+        "source": "Indiana Department of Revenue",
+        "title": "2025 IT-40 Income Tax Instruction Booklet (SP 265), Schedule 3, Line 1",
+        "url": "https://forms.in.gov/Download.aspx?id=16915"
+       }
+      ]
+     },
+     "in_no_standard_deduction": {
+      "as_of": "2025-12",
+      "description": "Indiana has no standard deduction; the IT-40 starts from federal adjusted gross income.",
+      "inputs": [
+       {
+        "license": "State publication (Copyright © 2026 State of Indiana - All rights reserved.); reuse terms UNVERIFIED",
+        "source": "Indiana Department of Revenue",
+        "title": "2025 IT-40 Income Tax Instruction Booklet (SP 265)",
+        "url": "https://forms.in.gov/Download.aspx?id=16915"
+       }
+      ]
+     },
+     "in_rate_2026": {
+      "as_of": "2026-11-20",
+      "description": "Flat 2.95% state adjusted gross income tax rate for 2026, per the Indiana DOR.",
+      "inputs": [
+       {
+        "license": "State publication (Copyright © 2026 State of Indiana - All rights reserved.); reuse terms UNVERIFIED",
+        "source": "Indiana Department of Revenue",
+        "title": "Income tax rates",
+        "url": "https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/"
+       }
+      ]
+     }
+    },
+    "tax_year": 2026
+   }
+  },
   "state:KS": {
    "income_tax": {
     "filing_status": {
@@ -988,6 +1081,63 @@
         "license": "State publication (site footer, © Copyright 2026 - State of South Dakota); reuse terms UNVERIFIED",
         "source": "South Dakota Department of Revenue",
         "url": "https://dor.sd.gov/individuals/taxes/"
+       }
+      ]
+     }
+    },
+    "tax_year": 2026
+   }
+  },
+  "state:TX": {
+   "income_tax": {
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "no_income_tax",
+       "tier": "observed",
+       "value": []
+      },
+      "personal_exemption": {
+       "method": "no_income_tax",
+       "tier": "observed",
+       "value": 0
+      },
+      "standard_deduction": {
+       "method": "no_income_tax",
+       "tier": "observed",
+       "value": 0
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "no_income_tax",
+       "tier": "observed",
+       "value": []
+      },
+      "personal_exemption": {
+       "method": "no_income_tax",
+       "tier": "observed",
+       "value": 0
+      },
+      "standard_deduction": {
+       "method": "no_income_tax",
+       "tier": "observed",
+       "value": 0
+      }
+     }
+    },
+    "jurisdiction": "state:TX",
+    "kind": "income_tax",
+    "methods": {
+     "no_income_tax": {
+      "as_of": "2026-11-20",
+      "description": "The Texas Constitution bars a tax on the net incomes of individuals, so wages are not taxed by the state.",
+      "inputs": [
+       {
+        "license": "State constitution (public law); site reuse terms UNVERIFIED",
+        "source": "Texas Legislature",
+        "title": "Texas Constitution, Article 8, Section 24-a",
+        "url": "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.8/CN.8.24-a.htm"
        }
       ]
      }
