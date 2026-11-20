@@ -32,7 +32,12 @@ Estimate the total state and local tax burden a household would pay in each U.S.
   - **Tests:** KS and NJ against official tax-table rows; MO against the 2025 Tax Chart's worked examples; NJ against every row of its rate schedules. PA, KY and IL are checked by hand from the published rate and deductions. Worksheet tests for these are pending until the 2026 forms are out.
   - **Labeled `estimated`:** the KY joint-return standard deduction (assumed one per return) and MO's lack of a personal exemption. Neither was confirmed against the return instructions.
   - **M2 part 3 (2026-11-20):** TX (no wage tax; Texas Constitution Art. 8 §24-a) and IN (2.95% per the DOR rates page; $1,000 exemption per person from the 2025 IT-40 booklet, marked `year: 2025`; no standard deduction). A secondary source (EY) says a 2025 law moved Indiana's 2.90% rate up to 2026; the DOR page says 2.95%, so recheck against the 2026 booklet. Indiana county income taxes come in M5.
-  - **Pilot states still to do:** NY (needs its high-income recapture worksheets), OH (2026 thresholds and exemptions are inflation-adjusted; DOR site unreachable), MI (indexed exemption; DOR site returns 403), MD (lower brackets and exemption phase-out), DE (needs a personal-credit field), OR (federal tax subtraction and exemption credit). The other no-tax states (FL, NV, NH, TN, WY) and the remaining states follow in M8.
+  - **Exemption credits (2026-11-20):** new optional `personal_exemption_credit` per filing status: dollars off the tax for the whole return, never below zero (plan 13.10). `incomeTax` in `web/calc.js` subtracts it.
+  - **DE (2026-11-20):** statute rates (2.2% to 6.6%, unchanged since 2014), $3,250 / $6,500 standard deduction, $110 credit per person ($220 joint, per the 2025 PIT-RES instructions). Tested against rows of the 2025 tax table and the $60,000+ schedule. Below $60,000 the return uses $50-row tables; computing from the rates differs by under $2.
+  - **Exemption phase-outs (2026-11-20):** new optional `personal_exemption_phaseout` per filing status: `{over, value}` steps giving the exemption for the whole return once income is over each threshold. A filing status uses this or `personal_exemption_income_limit`, not both.
+  - **MD (2026-11-20):** § 10-105 bands, 2% to 6.5%, including the 2025 law's 6.25% and 6.5% brackets (tax years after 2024, per the Comptroller's Dec. 22, 2025 alert). Standard deduction: single $3,400 for 2026 (indexed; from the 2026 withholding guide); joint $6,700, the 2025 figure marked `year: 2025` until the indexed 2026 joint amount is published. $3,200 exemption per person, stepping to $1,600, $800, then $0 (single over $100,000 / $125,000 / $150,000 AGI; joint over $150,000 / $175,000 / $200,000). Tested by hand from the statute bands; no published worked examples were readable. County income taxes come in M5.
+  - **Recheck when 2026 forms are out:** IN rate (2.95% vs. 2.90%); MD joint standard deduction.
+  - **Pilot states still to do:** NY (needs its high-income recapture worksheets), OH (2026 thresholds and exemptions are inflation-adjusted; DOR site unreachable), MI (indexed exemption; DOR site returns 403), OR (federal tax subtraction and exemption credit). The other no-tax states (FL, NV, NH, TN, WY) and the remaining states follow in M8.
 - Check tables and rebuild the site bundle: `.venv/bin/python pipeline/taxtables.py --build` (add `--update-snapshot` after a deliberate table change)
 - Setup: `uv venv .venv && uv pip install -p .venv -r pipeline/requirements.txt`
 - Tests: `.venv/bin/pytest pipeline` and `cd web && node --test tests/`
@@ -67,7 +72,7 @@ Full list in plan section 13. In short:
 - [x] M1: Data schema (tiers, tax year, filing status, snapshot-hash test)
 - [ ] M2: Federal, FICA and state income tax, with worksheet tests; metro-to-state mapping; wage fallback
   - [x] Federal income tax and FICA (2026), tested against IRS figures
-  - [ ] State income tax (and list which states give exemption credits): 11 done (AK, SD, TX, WA, PA, KY, IL, IN, NJ, KS, MO); exemption-credit states found so far: IA, UT, DE, OR
+  - [ ] State income tax (and list which states give exemption credits): 13 done (AK, SD, TX, WA, PA, KY, IL, IN, NJ, KS, MO, DE, MD); exemption-credit states found so far: IA, UT, DE, OR
   - [ ] Metro-to-state mapping
   - [ ] Median-wage fallback (OEWS)
 - [ ] M3: Property tax (ACS B25103 ÷ B25077), pilot metros
