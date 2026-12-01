@@ -71,13 +71,13 @@
    "as_of": "2026-10-01"
   },
   "de_no_sales_tax": {
-   "description": "Delaware has no general sales tax; its Gross Receipts Tax is levied on sellers and is not applied here.",
+   "description": "Delaware has no state or local sales tax (\"There are no state or local sales taxes in Delaware\", Division of Revenue); its Gross Receipts Tax is levied on sellers and is not applied here.",
    "as_of": "2026-12-01",
    "inputs": [
     {
      "source": "Delaware Division of Revenue",
-     "title": "Business tax forms (Gross Receipts Tax; no sales tax listed)",
-     "url": "https://revenue.delaware.gov/business-tax-forms/",
+     "title": "Exemption Certificates",
+     "url": "https://revenue.delaware.gov/business-tax-forms/exemption-certificates/",
      "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)"
     }
    ]

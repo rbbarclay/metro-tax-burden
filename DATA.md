@@ -85,7 +85,7 @@ Combined state and local general sales tax rates, weighted by population within 
 | MI | MCL 205.52 (legislature.mi.gov) | Current | 6% |
 | KY | revenue.ky.gov Sales & Use Tax page | Current | 6%; "There are no local sales and use taxes in Kentucky." |
 | IN | in.gov/dor sales tax page | Current | 7% |
-| DE | revenue.delaware.gov (Gross Receipts Tax; no sales tax listed) | Current | 0%; no official "no sales tax" statement found (**UNVERIFIED**) |
+| DE | Division of Revenue Exemption Certificates page (revenue.delaware.gov) | Current | 0%: "There are no state or local sales taxes in Delaware" (checked 2026-12-01) |
 | OR | oregon.gov/dor Sales tax page | Current | 0%: "Oregon doesn't have a general sales or use/transaction tax." |
 
 - **Weights:** Census Vintage 2025 sub-county population estimates, `https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv` (SUMLEV 050 county totals, 157 places within counties; the balance is total minus places). U.S. government work.
