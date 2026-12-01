@@ -16,6 +16,9 @@ Special values are never filled in, and a rate is only computed from two "ok" in
   the table's top code        -> null, status "top_coded"
     B25103: 10001   = "$10,000 or more" (2025: New York, San Jose)
     B25077: 2000001 = "$2,000,000 or more"
+One exception, decided 2026-12-01: when taxes paid are top-coded and the home value
+is "ok", the rate is $10,000 ÷ home value with status "lower_bound" and its own
+method, so the site can show it as "at least".
 
 Usage:
   python pipeline/property_tax.py                 # download the 2025 files into data/raw/acs/
@@ -61,6 +64,8 @@ MEASURES = {
     },
 }
 RATE_METHOD = "acs_effective_rate"
+LOWER_BOUND_METHOD = "acs_effective_rate_lower_bound"
+TAXES_FLOOR = 10000  # B25103's top code stands for "$10,000 or more"
 
 
 # ---------- parsing (copied from time-to-afford pipeline/rent.py) ----------
@@ -112,9 +117,13 @@ def metro_names(geo_rows: list[dict]) -> dict:
 # ---------- building ----------
 
 def effective_rate(taxes: dict, value: dict) -> dict:
-    """Taxes paid ÷ home value, only when both are "ok"; otherwise the first non-ok status."""
-    if taxes["status"] == "ok" and value["status"] == "ok" and value["value"] > 0:
-        return {"value": round(taxes["value"] / value["value"], 6), "status": "ok"}
+    """Taxes paid ÷ home value when both are "ok"; a lower bound when only taxes paid are
+    top-coded; otherwise null with the first non-ok status."""
+    if value["status"] == "ok" and value["value"] > 0:
+        if taxes["status"] == "ok":
+            return {"value": round(taxes["value"] / value["value"], 6), "status": "ok"}
+        if taxes["status"] == "top_coded":
+            return {"value": round(TAXES_FLOOR / value["value"], 6), "status": "lower_bound"}
     status = taxes["status"] if taxes["status"] != "ok" else value["status"]
     return {"value": None, "status": status}
 
@@ -136,7 +145,8 @@ def extract_metros(rows_by_measure: dict[str, list[dict]], names: dict) -> dict:
         # A metro absent from one table is missing there, not dropped or filled in.
         for key, spec in MEASURES.items():
             entry.setdefault(key, tag({"value": None, "moe": None, "status": "missing"}, "observed", spec["method"]))
-        entry["rate"] = tag(effective_rate(entry["taxes_paid"], entry["home_value"]), "estimated", RATE_METHOD)
+        rate = effective_rate(entry["taxes_paid"], entry["home_value"])
+        entry["rate"] = tag(rate, "estimated", LOWER_BOUND_METHOD if rate["status"] == "lower_bound" else RATE_METHOD)
     return dict(sorted(metros.items()))
 
 
@@ -153,6 +163,13 @@ def build_methods(year: int) -> dict:
         "Effective property tax rate: median real estate taxes paid ÷ median home value, owner-occupied units, "
         "for the metro. A ratio of two medians, so it approximates a typical owner's rate; local rates vary "
         "within a metro.",
+        [{"source": "U.S. Census Bureau", "url": TABLE_URL.format(y=year, t=spec["table"]),
+          "table": spec["table"].upper(), "estimate": spec["est"], "license": LICENSE} for spec in MEASURES.values()],
+        str(year))
+    methods[LOWER_BOUND_METHOD] = method_entry(
+        "Lower bound on the effective property tax rate: the Census reports this metro's median real estate taxes "
+        "paid only as \"$10,000 or more\", so the rate is at least $10,000 ÷ median home value. The actual rate is "
+        "higher by an unknown amount; show it as \"at least\".",
         [{"source": "U.S. Census Bureau", "url": TABLE_URL.format(y=year, t=spec["table"]),
           "table": spec["table"].upper(), "estimate": spec["est"], "license": LICENSE} for spec in MEASURES.values()],
         str(year))

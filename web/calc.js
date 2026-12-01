@@ -126,12 +126,14 @@ export function fica(table, wage, status) {
 /**
  * Annual property tax (plan 11.3, 13.5). Renters pay $0 (some may be passed through in rent,
  * which the site notes). Owners pay the metro's effective rate x home value, the metro median
- * unless one is entered. Returns null when the rate, or the default home value, is missing or top-coded.
+ * unless one is entered. `lowerBound` is true when the metro's rate is only a minimum (taxes paid
+ * top-coded); show the amount as "at least". Returns null when the rate, or the default home value, is missing.
  */
 export function propertyTax(housing, metro) {
   if (housing.tenure === "rent") return { amount: 0, source: "renter" };
   const rate = metro.rate.value;
   const homeValue = housing.homeValue ?? metro.home_value.value;
   if (rate == null || homeValue == null) return null;
-  return { amount: rate * homeValue, rate, homeValue, source: housing.homeValue == null ? "metro_median" : "entered" };
+  return { amount: rate * homeValue, rate, homeValue, source: housing.homeValue == null ? "metro_median" : "entered",
+    lowerBound: metro.rate.status === "lower_bound" };
 }

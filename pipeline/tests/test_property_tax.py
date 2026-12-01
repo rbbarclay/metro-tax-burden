@@ -46,10 +46,24 @@ def test_rate_is_taxes_over_value_for_metros_only():
 
 def test_special_values_carry_through_and_are_never_filled():
     m = extract()
-    assert m["35620"]["rate"]["value"] is None and m["35620"]["rate"]["status"] == "top_coded"
+    assert m["35620"]["taxes_paid"]["value"] is None and m["35620"]["taxes_paid"]["status"] == "top_coded"
     assert m["35620"]["home_value"]["value"] == 691700  # the other input is kept
     assert m["25020"]["home_value"]["status"] == "missing"  # absent from B25077
-    assert m["25020"]["rate"]["status"] == "missing"
+    assert m["25020"]["rate"] == {"value": None, "status": "missing", "tier": "estimated", "method": "acs_effective_rate"}
+
+
+def test_top_coded_taxes_give_a_labeled_lower_bound():
+    assert extract()["35620"]["rate"] == {"value": round(10000 / 691700, 6), "status": "lower_bound",
+                                          "tier": "estimated", "method": "acs_effective_rate_lower_bound"}
+
+
+@pytest.mark.parametrize("taxes, value, expected", [
+    ({"value": None, "status": "top_coded"}, {"value": None, "status": "top_coded"}, {"value": None, "status": "top_coded"}),
+    ({"value": 5000, "status": "ok"}, {"value": None, "status": "top_coded"}, {"value": None, "status": "top_coded"}),
+    ({"value": None, "status": "missing"}, {"value": 300000, "status": "ok"}, {"value": None, "status": "missing"}),
+])
+def test_no_rate_without_a_home_value_or_with_missing_taxes(taxes, value, expected):
+    assert pt.effective_rate(taxes, value) == expected
 
 
 def test_output_methods_and_values_validate(tmp_path):

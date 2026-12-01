@@ -49,6 +49,26 @@
     }
    ],
    "as_of": "2025"
+  },
+  "acs_effective_rate_lower_bound": {
+   "description": "Lower bound on the effective property tax rate: the Census reports this metro's median real estate taxes paid only as \"$10,000 or more\", so the rate is at least $10,000 ÷ median home value. The actual rate is higher by an unknown amount; show it as \"at least\".",
+   "inputs": [
+    {
+     "source": "U.S. Census Bureau",
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25103.dat",
+     "table": "B25103",
+     "estimate": "B25103_E001",
+     "license": "U.S. government work (17 U.S.C. § 105); cite the U.S. Census Bureau"
+    },
+    {
+     "source": "U.S. Census Bureau",
+     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25077.dat",
+     "table": "B25077",
+     "estimate": "B25077_E001",
+     "license": "U.S. government work (17 U.S.C. § 105); cite the U.S. Census Bureau"
+    }
+   ],
+   "as_of": "2025"
   }
  },
  "metros": {
@@ -5888,10 +5908,10 @@
     "method": "acs_home_value"
    },
    "rate": {
-    "value": null,
-    "status": "top_coded",
+    "value": 0.014457,
+    "status": "lower_bound",
     "tier": "estimated",
-    "method": "acs_effective_rate"
+    "method": "acs_effective_rate_lower_bound"
    }
   },
   "35660": {
@@ -7360,10 +7380,10 @@
     "method": "acs_home_value"
    },
    "rate": {
-    "value": null,
-    "status": "top_coded",
+    "value": 0.006228,
+    "status": "lower_bound",
     "tier": "estimated",
-    "method": "acs_effective_rate"
+    "method": "acs_effective_rate_lower_bound"
    }
   },
   "41980": {

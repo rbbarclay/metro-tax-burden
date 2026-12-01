@@ -257,7 +257,17 @@ test("propertyTax: renters $0; owners pay the metro rate on the median or entere
   assert.equal(median.source, "metro_median");
   near(median.amount, rate * houston.home_value.value);
   near(propertyTax({ tenure: "own", homeValue: 250000 }, houston).amount, rate * 250000);
-  assert.equal(propertyTax({ tenure: "own", homeValue: 500000 }, property["35620"]), null); // New York: taxes top-coded
+  assert.equal(median.lowerBound, false);
+});
+
+test("propertyTax: New York's rate is a lower bound (taxes paid top-coded at $10,000 or more)", () => {
+  const ny = property["35620"];
+  assert.equal(ny.rate.status, "lower_bound");
+  near(ny.rate.value, Math.round((10000 / ny.home_value.value) * 1e6) / 1e6);
+  const result = propertyTax({ tenure: "own" }, ny);
+  assert.equal(result.lowerBound, true);
+  near(result.amount, ny.rate.value * ny.home_value.value);
+  assert.equal(propertyTax({ tenure: "own" }, property["25020"]), null); // Guayama, PR: missing
 });
 
 test("property_tax.json covers the same 393 metros as metros.json", () => {

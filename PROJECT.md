@@ -49,7 +49,7 @@ Estimate the total state and local tax burden a household would pay in each U.S.
   - `wageFor(entry, metro)` in `web/calc.js`: entered hourly, or annual ÷ 2,080, else the metro median, labeled `source: "metro_median"` (plan 13.2).
   - Pipeline now needs `certifi`, `pandas` and `openpyxl`, as in time-to-afford.
   - The 6 Puerto Rico metros have no state income tax table; deciding how to show them is open (M8).
-- **M3 property tax (2026-12-01):** `pipeline/property_tax.py` reads ACS 2025 1-year B25103 (median real estate taxes paid) and B25077 (median home value) into `web/data/property_tax.json`: both inputs `observed`, the rate (taxes ÷ value) `estimated`, for all 393 metros (the national file costs nothing extra; the build plan scheduled the other 383 for M8). Parsing helpers copied from time-to-afford's rent.py. `propertyTax(housing, metro)` in `web/calc.js`: renters $0 (plan 13.5); owners pay the rate on the metro median or an entered home value. New York and San Jose have no rate because taxes paid are top-coded at "$10,000 or more"; Guayama, PR is missing. Pilot values are listed in DATA.md.
+- **M3 property tax (2026-12-01):** `pipeline/property_tax.py` reads ACS 2025 1-year B25103 (median real estate taxes paid) and B25077 (median home value) into `web/data/property_tax.json`: both inputs `observed`, the rate (taxes ÷ value) `estimated`, for all 393 metros (the national file costs nothing extra; the build plan scheduled the other 383 for M8). Parsing helpers copied from time-to-afford's rent.py. `propertyTax(housing, metro)` in `web/calc.js`: renters $0 (plan 13.5); owners pay the rate on the metro median or an entered home value. New York and San Jose have taxes paid top-coded at "$10,000 or more", so their rate is a labeled lower bound (see Decisions); Guayama, PR is missing. Pilot values are listed in DATA.md.
 - Check tables and rebuild the site bundle: `.venv/bin/python pipeline/taxtables.py --build` (add `--update-snapshot` after a deliberate table change)
 - Build property tax: `.venv/bin/python pipeline/property_tax.py` (downloads the ACS files on first run)
 - Build metros: `.venv/bin/python pipeline/wages.py --file data/raw/oesm25ma.zip && .venv/bin/python pipeline/metros.py` (downloads List 1 on first run)
@@ -76,6 +76,7 @@ Full list in plan section 13. In short:
 - **One earner (decided 2026-11-20):** the wage is one earner's pay; Married filing jointly means a single-earner couple, so FICA and the Social Security wage base apply to that one wage. Labeled in results; a second-earner input may come later (plan 13.11).
 - **Prior-year fallback (decided 2026-11-20):** where a state hasn't published a 2026 figure, the 2025 figure is used as is and labeled; each value records its year (plan 13.12, amends 13.4).
 - **Tax tables are hand-entered YAML (decided 2026-11-20),** not downloaded, because tax law comes as PDFs, worksheets and statutes. YAML lets each figure carry a comment citing its page or line. The pipeline validates them and hashes their parsed content for the snapshot test.
+- **Top-coded property taxes (decided 2026-12-01):** where the Census reports a metro's median taxes paid only as "$10,000 or more" (2025: New York, San Jose), the rate is shown as a lower bound, $10,000 ÷ median home value, with status `lower_bound` and its own method. `propertyTax` returns `lowerBound: true`, and the site must show the amount as "at least $X" with a note that the Census caps reported taxes at $10,000. An exception to showing special values as missing, because the bound is what the data says.
 - **Privacy:** user inputs never leave the browser or go into URLs.
 - **License:** MIT for code; data under each source's terms (DATA.md).
 - **Hosting:** GitHub Pages via `.github/workflows/pages.yml`, tests first, publishing `web/` without tests and `package.json`.
@@ -89,11 +90,12 @@ Full list in plan section 13. In short:
   - [x] State income tax (pilot states; the rest in M8) (and list which states give exemption credits): 17 done (AK, SD, TX, WA, PA, KY, IL, IN, NJ, KS, MO, DE, MD, OR, NY, MI, OH); exemption-credit states found so far: IA, UT, DE, OR, OH
   - [x] Metro-to-state mapping
   - [x] Median-wage fallback (OEWS)
-- [x] M3: Property tax (ACS B25103 ÷ B25077), all 393 metros (New York top-coded: decision pending)
+- [x] M3: Property tax (ACS B25103 ÷ B25077), all 393 metros (New York and San Jose as lower bounds)
 - [ ] M4: Sales tax, pilot metros
 - [ ] M5: Local income tax, pilot metros
 - [ ] M6: Burden calculation
 - [ ] M7: Front end and methodology page
+  - Show `lowerBound` property tax as "at least $X" with the Census $10,000 cap note; list the lower-bound metros on the methodology page.
 - [ ] M8: National base, all 393 metros
 - [ ] M9: State-by-state rollout of sales and local income tax
 - [x] Enable GitHub Pages for the repo (first deploy succeeded 2026-11-20)
