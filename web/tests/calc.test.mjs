@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { bracketTax, taxableIncome, incomeTax, fica, wageFor, recaptureTax } from "../calc.js";
+import { bracketTax, taxableIncome, incomeTax, fica, wageFor, recaptureTax, propertyTax } from "../calc.js";
 
 const bundle = JSON.parse(readFileSync(new URL("../data/tax-2026.json", import.meta.url), "utf8"));
 const federal = bundle.tables.US.income_tax;
@@ -243,4 +243,23 @@ test("Ohio 2026: $332 plus 2.75% over $26,050; exemption steps by income; $20 cr
   near(incomeTax(oh, 100000, "married_joint"), 332 + (100000 - 3800 - 26050) * 0.0275); // over $80,000: 2 x $1,900
   near(incomeTax(oh, 500000, "single"), 332 + (500000 - 26050) * 0.0275); // $500,000 or more: no exemption
   near(incomeTax(oh, 499999, "single"), 332 + (499999 - 1900 - 26050) * 0.0275);
+});
+
+// ---- Property tax (plan 11.3, 13.5).
+const property = JSON.parse(readFileSync(new URL("../data/property_tax.json", import.meta.url), "utf8")).metros;
+
+test("propertyTax: renters $0; owners pay the metro rate on the median or entered home value", () => {
+  const houston = property["26420"];
+  const rate = houston.rate.value;
+  near(rate, houston.taxes_paid.value / houston.home_value.value); // within the 6-decimal rounding
+  assert.deepEqual(propertyTax({ tenure: "rent" }, houston), { amount: 0, source: "renter" });
+  const median = propertyTax({ tenure: "own" }, houston);
+  assert.equal(median.source, "metro_median");
+  near(median.amount, rate * houston.home_value.value);
+  near(propertyTax({ tenure: "own", homeValue: 250000 }, houston).amount, rate * 250000);
+  assert.equal(propertyTax({ tenure: "own", homeValue: 500000 }, property["35620"]), null); // New York: taxes top-coded
+});
+
+test("property_tax.json covers the same 393 metros as metros.json", () => {
+  assert.deepEqual(Object.keys(property).sort(), Object.keys(metros).sort());
 });

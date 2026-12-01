@@ -52,6 +52,15 @@ Checked 2026-11-20. Each table's YAML header quotes its sources, and its `method
 - **Terms:** checked 2026-11-09 for time-to-afford on the BLS copyright page (https://www.bls.gov/opub/copyright-information.htm): public domain; cite BLS.
 - **Attribution text:** "Source: U.S. Bureau of Labor Statistics, OEWS"
 
+### Census ACS 1-year: property tax (`pipeline/property_tax.py` → `web/data/property_tax.json`)
+- **Publisher:** U.S. Census Bureau, American Community Survey 2025 1-year estimates (paired with tax year 2026, plan 13.4)
+- **Files:** keyless table-based summary files, `https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25103.dat` (downloaded 2026-12-01) and `acsdt1y2025-b25077.dat` plus `documentation/Geos20251YR.txt` (copied from time-to-afford's 2026-11-09 download).
+- **Tables:** **B25103** `E001` median real estate taxes paid, owner-occupied units (top code 10001 = "$10,000 or more"); **B25077** `E001` median value, owner-occupied units (top code 2000001). Effective rate = B25103 ÷ B25077, tier `estimated` (a ratio of medians).
+- **Coverage:** 390 of 393 metros have a rate. **New York** and San Jose have taxes paid top-coded ($10,000 or more); Guayama, PR is missing from both tables.
+- **Checks (2026-12-01):** for all 532 metro and micro areas with complete values, the overall median taxes paid (E001) lies between the with-mortgage (E002) and without-mortgage (E003) medians, as it must. Pilot values (taxes paid / home value / rate): Philadelphia $5,083 / $395,900 / 1.284%; Columbus $4,433 / $347,600 / 1.275%; Detroit $3,658 / $284,200 / 1.287%; Baltimore $4,107 / $419,800 / 0.978%; Louisville $2,337 / $288,400 / 0.810%; Kansas City $3,555 / $331,600 / 1.072%; Portland $5,103 / $575,500 / 0.887%; Seattle $6,511 / $771,100 / 0.844%; Houston $4,913 / $329,000 / 1.493%; New York top-coded / $691,700. **Not yet compared** with data.census.gov.
+- **Terms:** U.S. government work (17 U.S.C. § 105); time-to-afford checked the Census terms for the same summary files on 2026-11-09.
+- **Attribution text:** "Source: U.S. Census Bureau, American Community Survey"
+
 ### Census Bureau / OMB: metro delineation (`pipeline/metros.py` → `web/data/metros.json`)
 - **Publisher:** U.S. Census Bureau, from OMB Bulletin 23-01 (July 2023 delineations), the definitions ACS 2025 and OEWS May 2025 both use.
 - **URL:** https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx (List 1: CBSAs, counties and states). Downloaded 2026-12-01.
@@ -65,5 +74,4 @@ All **UNVERIFIED**: URLs, table IDs and terms must be checked on the publisher's
 
 - **State revenue departments:** income tax tables for the remaining states; sales tax rate files.
 - **Local jurisdictions:** ordinances and rate notices for local income taxes (plan section 5).
-- **Census ACS 1-year (2025):** B25103 median real estate taxes paid, B25077 median home value.
 - **Census:** county population estimates for weighting county-level taxes (M5).

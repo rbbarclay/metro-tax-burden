@@ -49,7 +49,9 @@ Estimate the total state and local tax burden a household would pay in each U.S.
   - `wageFor(entry, metro)` in `web/calc.js`: entered hourly, or annual ÷ 2,080, else the metro median, labeled `source: "metro_median"` (plan 13.2).
   - Pipeline now needs `certifi`, `pandas` and `openpyxl`, as in time-to-afford.
   - The 6 Puerto Rico metros have no state income tax table; deciding how to show them is open (M8).
+- **M3 property tax (2026-12-01):** `pipeline/property_tax.py` reads ACS 2025 1-year B25103 (median real estate taxes paid) and B25077 (median home value) into `web/data/property_tax.json`: both inputs `observed`, the rate (taxes ÷ value) `estimated`, for all 393 metros (the national file costs nothing extra; the build plan scheduled the other 383 for M8). Parsing helpers copied from time-to-afford's rent.py. `propertyTax(housing, metro)` in `web/calc.js`: renters $0 (plan 13.5); owners pay the rate on the metro median or an entered home value. New York and San Jose have no rate because taxes paid are top-coded at "$10,000 or more"; Guayama, PR is missing. Pilot values are listed in DATA.md.
 - Check tables and rebuild the site bundle: `.venv/bin/python pipeline/taxtables.py --build` (add `--update-snapshot` after a deliberate table change)
+- Build property tax: `.venv/bin/python pipeline/property_tax.py` (downloads the ACS files on first run)
 - Build metros: `.venv/bin/python pipeline/wages.py --file data/raw/oesm25ma.zip && .venv/bin/python pipeline/metros.py` (downloads List 1 on first run)
 - Setup: `uv venv .venv && uv pip install -p .venv -r pipeline/requirements.txt`
 - Tests: `.venv/bin/pytest pipeline` and `cd web && node --test tests/`
@@ -87,7 +89,7 @@ Full list in plan section 13. In short:
   - [x] State income tax (pilot states; the rest in M8) (and list which states give exemption credits): 17 done (AK, SD, TX, WA, PA, KY, IL, IN, NJ, KS, MO, DE, MD, OR, NY, MI, OH); exemption-credit states found so far: IA, UT, DE, OR, OH
   - [x] Metro-to-state mapping
   - [x] Median-wage fallback (OEWS)
-- [ ] M3: Property tax (ACS B25103 ÷ B25077), pilot metros
+- [x] M3: Property tax (ACS B25103 ÷ B25077), all 393 metros (New York top-coded: decision pending)
 - [ ] M4: Sales tax, pilot metros
 - [ ] M5: Local income tax, pilot metros
 - [ ] M6: Burden calculation
