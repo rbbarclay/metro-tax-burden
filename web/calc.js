@@ -36,6 +36,31 @@ export function bracketTax(rows, taxable) {
 }
 
 /**
+ * Tax with New York-style benefit recapture (Tax Law § 601(d); IT-201 tax computation
+ * worksheets), for taxable income `taxable` and income `agi`, recapture {start, phase_in, flat_above}.
+ * Fully phased in, all taxable income is taxed at the rate of its bracket. Partly phased in:
+ * - in or below the bracket holding `start`: schedule tax plus (flat tax - schedule tax) x f,
+ *   f = (agi - start) / phase_in;
+ * - in a higher bracket k starting at t: schedule tax + base + increment x f, where
+ *   base = previous rate x t - schedule tax at t, increment = (rate - previous rate) x t,
+ *   and f = (agi - t) / phase_in, at most 1.
+ * f is rounded to four decimals, as the worksheets say. Above `flat_above`, the top rate on all of it.
+ */
+export function recaptureTax(rows, taxable, agi, { start, phase_in, flat_above }) {
+  const scheduleTax = bracketTax(rows, taxable);
+  if (agi <= start) return scheduleTax;
+  if (agi > flat_above) return rows.at(-1).rate * taxable;
+  const phase = (excess) => Math.round(Math.min(excess / phase_in, 1) * 1e4) / 1e4;
+  const k = Math.max(0, rows.findLastIndex((r) => taxable > r.over));
+  const m = rows.findLastIndex((r) => start > r.over);
+  if (k <= m) return scheduleTax + (rows[m].rate * taxable - scheduleTax) * phase(agi - start);
+  const t = rows[k].over;
+  const base = rows[k - 1].rate * t - ("base" in rows[k] ? rows[k].base : bracketTax(rows, t));
+  const increment = (rows[k].rate - rows[k - 1].rate) * t;
+  return scheduleTax + base + increment * phase(agi - t);
+}
+
+/**
  * Personal exemption: zero above the table's income limit if it has one, or the
  * phase-out step for the wage if it has a phase-out.
  */
@@ -80,7 +105,9 @@ export function personalExemptionCredit(table, wage, status) {
  */
 export function incomeTax(table, wage, status, federalTax) {
   const fs = table.filing_status[status];
-  const tax = bracketTax(v(fs.brackets), taxableIncome(table, wage, status, federalTax));
+  const taxable = taxableIncome(table, wage, status, federalTax);
+  const tax = fs.recapture ? recaptureTax(v(fs.brackets), taxable, wage, v(fs.recapture))
+    : bracketTax(v(fs.brackets), taxable);
   return Math.max(0, tax - personalExemptionCredit(table, wage, status));
 }
 

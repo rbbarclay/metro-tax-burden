@@ -217,3 +217,20 @@ def test_repo_tables_are_valid_match_snapshot_and_bundle():
     assert taxtables.check_all() == []
     assert taxtables.check_snapshot() == []
     assert taxtables.check_bundle() == []
+
+
+RECAPTURE = {"value": {"start": 107650, "phase_in": 50000, "flat_above": 25000000}, "tier": "estimated", "method": "xx_2026"}
+
+
+def test_recapture_is_allowed():
+    assert taxtables.check_table("t", mutated(lambda t: single(t).update(recapture=RECAPTURE))) == []
+
+
+@pytest.mark.parametrize("value, message", [
+    ({"start": 107650, "phase_in": 50000}, "must have exactly start, phase_in, flat_above"),
+    ({"start": 107650, "phase_in": 0, "flat_above": 25000000}, "must be positive numbers"),
+    ({"start": 30000000, "phase_in": 50000, "flat_above": 25000000}, "start must be below flat_above"),
+])
+def test_invalid_recapture_is_rejected(value, message):
+    errors = taxtables.check_table("t", mutated(lambda t: single(t).update(recapture={**RECAPTURE, "value": value})))
+    assert any(message in e for e in errors), errors

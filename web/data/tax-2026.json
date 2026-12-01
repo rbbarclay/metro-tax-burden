@@ -1362,6 +1362,217 @@
     "tax_year": 2026
    }
   },
+  "state:NY": {
+   "income_tax": {
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "ny_601_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "base": 0,
+         "over": 0,
+         "rate": 0.039
+        },
+        {
+         "base": 669,
+         "over": 17150,
+         "rate": 0.044
+        },
+        {
+         "base": 953,
+         "over": 23600,
+         "rate": 0.0515
+        },
+        {
+         "base": 1174,
+         "over": 27900,
+         "rate": 0.054
+        },
+        {
+         "base": 8391,
+         "over": 161550,
+         "rate": 0.059
+        },
+        {
+         "base": 17928,
+         "over": 323200,
+         "rate": 0.0685
+        },
+        {
+         "base": 143430,
+         "over": 2155350,
+         "rate": 0.0965
+        },
+        {
+         "base": 417939,
+         "over": 5000000,
+         "rate": 0.103
+        },
+        {
+         "base": 2477939,
+         "over": 25000000,
+         "rate": 0.109
+        }
+       ]
+      },
+      "personal_exemption": {
+       "method": "ny_no_exemption",
+       "tier": "observed",
+       "value": 0
+      },
+      "recapture": {
+       "method": "ny_recapture",
+       "tier": "estimated",
+       "value": {
+        "flat_above": 25000000,
+        "phase_in": 50000,
+        "start": 107650
+       }
+      },
+      "standard_deduction": {
+       "method": "ny_std_2025",
+       "tier": "observed",
+       "value": 16050,
+       "year": 2025
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "ny_601_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "base": 0,
+         "over": 0,
+         "rate": 0.039
+        },
+        {
+         "base": 332,
+         "over": 8500,
+         "rate": 0.044
+        },
+        {
+         "base": 473,
+         "over": 11700,
+         "rate": 0.0515
+        },
+        {
+         "base": 586,
+         "over": 13900,
+         "rate": 0.054
+        },
+        {
+         "base": 4191,
+         "over": 80650,
+         "rate": 0.059
+        },
+        {
+         "base": 12141,
+         "over": 215400,
+         "rate": 0.0685
+        },
+        {
+         "base": 71198,
+         "over": 1077550,
+         "rate": 0.0965
+        },
+        {
+         "base": 449714,
+         "over": 5000000,
+         "rate": 0.103
+        },
+        {
+         "base": 2509714,
+         "over": 25000000,
+         "rate": 0.109
+        }
+       ]
+      },
+      "personal_exemption": {
+       "method": "ny_no_exemption",
+       "tier": "observed",
+       "value": 0
+      },
+      "recapture": {
+       "method": "ny_recapture",
+       "tier": "estimated",
+       "value": {
+        "flat_above": 25000000,
+        "phase_in": 50000,
+        "start": 107650
+       }
+      },
+      "standard_deduction": {
+       "method": "ny_std_2025",
+       "tier": "observed",
+       "value": 8000,
+       "year": 2025
+      }
+     }
+    },
+    "jurisdiction": "state:NY",
+    "kind": "income_tax",
+    "methods": {
+     "ny_601_2026": {
+      "as_of": "2025-07-11",
+      "description": "2026 rate schedules, 3.9% to 10.9%, with bases as printed (Tax Law § 601(a)(1)(vii), (c)(1)(vii)).",
+      "inputs": [
+       {
+        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "source": "New York State Senate",
+        "title": "Tax Law § 601",
+        "url": "https://www.nysenate.gov/legislation/laws/TAX/601"
+       }
+      ]
+     },
+     "ny_no_exemption": {
+      "as_of": "2025-12",
+      "description": "New York allows no personal exemption for the taxpayer or spouse; its $1,000 exemption is for dependents, which v1 doesn't model.",
+      "inputs": [
+       {
+        "license": "State publication; reuse terms UNVERIFIED",
+        "source": "New York State Department of Taxation and Finance",
+        "title": "IT-201-I (2025), line 36",
+        "url": "https://www.tax.ny.gov/pdf/current_forms/it/it201i.pdf"
+       }
+      ]
+     },
+     "ny_recapture": {
+      "as_of": "2025-12",
+      "description": "Tax benefit recapture for New York AGI over $107,650: over a $50,000 phase-in, all taxable income moves to the rate of its bracket; over $25,000,000 AGI, 10.9% on all of it. Thresholds and the rule are from the 2025 IT-201 tax computation worksheets; applying the rule to the 2026 rates is an estimate until the 2026 worksheets are published.",
+      "inputs": [
+       {
+        "license": "State publication; reuse terms UNVERIFIED",
+        "source": "New York State Department of Taxation and Finance",
+        "title": "IT-201-I (2025), Tax computation - New York adjusted gross income of more than $107,650",
+        "url": "https://www.tax.ny.gov/pdf/current_forms/it/it201i.pdf"
+       },
+       {
+        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "source": "New York State Senate",
+        "title": "Tax Law § 601(d)",
+        "url": "https://www.nysenate.gov/legislation/laws/TAX/601"
+       }
+      ]
+     },
+     "ny_std_2025": {
+      "as_of": "2025-12",
+      "description": "Standard deduction of $8,000 (single, not claimed as a dependent) or $16,050 (married filing jointly), from the 2025 IT-201 instructions. Used for 2026 until the 2026 instructions are published.",
+      "inputs": [
+       {
+        "license": "State publication; reuse terms UNVERIFIED",
+        "source": "New York State Department of Taxation and Finance",
+        "title": "IT-201-I (2025), line 34 standard deduction table",
+        "url": "https://www.tax.ny.gov/pdf/current_forms/it/it201i.pdf"
+       }
+      ]
+     }
+    },
+    "tax_year": 2026
+   }
+  },
   "state:OR": {
    "income_tax": {
     "filing_status": {

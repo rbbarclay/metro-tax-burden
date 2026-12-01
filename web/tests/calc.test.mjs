@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { bracketTax, taxableIncome, incomeTax, fica, wageFor } from "../calc.js";
+import { bracketTax, taxableIncome, incomeTax, fica, wageFor, recaptureTax } from "../calc.js";
 
 const bundle = JSON.parse(readFileSync(new URL("../data/tax-2026.json", import.meta.url), "utf8"));
 const federal = bundle.tables.US.income_tax;
@@ -192,4 +192,40 @@ test("metros.json: every metro's states and default state are known, with a medi
     assert.equal(m.default_state, m.states[0], code);
   }
   assert.deepEqual(metros["37980"].states, ["PA", "NJ", "DE", "MD"]);
+});
+
+// ---- New York benefit recapture. The rule is checked against the 2025 IT-201 worksheets (2025 schedules, bases as printed).
+const rowsFrom = (list) => list.map(([over, rate, base]) => ({ over, rate, base }));
+const ny2025Joint = rowsFrom([[0, 0.04, 0], [17150, 0.045, 686], [23600, 0.0525, 976], [27900, 0.055, 1202], [161550, 0.06, 8553],
+  [323200, 0.0685, 18252], [2155350, 0.0965, 143754], [5000000, 0.103, 418263], [25000000, 0.109, 2478263]]);
+const ny2025Single = rowsFrom([[0, 0.04, 0], [8500, 0.045, 340], [11700, 0.0525, 484], [13900, 0.055, 600], [80650, 0.06, 4271],
+  [215400, 0.0685, 12356], [1077550, 0.0965, 71413], [5000000, 0.103, 449929], [25000000, 0.109, 2509929]]);
+const RECAPTURE = { start: 107650, phase_in: 50000, flat_above: 25000000 };
+
+test("recaptureTax reproduces the 2025 IT-201 worksheets' Recapture Base and Incremental Benefit amounts", () => {
+  // [rows, bracket start, Recapture Base, Incremental Benefit] as printed on each worksheet.
+  const worksheets = [[ny2025Joint, 161550, 333, 807], [ny2025Joint, 323200, 1140, 2747], [ny2025Joint, 2155350, 3887, 60350],
+    [ny2025Joint, 5000000, 64237, 32500], [ny2025Single, 1077550, 2399, 30172]];
+  for (const [rows, t, base, increment] of worksheets) {
+    const x = t + 1; // taxable income just into the bracket
+    within(recaptureTax(rows, x, x, RECAPTURE) - bracketTax(rows, x), base, 1); // nothing phased in yet
+    within(recaptureTax(rows, x, t + 50000, RECAPTURE) - bracketTax(rows, x), base + increment, 1.5); // fully phased in
+  }
+});
+
+test("recaptureTax: first worksheet phase-in, flat rate once phased in, top rate on all income over $25 million", () => {
+  const s = bracketTax(ny2025Joint, 120000);
+  near(recaptureTax(ny2025Joint, 120000, 100000, RECAPTURE), s); // AGI not over $107,650
+  near(recaptureTax(ny2025Joint, 120000, 130000, RECAPTURE), s + (0.055 * 120000 - s) * 0.447); // (130,000 - 107,650) / 50,000
+  near(recaptureTax(ny2025Joint, 150000, 157650, RECAPTURE), 0.055 * 150000); // worksheet line 3: AGI $157,650 or more
+  near(recaptureTax(ny2025Joint, 24000000, 25000001, RECAPTURE), 0.109 * 24000000); // worksheet 6
+});
+
+test("New York 2026: 3.9% schedule, standard deduction, recapture above $107,650", () => {
+  const ny = state("NY");
+  near(incomeTax(ny, 60000, "single"), 586 + (60000 - 8000 - 13900) * 0.054);
+  const x = 150000 - 8000; // single, in the 5.9% bracket that holds $107,650
+  const s = 4191 + (x - 80650) * 0.059;
+  near(incomeTax(ny, 150000, "single"), s + (0.059 * x - s) * 0.847); // (150,000 - 107,650) / 50,000
+  near(incomeTax(ny, 400000, "married_joint"), 0.0685 * (400000 - 16050)); // fully phased in: 6.85% on all of it
 });

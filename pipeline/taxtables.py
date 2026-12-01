@@ -35,6 +35,12 @@ Where a state lets federal income tax be subtracted (Oregon), the filing status
 has `federal_tax_subtraction`: rows of {at_least, value}, the most federal tax
 that may be subtracted once income is at least each threshold. The first row
 starts at 0; thresholds increase, values never rise.
+Where a state recaptures the benefit of its lower brackets from high earners
+(New York, Tax Law § 601(d)), the filing status has `recapture`:
+{start, phase_in, flat_above}. Above `start` income, the tax moves toward the
+rate of the bracket the taxable income is in, applied to all of it, over
+`phase_in` dollars of income; above `flat_above` income, the top rate applies to
+all of it. The recapture amounts are derived from the brackets (calc.js).
 
 Any value may carry `year: <tax_year - 1>` when the state hasn't published the
 figure for the tax year yet (plan 13.12). It is used as is, not adjusted, and
@@ -127,6 +133,8 @@ def _check_income_tax(label: str, t: dict, methods: dict) -> list[str]:
                 errors += _check_amount(f"{where}.{field}", entry[field], methods)
         if "personal_exemption_credit_income_limit" in entry and "personal_exemption_credit" not in entry:
             errors.append(f"{where}: personal_exemption_credit_income_limit needs personal_exemption_credit")
+        if "recapture" in entry:
+            errors += _check_recapture(f"{where}.recapture", entry["recapture"], methods)
         if "federal_tax_subtraction" in entry:
             errors += _check_phaseout(f"{where}.federal_tax_subtraction",
                                       entry["federal_tax_subtraction"], methods, key="at_least")
@@ -189,6 +197,21 @@ def _check_rate(where: str, v, methods: dict) -> list[str]:
     errors = _check_tagged(where, v, methods)
     if not errors and not (_is_number(v.get("value")) and 0 <= v["value"] < 1):
         errors.append(f"{where}: value must be a fraction from 0 to under 1")
+    return errors
+
+
+def _check_recapture(where: str, v, methods: dict) -> list[str]:
+    errors = _check_tagged(where, v, methods)
+    if errors:
+        return errors
+    r = v.get("value")
+    keys = ("start", "phase_in", "flat_above")
+    if not isinstance(r, dict) or set(r) != set(keys):
+        return [f"{where}: value must have exactly {', '.join(keys)}"]
+    if not all(_is_number(r[k]) and r[k] > 0 for k in keys):
+        return [f"{where}: {', '.join(keys)} must be positive numbers"]
+    if r["start"] >= r["flat_above"]:
+        errors.append(f"{where}: start must be below flat_above")
     return errors
 
 
