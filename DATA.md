@@ -69,7 +69,7 @@ Checked 2026-11-20. Each table's YAML header quotes its sources, and its `method
 - **Attribution text:** "Source: U.S. Census Bureau, OMB metropolitan delineations (July 2023)"
 
 ### State revenue departments and Census: sales tax, pilot metros (`pipeline/sales_tax.py` → `web/data/sales_tax.json`)
-Combined state and local general sales tax rates, weighted by population within each metro's counties in each state. Downloaded 2026-12-01 into `data/raw/sales/` unless noted. **Reuse terms:** each site shows a copyright notice; no terms page granting reuse was found (**UNVERIFIED**). Only the rates, which are facts of law, are used. Kansas's terms of service say "Some of the information may be protected by copyright" and that the user "must assume any and all responsibility for obtaining appropriate permission"; flagged for the owner's decision.
+Combined state and local general sales tax rates, weighted by population within each metro's counties in each state. Downloaded 2026-12-01 into `data/raw/sales/` unless noted. **Reuse terms:** each site shows a copyright notice; no terms page granting reuse was found (**UNVERIFIED**). Only the rates, which are facts of law, are used. Kansas's terms of service say "Some of the information may be protected by copyright" and that the user "must assume any and all responsibility for obtaining appropriate permission". **Decided 2026-12-01 (owner):** keep using the file; tax rates are facts of law and not copyrightable, and only the rates are taken.
 
 | State | Source | Rates in effect | Notes |
 |---|---|---|---|
