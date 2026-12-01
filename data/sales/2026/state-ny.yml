@@ -1,0 +1,30 @@
+# New York sales and use tax, combined state + local rates.
+# Source: NYS Department of Taxation and Finance, Publication 718 (2/25), "New York State Sales and Use Tax Rates by
+#   Jurisdiction, Effective March 1, 2025" (the current posted revision, fetched 2026-12-01): "The following list
+#   includes the state tax rate combined with any county and city sales tax currently in effect". Lines quoted below.
+#   "*Rates in these jurisdictions include 3/8% imposed for the benefit of the Metropolitan Commuter Transportation District."
+# Only the New York metro's NY counties are entered (pilot). Place codes are Census place FIPS.
+kind: sales_tax
+jurisdiction: state:NY
+methods:
+  ny_pub718_2025:
+    description: Combined state and local sales tax rates by county and city, NYS Publication 718 (effective March 1, 2025).
+    as_of: "2025-03-01"
+    inputs:
+      - source: New York State Department of Taxation and Finance
+        title: Publication 718, New York State Sales and Use Tax Rates by Jurisdiction (2/25)
+        url: https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf
+        license: State publication; reuse terms UNVERIFIED
+counties:
+  "005": {name: Bronx, value: 0.08875, tier: observed, method: ny_pub718_2025}        # "*New York City 8⅞"
+  "047": {name: Kings, value: 0.08875, tier: observed, method: ny_pub718_2025}
+  "061": {name: New York, value: 0.08875, tier: observed, method: ny_pub718_2025}
+  "081": {name: Queens, value: 0.08875, tier: observed, method: ny_pub718_2025}
+  "085": {name: Richmond, value: 0.08875, tier: observed, method: ny_pub718_2025}
+  "059": {name: Nassau, value: 0.08625, tier: observed, method: ny_pub718_2025}       # "*Nassau 8⅝"
+  "103": {name: Suffolk, value: 0.0875, tier: observed, method: ny_pub718_2025}       # "*Suffolk 8¾"
+  "079": {name: Putnam, value: 0.08375, tier: observed, method: ny_pub718_2025}       # "*Putnam 8⅜"
+  "087": {name: Rockland, value: 0.08375, tier: observed, method: ny_pub718_2025}     # "*Rockland 8⅜"
+  "119": {name: Westchester, value: 0.08375, tier: observed, method: ny_pub718_2025}  # "*Westchester – except 8⅜"; Mount Vernon, New Rochelle, White Plains also 8⅜
+places:
+  - {county: "119", place: "84000", name: Yonkers, value: 0.08875, tier: observed, method: ny_pub718_2025}  # "*Yonkers (city) 8⅞"

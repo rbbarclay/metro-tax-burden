@@ -68,10 +68,34 @@ Checked 2026-11-20. Each table's YAML header quotes its sources, and its `method
 - **Terms:** U.S. government work (17 U.S.C. § 105). **UNVERIFIED:** no Census reuse page was reviewed for this file.
 - **Attribution text:** "Source: U.S. Census Bureau, OMB metropolitan delineations (July 2023)"
 
+### State revenue departments and Census: sales tax, pilot metros (`pipeline/sales_tax.py` → `web/data/sales_tax.json`)
+Combined state and local general sales tax rates, weighted by population within each metro's counties in each state. Downloaded 2026-12-01 into `data/raw/sales/` unless noted. **Reuse terms:** each site shows a copyright notice; no terms page granting reuse was found (**UNVERIFIED**). Only the rates, which are facts of law, are used. Kansas's terms of service say "Some of the information may be protected by copyright" and that the user "must assume any and all responsibility for obtaining appropriate permission"; flagged for the owner's decision.
+
+| State | Source | Rates in effect | Notes |
+|---|---|---|---|
+| WA | DOR location codes and rate tables, `https://dor.wa.gov/sites/default/files/2026-08/Rates_26Q4.zip` (`Name, Code, State, Local, RTA, Rate`) | Oct 1 - Dec 31, 2026 | Codes CC00 = unincorporated county; codes 40-42 (outside Sound Transit) left out. Footer: "All rights reserved." |
+| TX | Comptroller city rate file, `https://comptroller.texas.gov/taxes/sales/docs/city-rates.xlsx` (sheet Oct26) | Oct 2026 | `TotalTax` includes the 6.25% state rate. Unincorporated: most common rate of the county's unincorporated communities |
+| MO | DOR Jurisdiction and Total Rate Database Q4 2026 (`dor-jurisdiction-total-rate-q4-2026.xlsx`); city names from the Q4 2026 Tax Rates Breakdown report | Q4 2026 | `Sales` column (combined); jurisdiction codes ending `-000` |
+| KS | DOR Publication 1700, `https://www.ksrevenue.gov/pdf/pub17001026.xlsx` (no longer a PDF) | Oct 1, 2026 | `Total Tax Rate Non Food`; rows flagged "Special Districts" left out. Saved by the fetch tool on 2026-12-01 |
+| OH | "Sales and Use Tax Rates by County - October 1, 2026 - December 31, 2026" (tax.ohio.gov; saved by the user, the site refuses automated fetches) | Q4 2026 | County and COTA transit-area rates, hand-entered |
+| NY | Publication 718 (2/25), `https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf` | Mar 1, 2025 (current revision) | Hand-entered |
+| PA | pa.gov Sales, Use and Hotel Occupancy Tax page | 2026 | 6%, +1% Allegheny, +2% Philadelphia; quoted from a page summary, **recheck** |
+| NJ | Tax Topic Bulletin S&U-4 (Rev. 07/22) | Current | 6.625%. Salem County half rate (in-person goods sales at Salem County stores) and UEZ rate not applied |
+| MD | Tax-General § 11-104(a) (mgaleg.maryland.gov) | Current | 6%; "no local sales tax" not confirmed from an official page (**UNVERIFIED**) |
+| MI | MCL 205.52 (legislature.mi.gov) | Current | 6% |
+| KY | revenue.ky.gov Sales & Use Tax page | Current | 6%; "There are no local sales and use taxes in Kentucky." |
+| IN | in.gov/dor sales tax page | Current | 7% |
+| DE | revenue.delaware.gov (Gross Receipts Tax; no sales tax listed) | Current | 0%; no official "no sales tax" statement found (**UNVERIFIED**) |
+| OR | oregon.gov/dor Sales tax page | Current | 0%: "Oregon doesn't have a general sales or use/transaction tax." |
+
+- **Weights:** Census Vintage 2025 sub-county population estimates, `https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv` (SUMLEV 050 county totals, 157 places within counties; the balance is total minus places). U.S. government work.
+- **Checks (2026-12-01):** spot rates match the source files (Seattle 10.55%, Houston 8.25%, unincorporated Harris 7.25%, Olathe 9.475%, Kansas City MO in Jackson County 8.975%, Vancouver WA 8.9%). 9 small places are unmatched (largest: Shoreacres TX, 1,535 people) and use their county's rate.
+- **Attribution text:** "Sources: state revenue departments; U.S. Census Bureau"
+
 ## Planned
 
 All **UNVERIFIED**: URLs, table IDs and terms must be checked on the publisher's site before use.
 
-- **State revenue departments:** income tax tables for the remaining states; sales tax rate files.
+- **State revenue departments:** income tax tables and sales tax rates for the remaining states.
 - **Local jurisdictions:** ordinances and rate notices for local income taxes (plan section 5).
 - **Census:** county population estimates for weighting county-level taxes (M5).

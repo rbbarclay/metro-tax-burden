@@ -1,0 +1,39 @@
+# Ohio sales and use tax, combined state + county + transit rates, October 1 - December 31, 2026.
+# Source: Ohio Department of Taxation, "Sales and Use Tax Rates by County - October 1, 2026 - December 31, 2026"
+#   (page saved by the user 2026-12-01; tax.ohio.gov refuses automated fetches). "State Rate | 5.75%".
+#   County rows quoted below as "County | UST1 code | rate". Transit area definitions: "Delaware - COTA: Those
+#   portions of the Cities of Columbus, Dublin & Westerville located in Delaware County"; "Fairfield - COTA: Those
+#   portions of the Cities of Columbus & Reynoldsburg located in Fairfield County"; "Licking - COTA: That portion
+#   of the City of Reynoldsburg located in Licking County"; "Union - COTA: That portion of the City of Dublin
+#   located in Union County". Franklin County's 8.00% already includes COTA countywide.
+# Only the Columbus metro's counties are entered (pilot). Place codes are Census place FIPS.
+kind: sales_tax
+jurisdiction: state:OH
+methods:
+  oh_county_rates_2026q4:
+    description: Combined state, county and transit (COTA) sales tax rates by county, October 1 - December 31, 2026, Ohio Department of Taxation.
+    as_of: "2026-10-01"
+    inputs:
+      - source: Ohio Department of Taxation
+        title: Sales and Use Tax Rates by County - October 1, 2026 - December 31, 2026
+        url: https://tax.ohio.gov
+        license: State publication; reuse terms UNVERIFIED
+counties:
+  "041": {name: Delaware, value: 0.07, tier: observed, method: oh_county_rates_2026q4}     # Delaware | 21 | 7.00%
+  "045": {name: Fairfield, value: 0.0675, tier: observed, method: oh_county_rates_2026q4}  # Fairfield | 23 | 6.75%
+  "049": {name: Franklin, value: 0.08, tier: observed, method: oh_county_rates_2026q4}     # Franklin | 25 | 8.00%
+  "073": {name: Hocking, value: 0.0725, tier: observed, method: oh_county_rates_2026q4}    # Hocking | 37 | 7.25%
+  "089": {name: Licking, value: 0.0725, tier: observed, method: oh_county_rates_2026q4}    # Licking | 45 | 7.25%
+  "097": {name: Madison, value: 0.07, tier: observed, method: oh_county_rates_2026q4}      # Madison | 49 | 7.00%
+  "117": {name: Morrow, value: 0.0725, tier: observed, method: oh_county_rates_2026q4}     # Morrow | 59 | 7.25%
+  "127": {name: Perry, value: 0.0725, tier: observed, method: oh_county_rates_2026q4}      # Perry | 64 | 7.25%
+  "129": {name: Pickaway, value: 0.0725, tier: observed, method: oh_county_rates_2026q4}   # Pickaway | 65 | 7.25%
+  "159": {name: Union, value: 0.07, tier: observed, method: oh_county_rates_2026q4}        # Union | 80 | 7.00%
+places:
+  - {county: "041", place: "18000", name: Columbus (COTA), value: 0.08, tier: observed, method: oh_county_rates_2026q4}      # Delaware (COTA) | 96 | 8.00%
+  - {county: "041", place: "22694", name: Dublin (COTA), value: 0.08, tier: observed, method: oh_county_rates_2026q4}
+  - {county: "041", place: "83342", name: Westerville (COTA), value: 0.08, tier: observed, method: oh_county_rates_2026q4}
+  - {county: "045", place: "18000", name: Columbus (COTA), value: 0.0775, tier: observed, method: oh_county_rates_2026q4}    # Fairfield (COTA) | 93 | 7.75%
+  - {county: "045", place: "66390", name: Reynoldsburg (COTA), value: 0.0775, tier: observed, method: oh_county_rates_2026q4}
+  - {county: "089", place: "66390", name: Reynoldsburg (COTA), value: 0.0825, tier: observed, method: oh_county_rates_2026q4} # Licking (COTA) | 94 | 8.25%
+  - {county: "159", place: "22694", name: Dublin (COTA), value: 0.08, tier: observed, method: oh_county_rates_2026q4}        # Union (COTA) | 98 | 8.00%

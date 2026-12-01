@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { bracketTax, taxableIncome, incomeTax, fica, wageFor, recaptureTax, propertyTax } from "../calc.js";
+import { bracketTax, taxableIncome, incomeTax, fica, wageFor, recaptureTax, propertyTax, salesTax } from "../calc.js";
 
 const bundle = JSON.parse(readFileSync(new URL("../data/tax-2026.json", import.meta.url), "utf8"));
 const federal = bundle.tables.US.income_tax;
@@ -272,4 +272,31 @@ test("propertyTax: New York's rate is a lower bound (taxes paid top-coded at $10
 
 test("property_tax.json covers the same 393 metros as metros.json", () => {
   assert.deepEqual(Object.keys(property).sort(), Object.keys(metros).sort());
+});
+
+// ---- Sales tax (plan 11.4, 13.6).
+const sales = JSON.parse(readFileSync(new URL("../data/sales_tax.json", import.meta.url), "utf8")).metros;
+
+test("salesTax: none until spending is entered; then spending x the state side's rate", () => {
+  const seattle = sales["42660"].states.WA.rate;
+  assert.equal(salesTax(null, seattle), null);
+  assert.equal(salesTax(undefined, seattle), null);
+  const result = salesTax(20000, seattle);
+  near(result.amount, 20000 * seattle.value);
+  assert.equal(result.approximate, true);
+  assert.equal(salesTax(20000, { value: null, tier: "estimated" }), null);
+});
+
+test("sales_tax.json: each pilot metro has a rate for every state it spans, within the source rates", () => {
+  for (const [cbsa, m] of Object.entries(sales)) {
+    assert.deepEqual(Object.keys(m.states), metros[cbsa].states, cbsa);
+  }
+  const portland = sales["38900"].states;
+  assert.equal(salesTax(10000, portland.OR.rate).amount, 0); // Oregon: no sales tax
+  assert.equal(portland.OR.rate.tier, "observed"); // one rate everywhere: not an approximation
+  assert.ok(portland.WA.rate.value > 0.077 && portland.WA.rate.value < 0.09); // Clark/Skamania rates 7.7%-9.0%
+  const ny = sales["35620"].states;
+  assert.ok(ny.NY.rate.value > 0.08375 && ny.NY.rate.value < 0.08875); // Pub. 718: 8 3/8% to 8 7/8%
+  assert.equal(ny.NJ.rate.value, 0.06625);
+  assert.ok(sales["26420"].states.TX.rate.value <= 0.0825); // Texas combined cap
 });

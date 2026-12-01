@@ -1,0 +1,1216 @@
+{
+ "source": "State revenue department sales tax rates; U.S. Census Bureau population estimates",
+ "reference_period": "Rates in effect for Q4 2026 where published; population July 1, 2025",
+ "as_of": "2026-10-01",
+ "attribution": "Sources: state revenue departments; U.S. Census Bureau",
+ "methods": {
+  "census_subcounty_pop_2025": {
+   "description": "Census Vintage 2025 population estimates: incorporated places within each county and county totals (the remainder is the unincorporated balance), used as weights.",
+   "inputs": [
+    {
+     "source": "U.S. Census Bureau",
+     "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+     "table": "SUB-EST2025",
+     "license": "U.S. government work (17 U.S.C. § 105); cite the U.S. Census Bureau"
+    }
+   ],
+   "as_of": "2025"
+  },
+  "wa_dor_rates_2026q4": {
+   "description": "Combined state and local sales tax rate by location code (city, or unincorporated county), October 1 - December 31, 2026, Washington Department of Revenue.",
+   "inputs": [
+    {
+     "source": "Washington State Department of Revenue",
+     "title": "Location codes and rate tables, Q4 2026 (Rates_26Q4.csv)",
+     "url": "https://dor.wa.gov/sites/default/files/2026-08/Rates_26Q4.zip",
+     "license": "State publication; rates are facts of law; site reuse terms UNVERIFIED"
+    }
+   ],
+   "as_of": "2026-10-01"
+  },
+  "tx_comptroller_rates_2026q4": {
+   "description": "State 6.25% plus city, county and transit sales tax rates by city, October 2026, Texas Comptroller. Unincorporated areas: the most common general rate of the county's unincorporated communities in the file.",
+   "inputs": [
+    {
+     "source": "Texas Comptroller of Public Accounts",
+     "title": "Local sales tax rates, city rate file (sheet Oct26)",
+     "url": "https://comptroller.texas.gov/taxes/sales/docs/city-rates.xlsx",
+     "license": "State publication; rates are facts of law; site reuse terms UNVERIFIED"
+    }
+   ],
+   "as_of": "2026-10-01"
+  },
+  "mo_dor_rates_2026q4": {
+   "description": "Combined state and local sales tax rate by city and county (jurisdiction codes ending -000, no special districts), Q4 2026, Missouri Department of Revenue. City names from the Q4 2026 Tax Rates Breakdown report.",
+   "inputs": [
+    {
+     "source": "Missouri Department of Revenue",
+     "title": "DOR Jurisdiction and Total Rate Database, Q4 2026",
+     "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/documents/dor-jurisdiction-total-rate-q4-2026.xlsx",
+     "license": "State publication; rates are facts of law; site reuse terms UNVERIFIED"
+    },
+    {
+     "source": "Missouri Department of Revenue",
+     "title": "Q4 2026 Tax Rates Breakdown report (City sheet)",
+     "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/documents/Q4-2026-Tax-Breakdown-Report.xlsx",
+     "license": "State publication; rates are facts of law; site reuse terms UNVERIFIED"
+    }
+   ],
+   "as_of": "2026-10-01"
+  },
+  "ks_pub1700_2026q4": {
+   "description": "Combined state and local sales tax rate (non-food) by city and county, effective October 1, 2026, Kansas Department of Revenue Publication 1700 (special districts excluded).",
+   "inputs": [
+    {
+     "source": "Kansas Department of Revenue",
+     "title": "Publication 1700, sales tax jurisdiction codes and rates, effective October 1, 2026",
+     "url": "https://www.ksrevenue.gov/pdf/pub17001026.xlsx",
+     "license": "State publication; rates are facts of law; site reuse terms UNVERIFIED"
+    }
+   ],
+   "as_of": "2026-10-01"
+  },
+  "de_no_sales_tax": {
+   "description": "Delaware has no general sales tax; its Gross Receipts Tax is levied on sellers and is not applied here.",
+   "as_of": "2026-12-01",
+   "inputs": [
+    {
+     "source": "Delaware Division of Revenue",
+     "title": "Business tax forms (Gross Receipts Tax; no sales tax listed)",
+     "url": "https://revenue.delaware.gov/business-tax-forms/",
+     "license": "State publication; reuse terms UNVERIFIED"
+    }
+   ]
+  },
+  "in_sales_rate": {
+   "description": "Indiana's 7% sales tax (Department of Revenue); no local general sales tax.",
+   "as_of": "2026-12-01",
+   "inputs": [
+    {
+     "source": "Indiana Department of Revenue",
+     "title": "Sales Tax (businesses)",
+     "url": "https://www.in.gov/dor/i-am-a/business-corp/sales-tax",
+     "license": "State publication; reuse terms UNVERIFIED"
+    }
+   ]
+  },
+  "ky_sales_rate": {
+   "description": "Kentucky's 6% sales and use tax; \"There are no local sales and use taxes in Kentucky\" (Department of Revenue).",
+   "as_of": "2026-12-01",
+   "inputs": [
+    {
+     "source": "Kentucky Department of Revenue",
+     "title": "Sales & Use Tax",
+     "url": "https://revenue.ky.gov/Business/Sales-Use-Tax/Pages/default.aspx",
+     "license": "State publication; reuse terms UNVERIFIED"
+    }
+   ]
+  },
+  "md_tg_11_104": {
+   "description": "Maryland's 6% sales and use tax (Tax-General § 11-104(a)); no local general sales tax.",
+   "as_of": "2026-12-01",
+   "inputs": [
+    {
+     "source": "Maryland General Assembly",
+     "title": "Tax-General § 11-104",
+     "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=11-104",
+     "license": "State statute (public law); site reuse terms UNVERIFIED"
+    }
+   ]
+  },
+  "mi_mcl_205_52": {
+   "description": "Michigan's 6% sales tax (MCL 205.52); no local general sales tax.",
+   "as_of": "2026-12-01",
+   "inputs": [
+    {
+     "source": "Michigan Legislature",
+     "title": "MCL 205.52",
+     "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-205-52",
+     "license": "State statute (public law); site reuse terms UNVERIFIED"
+    }
+   ]
+  },
+  "nj_sales_rate": {
+   "description": "New Jersey's 6.625% statewide sales tax (Tax Topic Bulletin S&U-4). Salem County and Urban Enterprise Zone reduced rates, which depend on the store, are not applied.",
+   "as_of": "2022-07",
+   "inputs": [
+    {
+     "source": "New Jersey Division of Taxation",
+     "title": "Tax Topic Bulletin S&U-4, New Jersey Sales Tax Guide (Rev. 07/22)",
+     "url": "https://nj.gov/treasury/taxation/pdf/pubs/sales/su4.pdf",
+     "license": "State publication; reuse terms UNVERIFIED"
+    }
+   ]
+  },
+  "ny_pub718_2025": {
+   "description": "Combined state and local sales tax rates by county and city, NYS Publication 718 (effective March 1, 2025).",
+   "as_of": "2025-03-01",
+   "inputs": [
+    {
+     "source": "New York State Department of Taxation and Finance",
+     "title": "Publication 718, New York State Sales and Use Tax Rates by Jurisdiction (2/25)",
+     "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf",
+     "license": "State publication; reuse terms UNVERIFIED"
+    }
+   ]
+  },
+  "oh_county_rates_2026q4": {
+   "description": "Combined state, county and transit (COTA) sales tax rates by county, October 1 - December 31, 2026, Ohio Department of Taxation.",
+   "as_of": "2026-10-01",
+   "inputs": [
+    {
+     "source": "Ohio Department of Taxation",
+     "title": "Sales and Use Tax Rates by County - October 1, 2026 - December 31, 2026",
+     "url": "https://tax.ohio.gov",
+     "license": "State publication; reuse terms UNVERIFIED"
+    }
+   ]
+  },
+  "or_no_sales_tax": {
+   "description": "Oregon has no general sales tax: \"Oregon doesn't have a general sales or use/transaction tax\" (Department of Revenue).",
+   "as_of": "2026-12-01",
+   "inputs": [
+    {
+     "source": "Oregon Department of Revenue",
+     "title": "Sales tax",
+     "url": "https://www.oregon.gov/dor/programs/businesses/Pages/sales-tax.aspx",
+     "license": "State publication; reuse terms UNVERIFIED"
+    }
+   ]
+  },
+  "pa_sales_rates": {
+   "description": "Pennsylvania's 6% sales tax, plus 1% in Allegheny County and 2% in Philadelphia (PA Department of Revenue).",
+   "as_of": "2026-12-01",
+   "inputs": [
+    {
+     "source": "Pennsylvania Department of Revenue",
+     "title": "Sales, Use and Hotel Occupancy Tax",
+     "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax",
+     "license": "State publication; reuse terms UNVERIFIED"
+    }
+   ]
+  },
+  "sales_weighted_ks": {
+   "description": "Approximate combined sales tax rate for the metro's KS counties: each city's general rate and each county's unincorporated rate, weighted by population. Special districts and lower food rates are not included; the rate at a given address may differ.",
+   "inputs": [
+    {
+     "source": "Kansas Department of Revenue",
+     "title": "Publication 1700, sales tax jurisdiction codes and rates, effective October 1, 2026",
+     "url": "https://www.ksrevenue.gov/pdf/pub17001026.xlsx",
+     "license": "State publication; rates are facts of law; site reuse terms UNVERIFIED"
+    },
+    {
+     "source": "U.S. Census Bureau",
+     "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+     "table": "SUB-EST2025",
+     "license": "U.S. government work (17 U.S.C. § 105); cite the U.S. Census Bureau"
+    }
+   ],
+   "as_of": "2026-10-01"
+  },
+  "sales_weighted_mo": {
+   "description": "Approximate combined sales tax rate for the metro's MO counties: each city's general rate and each county's unincorporated rate, weighted by population. Special districts and lower food rates are not included; the rate at a given address may differ.",
+   "inputs": [
+    {
+     "source": "Missouri Department of Revenue",
+     "title": "DOR Jurisdiction and Total Rate Database, Q4 2026",
+     "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/documents/dor-jurisdiction-total-rate-q4-2026.xlsx",
+     "license": "State publication; rates are facts of law; site reuse terms UNVERIFIED"
+    },
+    {
+     "source": "Missouri Department of Revenue",
+     "title": "Q4 2026 Tax Rates Breakdown report (City sheet)",
+     "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/documents/Q4-2026-Tax-Breakdown-Report.xlsx",
+     "license": "State publication; rates are facts of law; site reuse terms UNVERIFIED"
+    },
+    {
+     "source": "U.S. Census Bureau",
+     "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+     "table": "SUB-EST2025",
+     "license": "U.S. government work (17 U.S.C. § 105); cite the U.S. Census Bureau"
+    }
+   ],
+   "as_of": "2026-10-01"
+  },
+  "sales_weighted_ny": {
+   "description": "Approximate combined sales tax rate for the metro's NY counties: each city's general rate and each county's unincorporated rate, weighted by population. Special districts and lower food rates are not included; the rate at a given address may differ.",
+   "inputs": [
+    {
+     "source": "New York State Department of Taxation and Finance",
+     "title": "Publication 718, New York State Sales and Use Tax Rates by Jurisdiction (2/25)",
+     "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf",
+     "license": "State publication; reuse terms UNVERIFIED"
+    },
+    {
+     "source": "U.S. Census Bureau",
+     "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+     "table": "SUB-EST2025",
+     "license": "U.S. government work (17 U.S.C. § 105); cite the U.S. Census Bureau"
+    }
+   ],
+   "as_of": "2025-03-01"
+  },
+  "sales_weighted_oh": {
+   "description": "Approximate combined sales tax rate for the metro's OH counties: each city's general rate and each county's unincorporated rate, weighted by population. Special districts and lower food rates are not included; the rate at a given address may differ.",
+   "inputs": [
+    {
+     "source": "Ohio Department of Taxation",
+     "title": "Sales and Use Tax Rates by County - October 1, 2026 - December 31, 2026",
+     "url": "https://tax.ohio.gov",
+     "license": "State publication; reuse terms UNVERIFIED"
+    },
+    {
+     "source": "U.S. Census Bureau",
+     "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+     "table": "SUB-EST2025",
+     "license": "U.S. government work (17 U.S.C. § 105); cite the U.S. Census Bureau"
+    }
+   ],
+   "as_of": "2026-10-01"
+  },
+  "sales_weighted_pa": {
+   "description": "Approximate combined sales tax rate for the metro's PA counties: each city's general rate and each county's unincorporated rate, weighted by population. Special districts and lower food rates are not included; the rate at a given address may differ.",
+   "inputs": [
+    {
+     "source": "Pennsylvania Department of Revenue",
+     "title": "Sales, Use and Hotel Occupancy Tax",
+     "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax",
+     "license": "State publication; reuse terms UNVERIFIED"
+    },
+    {
+     "source": "U.S. Census Bureau",
+     "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+     "table": "SUB-EST2025",
+     "license": "U.S. government work (17 U.S.C. § 105); cite the U.S. Census Bureau"
+    }
+   ],
+   "as_of": "2026-12-01"
+  },
+  "sales_weighted_tx": {
+   "description": "Approximate combined sales tax rate for the metro's TX counties: each city's general rate and each county's unincorporated rate, weighted by population. Special districts and lower food rates are not included; the rate at a given address may differ.",
+   "inputs": [
+    {
+     "source": "Texas Comptroller of Public Accounts",
+     "title": "Local sales tax rates, city rate file (sheet Oct26)",
+     "url": "https://comptroller.texas.gov/taxes/sales/docs/city-rates.xlsx",
+     "license": "State publication; rates are facts of law; site reuse terms UNVERIFIED"
+    },
+    {
+     "source": "U.S. Census Bureau",
+     "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+     "table": "SUB-EST2025",
+     "license": "U.S. government work (17 U.S.C. § 105); cite the U.S. Census Bureau"
+    }
+   ],
+   "as_of": "2026-10-01"
+  },
+  "sales_weighted_wa": {
+   "description": "Approximate combined sales tax rate for the metro's WA counties: each city's general rate and each county's unincorporated rate, weighted by population. Special districts and lower food rates are not included; the rate at a given address may differ.",
+   "inputs": [
+    {
+     "source": "Washington State Department of Revenue",
+     "title": "Location codes and rate tables, Q4 2026 (Rates_26Q4.csv)",
+     "url": "https://dor.wa.gov/sites/default/files/2026-08/Rates_26Q4.zip",
+     "license": "State publication; rates are facts of law; site reuse terms UNVERIFIED"
+    },
+    {
+     "source": "U.S. Census Bureau",
+     "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+     "table": "SUB-EST2025",
+     "license": "U.S. government work (17 U.S.C. § 105); cite the U.S. Census Bureau"
+    }
+   ],
+   "as_of": "2026-10-01"
+  }
+ },
+ "metros": {
+  "35620": {
+   "name": "New York-Newark-Jersey City, NY-NJ",
+   "states": {
+    "NY": {
+     "rate": {
+      "value": 0.087848,
+      "tier": "estimated",
+      "method": "sales_weighted_ny"
+     },
+     "population": 13001826,
+     "counties": [
+      {
+       "fips": "005",
+       "name": "Bronx County",
+       "population": 1406332,
+       "rate": 0.08875
+      },
+      {
+       "fips": "047",
+       "name": "Kings County",
+       "population": 2653963,
+       "rate": 0.08875
+      },
+      {
+       "fips": "059",
+       "name": "Nassau County",
+       "population": 1398939,
+       "rate": 0.08625
+      },
+      {
+       "fips": "061",
+       "name": "New York County",
+       "population": 1664862,
+       "rate": 0.08875
+      },
+      {
+       "fips": "079",
+       "name": "Putnam County",
+       "population": 99028,
+       "rate": 0.08375
+      },
+      {
+       "fips": "081",
+       "name": "Queens County",
+       "population": 2358182,
+       "rate": 0.08875
+      },
+      {
+       "fips": "085",
+       "name": "Richmond County",
+       "population": 501290,
+       "rate": 0.08875
+      },
+      {
+       "fips": "087",
+       "name": "Rockland County",
+       "population": 357397,
+       "rate": 0.08375
+      },
+      {
+       "fips": "103",
+       "name": "Suffolk County",
+       "population": 1546090,
+       "rate": 0.0875
+      },
+      {
+       "fips": "119",
+       "name": "Westchester County",
+       "population": 1015743,
+       "rate": 0.084797
+      }
+     ],
+     "unmatched": []
+    },
+    "NJ": {
+     "rate": {
+      "value": 0.06625,
+      "tier": "observed",
+      "method": "nj_sales_rate"
+     },
+     "population": 7110622,
+     "counties": [
+      {
+       "fips": "003",
+       "name": "Bergen County",
+       "population": 977026,
+       "rate": 0.06625
+      },
+      {
+       "fips": "013",
+       "name": "Essex County",
+       "population": 896379,
+       "rate": 0.06625
+      },
+      {
+       "fips": "017",
+       "name": "Hudson County",
+       "population": 735033,
+       "rate": 0.06625
+      },
+      {
+       "fips": "019",
+       "name": "Hunterdon County",
+       "population": 131781,
+       "rate": 0.06625
+      },
+      {
+       "fips": "023",
+       "name": "Middlesex County",
+       "population": 883335,
+       "rate": 0.06625
+      },
+      {
+       "fips": "025",
+       "name": "Monmouth County",
+       "population": 651035,
+       "rate": 0.06625
+      },
+      {
+       "fips": "027",
+       "name": "Morris County",
+       "population": 524251,
+       "rate": 0.06625
+      },
+      {
+       "fips": "029",
+       "name": "Ocean County",
+       "population": 673746,
+       "rate": 0.06625
+      },
+      {
+       "fips": "031",
+       "name": "Passaic County",
+       "population": 531624,
+       "rate": 0.06625
+      },
+      {
+       "fips": "035",
+       "name": "Somerset County",
+       "population": 356486,
+       "rate": 0.06625
+      },
+      {
+       "fips": "037",
+       "name": "Sussex County",
+       "population": 148063,
+       "rate": 0.06625
+      },
+      {
+       "fips": "039",
+       "name": "Union County",
+       "population": 601863,
+       "rate": 0.06625
+      }
+     ],
+     "unmatched": []
+    }
+   }
+  },
+  "37980": {
+   "name": "Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",
+   "states": {
+    "PA": {
+     "rate": {
+      "value": 0.06743,
+      "tier": "estimated",
+      "method": "sales_weighted_pa"
+     },
+     "population": 4237805,
+     "counties": [
+      {
+       "fips": "017",
+       "name": "Bucks County",
+       "population": 647828,
+       "rate": 0.06
+      },
+      {
+       "fips": "029",
+       "name": "Chester County",
+       "population": 557116,
+       "rate": 0.06
+      },
+      {
+       "fips": "045",
+       "name": "Delaware County",
+       "population": 580937,
+       "rate": 0.06
+      },
+      {
+       "fips": "091",
+       "name": "Montgomery County",
+       "population": 877643,
+       "rate": 0.06
+      },
+      {
+       "fips": "101",
+       "name": "Philadelphia County",
+       "population": 1574281,
+       "rate": 0.08
+      }
+     ],
+     "unmatched": []
+    },
+    "NJ": {
+     "rate": {
+      "value": 0.06625,
+      "tier": "observed",
+      "method": "nj_sales_rate"
+     },
+     "population": 1396156,
+     "counties": [
+      {
+       "fips": "005",
+       "name": "Burlington County",
+       "population": 481439,
+       "rate": 0.06625
+      },
+      {
+       "fips": "007",
+       "name": "Camden County",
+       "population": 535799,
+       "rate": 0.06625
+      },
+      {
+       "fips": "015",
+       "name": "Gloucester County",
+       "population": 312638,
+       "rate": 0.06625
+      },
+      {
+       "fips": "033",
+       "name": "Salem County",
+       "population": 66280,
+       "rate": 0.06625
+      }
+     ],
+     "unmatched": []
+    },
+    "DE": {
+     "rate": {
+      "value": 0.0,
+      "tier": "observed",
+      "method": "de_no_sales_tax"
+     },
+     "population": 588026,
+     "counties": [
+      {
+       "fips": "003",
+       "name": "New Castle County",
+       "population": 588026,
+       "rate": 0.0
+      }
+     ],
+     "unmatched": []
+    },
+    "MD": {
+     "rate": {
+      "value": 0.06,
+      "tier": "observed",
+      "method": "md_tg_11_104"
+     },
+     "population": 107131,
+     "counties": [
+      {
+       "fips": "015",
+       "name": "Cecil County",
+       "population": 107131,
+       "rate": 0.06
+      }
+     ],
+     "unmatched": []
+    }
+   }
+  },
+  "18140": {
+   "name": "Columbus, OH",
+   "states": {
+    "OH": {
+     "rate": {
+      "value": 0.076527,
+      "tier": "estimated",
+      "method": "sales_weighted_oh"
+     },
+     "population": 2242028,
+     "counties": [
+      {
+       "fips": "041",
+       "name": "Delaware County",
+       "population": 242032,
+       "rate": 0.07119
+      },
+      {
+       "fips": "045",
+       "name": "Fairfield County",
+       "population": 169752,
+       "rate": 0.068264
+      },
+      {
+       "fips": "049",
+       "name": "Franklin County",
+       "population": 1361536,
+       "rate": 0.08
+      },
+      {
+       "fips": "073",
+       "name": "Hocking County",
+       "population": 27512,
+       "rate": 0.0725
+      },
+      {
+       "fips": "089",
+       "name": "Licking County",
+       "population": 185564,
+       "rate": 0.073099
+      },
+      {
+       "fips": "097",
+       "name": "Madison County",
+       "population": 46985,
+       "rate": 0.07
+      },
+      {
+       "fips": "117",
+       "name": "Morrow County",
+       "population": 36305,
+       "rate": 0.0725
+      },
+      {
+       "fips": "127",
+       "name": "Perry County",
+       "population": 35918,
+       "rate": 0.0725
+      },
+      {
+       "fips": "129",
+       "name": "Pickaway County",
+       "population": 62978,
+       "rate": 0.0725
+      },
+      {
+       "fips": "159",
+       "name": "Union County",
+       "population": 73446,
+       "rate": 0.070581
+      }
+     ],
+     "unmatched": []
+    }
+   }
+  },
+  "19820": {
+   "name": "Detroit-Warren-Dearborn, MI",
+   "states": {
+    "MI": {
+     "rate": {
+      "value": 0.06,
+      "tier": "observed",
+      "method": "mi_mcl_205_52"
+     },
+     "population": 4390913,
+     "counties": [
+      {
+       "fips": "087",
+       "name": "Lapeer County",
+       "population": 89516,
+       "rate": 0.06
+      },
+      {
+       "fips": "093",
+       "name": "Livingston County",
+       "population": 197315,
+       "rate": 0.06
+      },
+      {
+       "fips": "099",
+       "name": "Macomb County",
+       "population": 886221,
+       "rate": 0.06
+      },
+      {
+       "fips": "125",
+       "name": "Oakland County",
+       "population": 1288337,
+       "rate": 0.06
+      },
+      {
+       "fips": "147",
+       "name": "St. Clair County",
+       "population": 160486,
+       "rate": 0.06
+      },
+      {
+       "fips": "163",
+       "name": "Wayne County",
+       "population": 1769038,
+       "rate": 0.06
+      }
+     ],
+     "unmatched": []
+    }
+   }
+  },
+  "12580": {
+   "name": "Baltimore-Columbia-Towson, MD",
+   "states": {
+    "MD": {
+     "rate": {
+      "value": 0.06,
+      "tier": "observed",
+      "method": "md_tg_11_104"
+     },
+     "population": 2857781,
+     "counties": [
+      {
+       "fips": "003",
+       "name": "Anne Arundel County",
+       "population": 603380,
+       "rate": 0.06
+      },
+      {
+       "fips": "005",
+       "name": "Baltimore County",
+       "population": 847650,
+       "rate": 0.06
+      },
+      {
+       "fips": "013",
+       "name": "Carroll County",
+       "population": 176677,
+       "rate": 0.06
+      },
+      {
+       "fips": "025",
+       "name": "Harford County",
+       "population": 266446,
+       "rate": 0.06
+      },
+      {
+       "fips": "027",
+       "name": "Howard County",
+       "population": 339183,
+       "rate": 0.06
+      },
+      {
+       "fips": "035",
+       "name": "Queen Anne's County",
+       "population": 54448,
+       "rate": 0.06
+      },
+      {
+       "fips": "510",
+       "name": "Baltimore city",
+       "population": 569997,
+       "rate": 0.06
+      }
+     ],
+     "unmatched": []
+    }
+   }
+  },
+  "31140": {
+   "name": "Louisville/Jefferson County, KY-IN",
+   "states": {
+    "KY": {
+     "rate": {
+      "value": 0.06,
+      "tier": "observed",
+      "method": "ky_sales_rate"
+     },
+     "population": 1121085,
+     "counties": [
+      {
+       "fips": "029",
+       "name": "Bullitt County",
+       "population": 86454,
+       "rate": 0.06
+      },
+      {
+       "fips": "103",
+       "name": "Henry County",
+       "population": 16447,
+       "rate": 0.06
+      },
+      {
+       "fips": "111",
+       "name": "Jefferson County",
+       "population": 795222,
+       "rate": 0.06
+      },
+      {
+       "fips": "163",
+       "name": "Meade County",
+       "population": 30699,
+       "rate": 0.06
+      },
+      {
+       "fips": "179",
+       "name": "Nelson County",
+       "population": 49036,
+       "rate": 0.06
+      },
+      {
+       "fips": "185",
+       "name": "Oldham County",
+       "population": 70986,
+       "rate": 0.06
+      },
+      {
+       "fips": "211",
+       "name": "Shelby County",
+       "population": 51243,
+       "rate": 0.06
+      },
+      {
+       "fips": "215",
+       "name": "Spencer County",
+       "population": 20998,
+       "rate": 0.06
+      }
+     ],
+     "unmatched": []
+    },
+    "IN": {
+     "rate": {
+      "value": 0.07,
+      "tier": "observed",
+      "method": "in_sales_rate"
+     },
+     "population": 281424,
+     "counties": [
+      {
+       "fips": "019",
+       "name": "Clark County",
+       "population": 130451,
+       "rate": 0.07
+      },
+      {
+       "fips": "043",
+       "name": "Floyd County",
+       "population": 82153,
+       "rate": 0.07
+      },
+      {
+       "fips": "061",
+       "name": "Harrison County",
+       "population": 40437,
+       "rate": 0.07
+      },
+      {
+       "fips": "175",
+       "name": "Washington County",
+       "population": 28383,
+       "rate": 0.07
+      }
+     ],
+     "unmatched": []
+    }
+   }
+  },
+  "28140": {
+   "name": "Kansas City, MO-KS",
+   "states": {
+    "MO": {
+     "rate": {
+      "value": 0.084273,
+      "tier": "estimated",
+      "method": "sales_weighted_mo"
+     },
+     "population": 1332399,
+     "counties": [
+      {
+       "fips": "013",
+       "name": "Bates County",
+       "population": 16512,
+       "rate": 0.067999
+      },
+      {
+       "fips": "025",
+       "name": "Caldwell County",
+       "population": 9012,
+       "rate": 0.073357
+      },
+      {
+       "fips": "037",
+       "name": "Cass County",
+       "population": 115859,
+       "rate": 0.081764
+      },
+      {
+       "fips": "047",
+       "name": "Clay County",
+       "population": 265032,
+       "rate": 0.085973
+      },
+      {
+       "fips": "049",
+       "name": "Clinton County",
+       "population": 21661,
+       "rate": 0.074466
+      },
+      {
+       "fips": "095",
+       "name": "Jackson County",
+       "population": 732994,
+       "rate": 0.08667
+      },
+      {
+       "fips": "107",
+       "name": "Lafayette County",
+       "population": 33531,
+       "rate": 0.079492
+      },
+      {
+       "fips": "165",
+       "name": "Platte County",
+       "population": 114400,
+       "rate": 0.075309
+      },
+      {
+       "fips": "177",
+       "name": "Ray County",
+       "population": 23398,
+       "rate": 0.077808
+      }
+     ],
+     "unmatched": [
+      {
+       "county": "037",
+       "place": "62210",
+       "name": "Riverview Estates village",
+       "population": 76
+      },
+      {
+       "county": "047",
+       "place": "23077",
+       "name": "Excelsior Estates village (pt.)",
+       "population": 3
+      },
+      {
+       "county": "177",
+       "place": "80767",
+       "name": "Wood Heights city",
+       "population": 745
+      }
+     ]
+    },
+    "KS": {
+     "rate": {
+      "value": 0.092555,
+      "tier": "estimated",
+      "method": "sales_weighted_ks"
+     },
+     "population": 938283,
+     "counties": [
+      {
+       "fips": "091",
+       "name": "Johnson County",
+       "population": 636906,
+       "rate": 0.093713
+      },
+      {
+       "fips": "103",
+       "name": "Leavenworth County",
+       "population": 84590,
+       "rate": 0.089121
+      },
+      {
+       "fips": "107",
+       "name": "Linn County",
+       "population": 9950,
+       "rate": 0.081696
+      },
+      {
+       "fips": "121",
+       "name": "Miami County",
+       "population": 36240,
+       "rate": 0.087964
+      },
+      {
+       "fips": "209",
+       "name": "Wyandotte County",
+       "population": 170597,
+       "rate": 0.091543
+      }
+     ],
+     "unmatched": []
+    }
+   }
+  },
+  "38900": {
+   "name": "Portland-Vancouver-Hillsboro, OR-WA",
+   "states": {
+    "OR": {
+     "rate": {
+      "value": 0.0,
+      "tier": "observed",
+      "method": "or_no_sales_tax"
+     },
+     "population": 1997494,
+     "counties": [
+      {
+       "fips": "005",
+       "name": "Clackamas County",
+       "population": 426280,
+       "rate": 0.0
+      },
+      {
+       "fips": "009",
+       "name": "Columbia County",
+       "population": 54091,
+       "rate": 0.0
+      },
+      {
+       "fips": "051",
+       "name": "Multnomah County",
+       "population": 795391,
+       "rate": 0.0
+      },
+      {
+       "fips": "067",
+       "name": "Washington County",
+       "population": 611708,
+       "rate": 0.0
+      },
+      {
+       "fips": "071",
+       "name": "Yamhill County",
+       "population": 110024,
+       "rate": 0.0
+      }
+     ],
+     "unmatched": []
+    },
+    "WA": {
+     "rate": {
+      "value": 0.084715,
+      "tier": "estimated",
+      "method": "sales_weighted_wa"
+     },
+     "population": 544788,
+     "counties": [
+      {
+       "fips": "011",
+       "name": "Clark County",
+       "population": 532119,
+       "rate": 0.08489
+      },
+      {
+       "fips": "059",
+       "name": "Skamania County",
+       "population": 12669,
+       "rate": 0.077378
+      }
+     ],
+     "unmatched": [
+      {
+       "county": "011",
+       "place": "79625",
+       "name": "Woodland city (pt.)",
+       "population": 80
+      }
+     ]
+    }
+   }
+  },
+  "42660": {
+   "name": "Seattle-Tacoma-Bellevue, WA",
+   "states": {
+    "WA": {
+     "rate": {
+      "value": 0.101304,
+      "tier": "estimated",
+      "method": "sales_weighted_wa"
+     },
+     "population": 4161883,
+     "counties": [
+      {
+       "fips": "033",
+       "name": "King County",
+       "population": 2344939,
+       "rate": 0.103829
+      },
+      {
+       "fips": "053",
+       "name": "Pierce County",
+       "population": 946288,
+       "rate": 0.09938
+      },
+      {
+       "fips": "061",
+       "name": "Snohomish County",
+       "population": 870656,
+       "rate": 0.096593
+      }
+     ],
+     "unmatched": []
+    }
+   }
+  },
+  "26420": {
+   "name": "Houston-Pasadena-The Woodlands, TX",
+   "states": {
+    "TX": {
+     "rate": {
+      "value": 0.078353,
+      "tier": "estimated",
+      "method": "sales_weighted_tx"
+     },
+     "population": 7904627,
+     "counties": [
+      {
+       "fips": "015",
+       "name": "Austin County",
+       "population": 33625,
+       "rate": 0.074299
+      },
+      {
+       "fips": "039",
+       "name": "Brazoria County",
+       "population": 419080,
+       "rate": 0.077551
+      },
+      {
+       "fips": "071",
+       "name": "Chambers County",
+       "population": 57594,
+       "rate": 0.073505
+      },
+      {
+       "fips": "157",
+       "name": "Fort Bend County",
+       "population": 975191,
+       "rate": 0.076492
+      },
+      {
+       "fips": "167",
+       "name": "Galveston County",
+       "population": 372207,
+       "rate": 0.082176
+      },
+      {
+       "fips": "201",
+       "name": "Harris County",
+       "population": 5045026,
+       "rate": 0.078139
+      },
+      {
+       "fips": "291",
+       "name": "Liberty County",
+       "population": 121364,
+       "rate": 0.071821
+      },
+      {
+       "fips": "339",
+       "name": "Montgomery County",
+       "population": 781194,
+       "rate": 0.082495
+      },
+      {
+       "fips": "407",
+       "name": "San Jacinto County",
+       "population": 29488,
+       "rate": 0.073708
+      },
+      {
+       "fips": "473",
+       "name": "Waller County",
+       "population": 69858,
+       "rate": 0.077112
+      }
+     ],
+     "unmatched": [
+      {
+       "county": "201",
+       "place": "67688",
+       "name": "Shoreacres city (pt.)",
+       "population": 1535
+      },
+      {
+       "county": "339",
+       "place": "80144",
+       "name": "Woodloch town",
+       "population": 177
+      }
+     ]
+    }
+   }
+  }
+ }
+}

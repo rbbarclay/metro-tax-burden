@@ -1,0 +1,15 @@
+# Oregon: no general sales tax.
+# Source: Oregon Department of Revenue, Sales tax page (fetched 2026-12-01): "Oregon doesn't have a general sales or
+#   use/transaction tax."
+kind: sales_tax
+jurisdiction: state:OR
+methods:
+  or_no_sales_tax:
+    description: "Oregon has no general sales tax: \"Oregon doesn't have a general sales or use/transaction tax\" (Department of Revenue)."
+    as_of: "2026-12-01"
+    inputs:
+      - source: Oregon Department of Revenue
+        title: Sales tax
+        url: https://www.oregon.gov/dor/programs/businesses/Pages/sales-tax.aspx
+        license: State publication; reuse terms UNVERIFIED
+default: {value: 0, tier: observed, method: or_no_sales_tax}

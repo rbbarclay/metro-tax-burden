@@ -1,0 +1,14 @@
+# Delaware: no general sales tax. Delaware taxes sellers' gross receipts instead (not a tax on the buyer, so not applied).
+# UNVERIFIED: no official page read says "no sales tax"; revenue.delaware.gov lists the Gross Receipts Tax and no sales tax.
+kind: sales_tax
+jurisdiction: state:DE
+methods:
+  de_no_sales_tax:
+    description: Delaware has no general sales tax; its Gross Receipts Tax is levied on sellers and is not applied here.
+    as_of: "2026-12-01"
+    inputs:
+      - source: Delaware Division of Revenue
+        title: Business tax forms (Gross Receipts Tax; no sales tax listed)
+        url: https://revenue.delaware.gov/business-tax-forms/
+        license: State publication; reuse terms UNVERIFIED
+default: {value: 0, tier: observed, method: de_no_sales_tax}

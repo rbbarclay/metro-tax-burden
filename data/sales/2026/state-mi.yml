@@ -1,0 +1,16 @@
+# Michigan sales tax: 6%.
+# Source: MCL 205.52(1) (legislature.mi.gov, fetched 2026-12-01): "an annual tax for the privilege of engaging in that
+#   business equal to 6% of the gross proceeds of the business". No local general sales tax is entered (none found;
+#   michigan.gov refuses automated fetches).
+kind: sales_tax
+jurisdiction: state:MI
+methods:
+  mi_mcl_205_52:
+    description: Michigan's 6% sales tax (MCL 205.52); no local general sales tax.
+    as_of: "2026-12-01"
+    inputs:
+      - source: Michigan Legislature
+        title: MCL 205.52
+        url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-205-52
+        license: State statute (public law); site reuse terms UNVERIFIED
+default: {value: 0.06, tier: observed, method: mi_mcl_205_52}

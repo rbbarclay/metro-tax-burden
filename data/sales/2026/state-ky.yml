@@ -1,0 +1,15 @@
+# Kentucky sales and use tax: 6%, no local sales tax.
+# Source: Kentucky Department of Revenue, Sales & Use Tax page (fetched 2026-12-01): "Kentucky Sales and Use Tax is
+#   imposed at the rate of 6 percent of gross receipts or purchase price. There are no local sales and use taxes in Kentucky."
+kind: sales_tax
+jurisdiction: state:KY
+methods:
+  ky_sales_rate:
+    description: Kentucky's 6% sales and use tax; "There are no local sales and use taxes in Kentucky" (Department of Revenue).
+    as_of: "2026-12-01"
+    inputs:
+      - source: Kentucky Department of Revenue
+        title: Sales & Use Tax
+        url: https://revenue.ky.gov/Business/Sales-Use-Tax/Pages/default.aspx
+        license: State publication; reuse terms UNVERIFIED
+default: {value: 0.06, tier: observed, method: ky_sales_rate}

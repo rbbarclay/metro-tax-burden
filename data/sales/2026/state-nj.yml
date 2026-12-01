@@ -1,0 +1,19 @@
+# New Jersey sales and use tax: 6.625% statewide.
+# Source: NJ Division of Taxation, Tax Topic Bulletin S&U-4, New Jersey Sales Tax Guide (Rev. 07/22): "The Use Tax rate
+#   is the same as the Sales Tax rate, which is 6.625%."
+# Not applied: Salem County's reduced rate (S&U-4: "Certain sales made by businesses located in Salem County are subject
+#   to Sales Tax at half of the regular rate", in-person retail sales of goods at a Salem County location only) and the
+#   Urban Enterprise Zone rate ("The current Sales Tax rate in UEZs is 3.3125%", certified UEZ businesses only). Both
+#   depend on where and how the purchase is made, not where the buyer lives.
+kind: sales_tax
+jurisdiction: state:NJ
+methods:
+  nj_sales_rate:
+    description: New Jersey's 6.625% statewide sales tax (Tax Topic Bulletin S&U-4). Salem County and Urban Enterprise Zone reduced rates, which depend on the store, are not applied.
+    as_of: "2022-07"
+    inputs:
+      - source: New Jersey Division of Taxation
+        title: Tax Topic Bulletin S&U-4, New Jersey Sales Tax Guide (Rev. 07/22)
+        url: https://nj.gov/treasury/taxation/pdf/pubs/sales/su4.pdf
+        license: State publication; reuse terms UNVERIFIED
+default: {value: 0.06625, tier: observed, method: nj_sales_rate}

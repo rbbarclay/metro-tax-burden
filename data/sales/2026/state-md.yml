@@ -1,0 +1,16 @@
+# Maryland sales and use tax: 6%.
+# Source: Tax-General § 11-104(a) (mgaleg.maryland.gov, fetched 2026-12-01): "the sales and use tax rate is: ... 6 cents
+#   for each exact dollar". No county or city general sales tax is entered; no official statement that none exists was
+#   read (the Comptroller's page returned 404), so that is UNVERIFIED.
+kind: sales_tax
+jurisdiction: state:MD
+methods:
+  md_tg_11_104:
+    description: Maryland's 6% sales and use tax (Tax-General § 11-104(a)); no local general sales tax.
+    as_of: "2026-12-01"
+    inputs:
+      - source: Maryland General Assembly
+        title: Tax-General § 11-104
+        url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=11-104
+        license: State statute (public law); site reuse terms UNVERIFIED
+default: {value: 0.06, tier: observed, method: md_tg_11_104}

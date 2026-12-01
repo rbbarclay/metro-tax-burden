@@ -137,3 +137,14 @@ export function propertyTax(housing, metro) {
   return { amount: rate * homeValue, rate, homeValue, source: housing.homeValue == null ? "metro_median" : "entered",
     lowerBound: metro.rate.status === "lower_bound" };
 }
+
+/**
+ * Annual sales tax on the taxable spending the user enters (plan 13.6: no default; until it is
+ * entered, return null and show "Enter taxable spending to calculate"). `rate` is the metro's
+ * {value, tier} for the chosen state from sales_tax.json, a population-weighted approximation when
+ * tier is "estimated". Returns null when the rate is missing.
+ */
+export function salesTax(spending, rate) {
+  if (spending == null || rate?.value == null) return null;
+  return { amount: spending * rate.value, rate: rate.value, approximate: rate.tier === "estimated" };
+}

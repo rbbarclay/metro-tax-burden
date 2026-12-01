@@ -1,0 +1,15 @@
+# Indiana sales tax: 7%.
+# Source: Indiana Department of Revenue, sales tax page for businesses (fetched 2026-12-01): "you'll need to register to
+#   collect a seven percent sales tax." No local general sales tax is entered (none mentioned; not confirmed).
+kind: sales_tax
+jurisdiction: state:IN
+methods:
+  in_sales_rate:
+    description: Indiana's 7% sales tax (Department of Revenue); no local general sales tax.
+    as_of: "2026-12-01"
+    inputs:
+      - source: Indiana Department of Revenue
+        title: Sales Tax (businesses)
+        url: https://www.in.gov/dor/i-am-a/business-corp/sales-tax
+        license: State publication; reuse terms UNVERIFIED
+default: {value: 0.07, tier: observed, method: in_sales_rate}
