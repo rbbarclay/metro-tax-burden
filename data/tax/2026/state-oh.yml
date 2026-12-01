@@ -1,0 +1,93 @@
+# Ohio individual income tax, tax year 2026. School district and municipal income taxes come in M5.
+# Ohio uses one rate schedule for every filing status.
+# Rate: ORC 5747.02(A)(3) as amended by H.B. 96 (136th GA, effective Sept. 30, 2025), codes.ohio.gov: "For
+#   taxable years beginning in 2026 and thereafter, $332.00 plus 2.75% of the amount in excess of $26,050";
+#   no tax on the first $26,050. (2025: $342 plus 2.75% to $100,000, then 3.125%; the 2025 IT 1040 booklet's
+#   example, $68,050 -> $1,497, matches that schedule.)
+# Exemption: 2025 IT 1040 instructions, p. 17 (copy downloaded by the user; tax.ohio.gov refuses automated
+#   fetches): MAGI "$40,000 or less" $2,400; "$40,001 - $80,000" $2,150; "$80,001 - $749,999" $1,900;
+#   "$750,000 or greater" $0, per exemption. The 2026 amounts aren't published (indexed, ORC 5747.025(C)), so
+#   the 2025 amounts are used (plan 13.12). The codes.ohio.gov text showed $2,350 / $2,100 / $1,850, which
+#   doesn't match the booklet; the booklet's figures are what returns used for 2025.
+#   2026 limit: ORC 5747.025(A): no exemption unless MAGI "is less than ... five hundred thousand dollars for
+#   taxable years beginning in 2026 or thereafter". Written as over $499,999.99 (i.e. $500,000 or more).
+# Exemption credit (plan 13.10): 2025 instructions, line 9: "your modified adjusted gross income (MAGI) less
+#   exemptions must be less than $30,000. The credit equals $20 for each exemption" (ORC 5747.022). With
+#   $2,400 exemptions at that income, the credit applies below $32,400 single ($34,800 joint), written as an
+#   income limit of $32,399.99 / $34,799.99.
+# Not applied: the joint filing credit (each spouse needs $500 of qualifying income, which a single-earner
+#   couple lacks, plan 13.11; and v1 applies no other credits, plan 13.1). No standard deduction.
+kind: income_tax
+jurisdiction: state:OH
+tax_year: 2026
+methods:
+  orc_5747_02_2026:
+    description: No tax on the first $26,050, then $332 plus 2.75% of the excess, for 2026 and later (ORC 5747.02(A)(3) as amended by H.B. 96).
+    as_of: "2025-09-30"
+    inputs:
+      - source: Ohio Legislative Service Commission
+        title: Ohio Revised Code 5747.02
+        url: https://codes.ohio.gov/ohio-revised-code/section-5747.02
+        license: State statute (public law); site reuse terms UNVERIFIED
+  oh_exemption_2025:
+    description: Personal exemption per person by modified AGI ($2,400 / $2,150 / $1,900), from the 2025 IT 1040 instructions. Used for 2026 until the 2026 amounts are published.
+    as_of: "2025-11-27"
+    inputs:
+      - source: Ohio Department of Taxation
+        title: 2025 Ohio IT 1040 / SD 100 instructions, p. 17
+        url: https://tax.ohio.gov/forms
+        license: State publication; reuse terms UNVERIFIED
+  oh_exemption_steps:
+    description: >-
+      Exemption per person steps down to $2,150 over $40,000 and $1,900 over $80,000 of modified AGI (2025
+      amounts, 2025 IT 1040 instructions), and to $0 at $500,000 or more (the 2026 limit, ORC 5747.025(A) as
+      amended by H.B. 96).
+    as_of: "2025-11-27"
+    inputs:
+      - source: Ohio Department of Taxation
+        title: 2025 Ohio IT 1040 / SD 100 instructions, p. 17
+        url: https://tax.ohio.gov/forms
+        license: State publication; reuse terms UNVERIFIED
+      - source: Ohio Legislative Service Commission
+        title: Ohio Revised Code 5747.025
+        url: https://codes.ohio.gov/ohio-revised-code/section-5747.025
+        license: State statute (public law); site reuse terms UNVERIFIED
+  oh_exemption_credit:
+    description: $20 credit per exemption when modified AGI less exemptions is under $30,000 (ORC 5747.022; 2025 IT 1040 instructions, line 9). The income limit is that $30,000 plus the $2,400 exemptions.
+    as_of: "2025-11-27"
+    inputs:
+      - source: Ohio Department of Taxation
+        title: 2025 Ohio IT 1040 / SD 100 instructions, line 9
+        url: https://tax.ohio.gov/forms
+        license: State publication; reuse terms UNVERIFIED
+  oh_no_standard_deduction:
+    description: Ohio has no standard deduction; taxable nonbusiness income is Ohio AGI less exemptions.
+    as_of: "2025-11-27"
+    inputs:
+      - source: Ohio Department of Taxation
+        title: 2025 Ohio IT 1040 / SD 100 instructions
+        url: https://tax.ohio.gov/forms
+        license: State publication; reuse terms UNVERIFIED
+filing_status:
+  single:
+    standard_deduction: {value: 0, tier: observed, method: oh_no_standard_deduction}
+    personal_exemption: {value: 2400, year: 2025, tier: observed, method: oh_exemption_2025}
+    personal_exemption_phaseout:
+      value: [{over: 40000, value: 2150}, {over: 80000, value: 1900}, {over: 499999.99, value: 0}]
+      year: 2025
+      tier: observed
+      method: oh_exemption_steps
+    personal_exemption_credit: {value: 20, tier: observed, method: oh_exemption_credit}
+    personal_exemption_credit_income_limit: {value: 32399.99, tier: observed, method: oh_exemption_credit}
+    brackets: {value: [{over: 0, rate: 0, base: 0}, {over: 26050, rate: 0.0275, base: 332}], tier: observed, method: orc_5747_02_2026}
+  married_joint:
+    standard_deduction: {value: 0, tier: observed, method: oh_no_standard_deduction}
+    personal_exemption: {value: 4800, year: 2025, tier: observed, method: oh_exemption_2025}   # 2 x $2,400
+    personal_exemption_phaseout:
+      value: [{over: 40000, value: 4300}, {over: 80000, value: 3800}, {over: 499999.99, value: 0}]
+      year: 2025
+      tier: observed
+      method: oh_exemption_steps
+    personal_exemption_credit: {value: 40, tier: observed, method: oh_exemption_credit}   # 2 x $20
+    personal_exemption_credit_income_limit: {value: 34799.99, tier: observed, method: oh_exemption_credit}
+    brackets: {value: [{over: 0, rate: 0, base: 0}, {over: 26050, rate: 0.0275, base: 332}], tier: observed, method: orc_5747_02_2026}

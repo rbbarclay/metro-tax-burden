@@ -234,3 +234,13 @@ test("Michigan 2026: 4.25% after $5,900 per person (2026 withholding guide)", ()
   near(incomeTax(state("MI"), 60000, "single"), 0.0425 * (60000 - 5900));
   near(incomeTax(state("MI"), 60000, "married_joint"), 0.0425 * (60000 - 11800));
 });
+
+test("Ohio 2026: $332 plus 2.75% over $26,050; exemption steps by income; $20 credit at low income", () => {
+  const oh = state("OH");
+  near(incomeTax(oh, 25000, "single"), 0); // taxable $22,600: no tax
+  near(incomeTax(oh, 32000, "single"), Math.max(0, 332 + (32000 - 2400 - 26050) * 0.0275 - 20)); // credit: under $32,400
+  near(incomeTax(oh, 60000, "single"), 332 + (60000 - 2150 - 26050) * 0.0275); // $40,001-$80,000: $2,150
+  near(incomeTax(oh, 100000, "married_joint"), 332 + (100000 - 3800 - 26050) * 0.0275); // over $80,000: 2 x $1,900
+  near(incomeTax(oh, 500000, "single"), 332 + (500000 - 26050) * 0.0275); // $500,000 or more: no exemption
+  near(incomeTax(oh, 499999, "single"), 332 + (499999 - 1900 - 26050) * 0.0275);
+});

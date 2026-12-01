@@ -41,8 +41,8 @@ Estimate the total state and local tax burden a household would pay in each U.S.
   - **Recheck when 2026 forms are out:** IN rate (2.95% vs. 2.90%); MD joint standard deduction; OR figures against the 2026 OR-40 instructions (the withholding formulas are an employer publication); NY recapture and standard deduction against the 2026 IT-201 instructions.
   - **NY and benefit recapture (2026-12-01):** new optional `recapture` per filing status, `{start, phase_in, flat_above}`; `recaptureTax` in `web/calc.js` derives each worksheet's Recapture Base and Incremental Benefit from the brackets (fully phased in, all taxable income at its bracket's rate). Tests show the rule reproduces the 2025 IT-201 worksheet amounts within $1.50. NY 2026: § 601 (vii) schedules (3.9% to 10.9%, bases as printed), standard deduction $8,000 / $16,050 (2025 figures, `year: 2025`), no personal exemption, recapture over $107,650 AGI labeled `estimated` because the enacted 2026 recapture text (§ 601(d-5)) wasn't readable. NYC and Yonkers taxes come in M5.
   - **MI (2026-12-01):** 4.25% and $5,900 per person ($11,800 joint), no standard deduction, from Treasury's 2026 withholding guide (Form 446), which the user downloaded.
-  - **Pilot state still to do:** OH (see below). The other no-tax states (FL, NV, NH, TN, WY) and the remaining states follow in M8.
-  - **OH blocked (2026-12-01):** tax.ohio.gov returns 404 to automated fetches, and the statute doesn't give the 2026 indexed exemption amounts. OH 2026 per ORC 5747.02 as amended by HB 96: flat 2.75% over $26,050 ($332 at the threshold); exemption by MAGI band, none at $500,000 or more. The 2026 withholding percentage method the user downloaded uses its own approximation, so it can't supply the return's figures; the 2025 or 2026 IT 1040 instructions can.
+  - **All pilot states done (2026-12-01).** The other no-tax states (FL, NV, NH, TN, WY) and the remaining states follow in M8.
+  - **OH (2026-12-01):** one schedule for all filing statuses: no tax to $26,050, then $332 plus 2.75% (ORC 5747.02 as amended by H.B. 96, for 2026). Exemption per person $2,400 / $2,150 / $1,900 by MAGI (2025 IT 1040 booklet, downloaded by the user; `year: 2025`), none at $500,000 or more (2026 statute limit). $20 exemption credit per person when MAGI less exemptions is under $30,000 (plan 13.10). The joint filing credit doesn't apply to a single-earner couple. "Or more" and "less than" limits are written as $0.01 below the dollar figure, since the steps use "over".
 - **M2 metros and wages (2026-12-01):**
   - `pipeline/wages.py` (copied from time-to-afford, inputs now carry a license) reads the May 2025 OEWS file into `data/wages.json`.
   - `pipeline/metros.py` reads the Census List 1 delineation file (July 2023) and `data/wages.json` into `web/data/metros.json`: each metro's name, states (title order), default state (the first, the first principal city's state, plan 13.7) and OEWS median hourly wage. 393 metros, 43 spanning states, all with a median wage. The build fails if a title's states differ from its counties' states.
@@ -82,9 +82,9 @@ Full list in plan section 13. In short:
 
 - [x] M0: Scaffolding
 - [x] M1: Data schema (tiers, tax year, filing status, snapshot-hash test)
-- [ ] M2: Federal, FICA and state income tax, with worksheet tests; metro-to-state mapping; wage fallback
+- [x] M2: Federal, FICA and state income tax, with worksheet tests; metro-to-state mapping; wage fallback
   - [x] Federal income tax and FICA (2026), tested against IRS figures
-  - [ ] State income tax (and list which states give exemption credits): 16 done (AK, SD, TX, WA, PA, KY, IL, IN, NJ, KS, MO, DE, MD, OR, NY, MI); exemption-credit states found so far: IA, UT, DE, OR
+  - [x] State income tax (pilot states; the rest in M8) (and list which states give exemption credits): 17 done (AK, SD, TX, WA, PA, KY, IL, IN, NJ, KS, MO, DE, MD, OR, NY, MI, OH); exemption-credit states found so far: IA, UT, DE, OR, OH
   - [x] Metro-to-state mapping
   - [x] Median-wage fallback (OEWS)
 - [ ] M3: Property tax (ACS B25103 ÷ B25077), pilot metros
