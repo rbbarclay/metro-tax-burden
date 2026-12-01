@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { bracketTax, taxableIncome, incomeTax, fica } from "../calc.js";
+import { bracketTax, taxableIncome, incomeTax, fica, wageFor } from "../calc.js";
 
 const bundle = JSON.parse(readFileSync(new URL("../data/tax-2026.json", import.meta.url), "utf8"));
 const federal = bundle.tables.US.income_tax;
@@ -171,4 +171,25 @@ test("Missouri (2025 figures): 2025 Tax Chart worked examples and bracket bases"
     within(bracketTax(rows, x), base, 0.5); // chart bases are rounded to whole dollars
   }
   assert.equal(taxableIncome(state("MO"), 50000, "married_joint"), 50000 - 31500);
+});
+
+// ---- Wage input and the metro median fallback (plan 13.2).
+const metros = JSON.parse(readFileSync(new URL("../data/metros.json", import.meta.url), "utf8")).metros;
+
+test("wageFor: entered hourly or annual wage, else the metro's OEWS median", () => {
+  const philly = metros["37980"];
+  assert.deepEqual(wageFor({ hourly: 30 }, philly), { hourly: 30, annual: 62400, source: "entered" });
+  assert.deepEqual(wageFor({ annual: 52000 }, philly), { hourly: 25, annual: 52000, source: "entered" });
+  const median = philly.median_hourly_wage.value;
+  assert.deepEqual(wageFor({}, philly), { hourly: median, annual: median * 2080, source: "metro_median" });
+  assert.equal(wageFor({}, { median_hourly_wage: { value: null, status: "missing" } }), null);
+});
+
+test("metros.json: every metro's states and default state are known, with a median wage", () => {
+  assert.equal(Object.keys(metros).length, 393);
+  for (const [code, m] of Object.entries(metros)) {
+    assert.ok(m.states.includes(m.default_state), code);
+    assert.equal(m.default_state, m.states[0], code);
+  }
+  assert.deepEqual(metros["37980"].states, ["PA", "NJ", "DE", "MD"]);
 });

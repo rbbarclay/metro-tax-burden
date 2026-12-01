@@ -36,6 +36,27 @@ Checked 2026-11-20. Each table's YAML header quotes its sources, and its `method
 | NJ | Current schedules (2020 and after) | njtaxratesch.pdf; njit13 Exemptions and Deductions page; 2018-and-after tax table (test rows) | |
 | KS | 2025 | 2025 Kansas Individual Income Tax booklet (HTML) | |
 | MO | 2025 | DOR year-changes page; 2025 Tax Chart | No personal exemption assumed (`estimated`) |
+| TX | 2026 | Texas Constitution Art. 8 § 24-a (statutes.capitol.texas.gov) | No individual income tax |
+| IN | 2026 rate; exemption 2025 | in.gov/dor income tax rates page; 2025 IT-40 booklet (SP 265), Schedule 3 | 2.95% per the DOR; EY says 2025 SB 451 moved 2.90% up to 2026. **Recheck** against the 2026 booklet |
+| DE | 2026 (statute) | 30 Del. C. §§ 1102, 1108, 1110 (delcode.delaware.gov); 2025 PIT-RES instructions; 2025 tax table | $110 personal credit per person; tested against 2025 tax table rows |
+| MD | 2026; joint standard deduction 2025 | Tax-General §§ 10-105, 10-211, 10-217 (mgaleg.maryland.gov); Comptroller tax alert (Dec. 22, 2025); 2026 Employer Withholding Guide | Single standard deduction $3,400 from the withholding guide; **recheck** the joint amount |
+| OR | 2026 | DOR 2026 Withholding Tax Formulas (150-206-436, Rev. 12-31-25); ORS 316.085 | Employer publication; **recheck** against the 2026 OR-40 instructions |
+
+**Not yet entered (official sources blocked, 2026-12-01):** OH (tax.ohio.gov returns 404 to automated fetches; ORC 5747.02, 5747.025 read on codes.ohio.gov, but the 2026 indexed exemption amounts are not in the statute) and MI (michigan.gov returns 403; MCL 206.51 and 206.30 read on legislature.mi.gov, but the 2026 indexed exemption is not in the statute).
+
+### BLS Occupational Employment and Wage Statistics (OEWS): wage fallback (`pipeline/wages.py` → `data/wages.json`)
+- **Publisher:** U.S. Bureau of Labor Statistics
+- **URL:** https://www.bls.gov/oes/ (data file: `https://www.bls.gov/oes/special-requests/oesm25ma.zip`, the same file time-to-afford uses)
+- **Table / series:** `MSA_M2025_dl.xlsx`; occupation `00-0000` (all occupations); field `H_MEDIAN`. May 2025 reference period. All 393 metros have a median.
+- **Terms:** checked 2026-11-09 for time-to-afford on the BLS copyright page (https://www.bls.gov/opub/copyright-information.htm): public domain; cite BLS.
+- **Attribution text:** "Source: U.S. Bureau of Labor Statistics, OEWS"
+
+### Census Bureau / OMB: metro delineation (`pipeline/metros.py` → `web/data/metros.json`)
+- **Publisher:** U.S. Census Bureau, from OMB Bulletin 23-01 (July 2023 delineations), the definitions ACS 2025 and OEWS May 2025 both use.
+- **URL:** https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx (List 1: CBSAs, counties and states). Downloaded 2026-12-01.
+- **Use:** 393 metropolitan statistical areas (387 in the states and DC, 6 in Puerto Rico); 43 span more than one state. The states list and default state come from the CBSA title (first state = first principal city's state, plan 13.7); the build checks the title's states equal the counties' states.
+- **Terms:** U.S. government work (17 U.S.C. § 105). **UNVERIFIED:** no Census reuse page was reviewed for this file.
+- **Attribution text:** "Source: U.S. Census Bureau, OMB metropolitan delineations (July 2023)"
 
 ## Planned
 
@@ -43,6 +64,5 @@ All **UNVERIFIED**: URLs, table IDs and terms must be checked on the publisher's
 
 - **State revenue departments:** income tax tables for the remaining states; sales tax rate files.
 - **Local jurisdictions:** ordinances and rate notices for local income taxes (plan section 5).
-- **BLS OEWS:** median hourly wage by metro, for the wage fallback.
 - **Census ACS 1-year (2025):** B25103 median real estate taxes paid, B25077 median home value.
-- **Census / OMB:** metro delineation file (metro → counties → states, principal cities); county population estimates for weighting.
+- **Census:** county population estimates for weighting county-level taxes (M5).

@@ -7,6 +7,18 @@ export const FILING_STATUSES = ["single", "married_joint"];
 const v = (field) => field.value;
 
 /**
+ * The wage to use (plan 13.2): the user's hourly or annual entry, otherwise the
+ * metro's OEWS median hourly wage, labeled by `source`. Annual = hourly x 2,080.
+ * Returns null when there is no entry and the metro's median is missing.
+ */
+export function wageFor(entry, metro) {
+  if (entry.hourly != null) return { hourly: entry.hourly, annual: entry.hourly * HOURS_PER_YEAR, source: "entered" };
+  if (entry.annual != null) return { hourly: entry.annual / HOURS_PER_YEAR, annual: entry.annual, source: "entered" };
+  const median = metro.median_hourly_wage.value;
+  return median == null ? null : { hourly: median, annual: median * HOURS_PER_YEAR, source: "metro_median" };
+}
+
+/**
  * Tax on `taxable` income under bracket rows [{over, rate}], each rate applying above its threshold.
  * Rows with a published `base` (tax at the threshold) use it as is: tax = base + rate x excess.
  */

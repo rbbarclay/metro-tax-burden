@@ -39,8 +39,16 @@ Estimate the total state and local tax burden a household would pay in each U.S.
   - **Federal tax subtraction and credit limit (2026-11-20):** new optional `federal_tax_subtraction` per filing status: `{at_least, value}` steps capping the federal income tax that may be subtracted (first row at 0). New optional `personal_exemption_credit_income_limit`: no credit above it. `incomeTax(table, wage, status, federalTax)` takes the federal tax as a fourth argument and throws if a table needs it and it's missing; M6 passes the federal table's result.
   - **OR (2026-11-20):** all 2026 figures from the DOR's 2026 withholding formulas (Rev. 12-31-25): brackets 4.75% / 6.75% / 8.75% / 9.9% at $4,550 / $11,400 / $125,000 single (double for joint), standard deduction $2,910 / $5,820, $263 credit per person (none over $100,000 / $200,000 AGI, ORS 316.085(5)), federal tax subtraction up to $8,750, stepping to $0 from $125,000 to $145,000 single ($250,000 to $290,000 joint). Tested against the formulas' bracket bases and by hand. Local taxes (Portland Metro SHS, Multnomah PFA) come in M5.
   - **Recheck when 2026 forms are out:** IN rate (2.95% vs. 2.90%); MD joint standard deduction; OR figures against the 2026 OR-40 instructions (the withholding formulas are an employer publication).
-  - **Pilot states still to do:** NY (needs its high-income recapture worksheets), OH (2026 thresholds and exemptions are inflation-adjusted; DOR site unreachable), MI (indexed exemption; DOR site returns 403). The other no-tax states (FL, NV, NH, TN, WY) and the remaining states follow in M8.
+  - **Pilot states still to do:** NY (needs its high-income recapture worksheets), OH and MI. The other no-tax states (FL, NV, NH, TN, WY) and the remaining states follow in M8.
+  - **OH and MI blocked (2026-12-01):** tax.ohio.gov returns 404 and michigan.gov returns 403 to automated fetches. The statutes are readable but don't give the 2026 inflation-indexed exemption amounts. OH 2026 per ORC 5747.02 as amended by HB 96: flat 2.75% over $26,050 ($332 at the threshold); exemption by MAGI band, none at $500,000 or more. MI: 4.25% (MCL 206.51; 2026 PA 82 changed only revenue distribution); third-party sources quote Treasury's 2026 withholding guide at a $5,900 exemption. Needs the official documents, downloaded by hand or opened in the browser.
+- **M2 metros and wages (2026-12-01):**
+  - `pipeline/wages.py` (copied from time-to-afford, inputs now carry a license) reads the May 2025 OEWS file into `data/wages.json`.
+  - `pipeline/metros.py` reads the Census List 1 delineation file (July 2023) and `data/wages.json` into `web/data/metros.json`: each metro's name, states (title order), default state (the first, the first principal city's state, plan 13.7) and OEWS median hourly wage. 393 metros, 43 spanning states, all with a median wage. The build fails if a title's states differ from its counties' states.
+  - `wageFor(entry, metro)` in `web/calc.js`: entered hourly, or annual ÷ 2,080, else the metro median, labeled `source: "metro_median"` (plan 13.2).
+  - Pipeline now needs `certifi`, `pandas` and `openpyxl`, as in time-to-afford.
+  - The 6 Puerto Rico metros have no state income tax table; deciding how to show them is open (M8).
 - Check tables and rebuild the site bundle: `.venv/bin/python pipeline/taxtables.py --build` (add `--update-snapshot` after a deliberate table change)
+- Build metros: `.venv/bin/python pipeline/wages.py --file data/raw/oesm25ma.zip && .venv/bin/python pipeline/metros.py` (downloads List 1 on first run)
 - Setup: `uv venv .venv && uv pip install -p .venv -r pipeline/requirements.txt`
 - Tests: `.venv/bin/pytest pipeline` and `cd web && node --test tests/`
 - Local preview: `python3 -m http.server -d web` and open http://localhost:8000
@@ -75,8 +83,8 @@ Full list in plan section 13. In short:
 - [ ] M2: Federal, FICA and state income tax, with worksheet tests; metro-to-state mapping; wage fallback
   - [x] Federal income tax and FICA (2026), tested against IRS figures
   - [ ] State income tax (and list which states give exemption credits): 14 done (AK, SD, TX, WA, PA, KY, IL, IN, NJ, KS, MO, DE, MD, OR); exemption-credit states found so far: IA, UT, DE, OR
-  - [ ] Metro-to-state mapping
-  - [ ] Median-wage fallback (OEWS)
+  - [x] Metro-to-state mapping
+  - [x] Median-wage fallback (OEWS)
 - [ ] M3: Property tax (ACS B25103 ÷ B25077), pilot metros
 - [ ] M4: Sales tax, pilot metros
 - [ ] M5: Local income tax, pilot metros

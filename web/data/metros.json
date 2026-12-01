@@ -1,0 +1,5195 @@
+{
+ "basis": "Metropolitan statistical areas, OMB July 2023 delineations",
+ "wage_reference_period": "May 2025",
+ "attribution": "Sources: U.S. Census Bureau (OMB delineations); U.S. Bureau of Labor Statistics, OEWS",
+ "methods": {
+  "omb_2023_delineation": {
+   "description": "Metro names, states and default state (first state in the OMB title, the first principal city's state)",
+   "inputs": [
+    {
+     "source": "U.S. Census Bureau",
+     "url": "https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx",
+     "table": "List 1",
+     "license": "U.S. government work (17 U.S.C. \u00a7 105); cite the U.S. Census Bureau and OMB"
+    }
+   ],
+   "as_of": "2023-07"
+  },
+  "oews_hourly_median": {
+   "description": "BLS OEWS median hourly wage, all occupations, for the metro",
+   "inputs": [
+    {
+     "source": "bls_oews",
+     "url": "https://www.bls.gov/oes/special-requests/oesm25ma.zip",
+     "table": "MSA_M2025_dl.xlsx",
+     "occupation": "00-0000",
+     "field": "H_MEDIAN",
+     "license": "Public domain (BLS copyright information page); cite the Bureau of Labor Statistics"
+    }
+   ],
+   "as_of": "2025-05"
+  }
+ },
+ "metros": {
+  "10180": {
+   "name": "Abilene, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 21.32,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "10380": {
+   "name": "Aguadilla, PR",
+   "states": [
+    "PR"
+   ],
+   "default_state": "PR",
+   "median_hourly_wage": {
+    "value": 12.73,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "10420": {
+   "name": "Akron, OH",
+   "states": [
+    "OH"
+   ],
+   "default_state": "OH",
+   "median_hourly_wage": {
+    "value": 23.48,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "10500": {
+   "name": "Albany, GA",
+   "states": [
+    "GA"
+   ],
+   "default_state": "GA",
+   "median_hourly_wage": {
+    "value": 20.97,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "10540": {
+   "name": "Albany, OR",
+   "states": [
+    "OR"
+   ],
+   "default_state": "OR",
+   "median_hourly_wage": {
+    "value": 23.9,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "10580": {
+   "name": "Albany-Schenectady-Troy, NY",
+   "states": [
+    "NY"
+   ],
+   "default_state": "NY",
+   "median_hourly_wage": {
+    "value": 28.1,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "10740": {
+   "name": "Albuquerque, NM",
+   "states": [
+    "NM"
+   ],
+   "default_state": "NM",
+   "median_hourly_wage": {
+    "value": 23.11,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "10780": {
+   "name": "Alexandria, LA",
+   "states": [
+    "LA"
+   ],
+   "default_state": "LA",
+   "median_hourly_wage": {
+    "value": 19.52,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "10900": {
+   "name": "Allentown-Bethlehem-Easton, PA-NJ",
+   "states": [
+    "PA",
+    "NJ"
+   ],
+   "default_state": "PA",
+   "median_hourly_wage": {
+    "value": 23.55,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "11020": {
+   "name": "Altoona, PA",
+   "states": [
+    "PA"
+   ],
+   "default_state": "PA",
+   "median_hourly_wage": {
+    "value": 21.28,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "11100": {
+   "name": "Amarillo, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 21.43,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "11180": {
+   "name": "Ames, IA",
+   "states": [
+    "IA"
+   ],
+   "default_state": "IA",
+   "median_hourly_wage": {
+    "value": 24.14,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "11200": {
+   "name": "Amherst Town-Northampton, MA",
+   "states": [
+    "MA"
+   ],
+   "default_state": "MA",
+   "median_hourly_wage": {
+    "value": 27.42,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "11260": {
+   "name": "Anchorage, AK",
+   "states": [
+    "AK"
+   ],
+   "default_state": "AK",
+   "median_hourly_wage": {
+    "value": 28.94,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "11460": {
+   "name": "Ann Arbor, MI",
+   "states": [
+    "MI"
+   ],
+   "default_state": "MI",
+   "median_hourly_wage": {
+    "value": 26.63,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "11500": {
+   "name": "Anniston-Oxford, AL",
+   "states": [
+    "AL"
+   ],
+   "default_state": "AL",
+   "median_hourly_wage": {
+    "value": 20.52,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "11540": {
+   "name": "Appleton, WI",
+   "states": [
+    "WI"
+   ],
+   "default_state": "WI",
+   "median_hourly_wage": {
+    "value": 24.0,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "11640": {
+   "name": "Arecibo, PR",
+   "states": [
+    "PR"
+   ],
+   "default_state": "PR",
+   "median_hourly_wage": {
+    "value": 12.56,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "11700": {
+   "name": "Asheville, NC",
+   "states": [
+    "NC"
+   ],
+   "default_state": "NC",
+   "median_hourly_wage": {
+    "value": 22.53,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "12020": {
+   "name": "Athens-Clarke County, GA",
+   "states": [
+    "GA"
+   ],
+   "default_state": "GA",
+   "median_hourly_wage": {
+    "value": 19.82,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "12060": {
+   "name": "Atlanta-Sandy Springs-Roswell, GA",
+   "states": [
+    "GA"
+   ],
+   "default_state": "GA",
+   "median_hourly_wage": {
+    "value": 24.6,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "12100": {
+   "name": "Atlantic City-Hammonton, NJ",
+   "states": [
+    "NJ"
+   ],
+   "default_state": "NJ",
+   "median_hourly_wage": {
+    "value": 22.85,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "12220": {
+   "name": "Auburn-Opelika, AL",
+   "states": [
+    "AL"
+   ],
+   "default_state": "AL",
+   "median_hourly_wage": {
+    "value": 18.78,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "12260": {
+   "name": "Augusta-Richmond County, GA-SC",
+   "states": [
+    "GA",
+    "SC"
+   ],
+   "default_state": "GA",
+   "median_hourly_wage": {
+    "value": 22.11,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "12420": {
+   "name": "Austin-Round Rock-San Marcos, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 27.38,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "12540": {
+   "name": "Bakersfield-Delano, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 22.82,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "12580": {
+   "name": "Baltimore-Columbia-Towson, MD",
+   "states": [
+    "MD"
+   ],
+   "default_state": "MD",
+   "median_hourly_wage": {
+    "value": 28.4,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "12620": {
+   "name": "Bangor, ME",
+   "states": [
+    "ME"
+   ],
+   "default_state": "ME",
+   "median_hourly_wage": {
+    "value": 23.06,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "12700": {
+   "name": "Barnstable Town, MA",
+   "states": [
+    "MA"
+   ],
+   "default_state": "MA",
+   "median_hourly_wage": {
+    "value": 27.1,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "12940": {
+   "name": "Baton Rouge, LA",
+   "states": [
+    "LA"
+   ],
+   "default_state": "LA",
+   "median_hourly_wage": {
+    "value": 23.42,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "12980": {
+   "name": "Battle Creek, MI",
+   "states": [
+    "MI"
+   ],
+   "default_state": "MI",
+   "median_hourly_wage": {
+    "value": 23.41,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "13020": {
+   "name": "Bay City, MI",
+   "states": [
+    "MI"
+   ],
+   "default_state": "MI",
+   "median_hourly_wage": {
+    "value": 21.93,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "13140": {
+   "name": "Beaumont-Port Arthur, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 23.38,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "13220": {
+   "name": "Beckley, WV",
+   "states": [
+    "WV"
+   ],
+   "default_state": "WV",
+   "median_hourly_wage": {
+    "value": 20.12,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "13380": {
+   "name": "Bellingham, WA",
+   "states": [
+    "WA"
+   ],
+   "default_state": "WA",
+   "median_hourly_wage": {
+    "value": 27.8,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "13460": {
+   "name": "Bend, OR",
+   "states": [
+    "OR"
+   ],
+   "default_state": "OR",
+   "median_hourly_wage": {
+    "value": 26.24,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "13740": {
+   "name": "Billings, MT",
+   "states": [
+    "MT"
+   ],
+   "default_state": "MT",
+   "median_hourly_wage": {
+    "value": 23.59,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "13780": {
+   "name": "Binghamton, NY",
+   "states": [
+    "NY"
+   ],
+   "default_state": "NY",
+   "median_hourly_wage": {
+    "value": 23.78,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "13820": {
+   "name": "Birmingham, AL",
+   "states": [
+    "AL"
+   ],
+   "default_state": "AL",
+   "median_hourly_wage": {
+    "value": 22.97,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "13900": {
+   "name": "Bismarck, ND",
+   "states": [
+    "ND"
+   ],
+   "default_state": "ND",
+   "median_hourly_wage": {
+    "value": 25.27,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "13980": {
+   "name": "Blacksburg-Christiansburg-Radford, VA",
+   "states": [
+    "VA"
+   ],
+   "default_state": "VA",
+   "median_hourly_wage": {
+    "value": 23.14,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "14010": {
+   "name": "Bloomington, IL",
+   "states": [
+    "IL"
+   ],
+   "default_state": "IL",
+   "median_hourly_wage": {
+    "value": 25.55,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "14020": {
+   "name": "Bloomington, IN",
+   "states": [
+    "IN"
+   ],
+   "default_state": "IN",
+   "median_hourly_wage": {
+    "value": 22.91,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "14260": {
+   "name": "Boise City, ID",
+   "states": [
+    "ID"
+   ],
+   "default_state": "ID",
+   "median_hourly_wage": {
+    "value": 23.6,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "14460": {
+   "name": "Boston-Cambridge-Newton, MA-NH",
+   "states": [
+    "MA",
+    "NH"
+   ],
+   "default_state": "MA",
+   "median_hourly_wage": {
+    "value": 32.03,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "14500": {
+   "name": "Boulder, CO",
+   "states": [
+    "CO"
+   ],
+   "default_state": "CO",
+   "median_hourly_wage": {
+    "value": 33.45,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "14540": {
+   "name": "Bowling Green, KY",
+   "states": [
+    "KY"
+   ],
+   "default_state": "KY",
+   "median_hourly_wage": {
+    "value": 21.65,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "14580": {
+   "name": "Bozeman, MT",
+   "states": [
+    "MT"
+   ],
+   "default_state": "MT",
+   "median_hourly_wage": {
+    "value": 26.36,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "14740": {
+   "name": "Bremerton-Silverdale-Port Orchard, WA",
+   "states": [
+    "WA"
+   ],
+   "default_state": "WA",
+   "median_hourly_wage": {
+    "value": 30.38,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "14860": {
+   "name": "Bridgeport-Stamford-Danbury, CT",
+   "states": [
+    "CT"
+   ],
+   "default_state": "CT",
+   "median_hourly_wage": {
+    "value": 29.55,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "15180": {
+   "name": "Brownsville-Harlingen, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 17.54,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "15260": {
+   "name": "Brunswick-St. Simons, GA",
+   "states": [
+    "GA"
+   ],
+   "default_state": "GA",
+   "median_hourly_wage": {
+    "value": 20.16,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "15380": {
+   "name": "Buffalo-Cheektowaga, NY",
+   "states": [
+    "NY"
+   ],
+   "default_state": "NY",
+   "median_hourly_wage": {
+    "value": 24.42,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "15500": {
+   "name": "Burlington, NC",
+   "states": [
+    "NC"
+   ],
+   "default_state": "NC",
+   "median_hourly_wage": {
+    "value": 21.16,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "15540": {
+   "name": "Burlington-South Burlington, VT",
+   "states": [
+    "VT"
+   ],
+   "default_state": "VT",
+   "median_hourly_wage": {
+    "value": 28.86,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "15940": {
+   "name": "Canton-Massillon, OH",
+   "states": [
+    "OH"
+   ],
+   "default_state": "OH",
+   "median_hourly_wage": {
+    "value": 22.02,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "15980": {
+   "name": "Cape Coral-Fort Myers, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 22.49,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "16020": {
+   "name": "Cape Girardeau, MO-IL",
+   "states": [
+    "MO",
+    "IL"
+   ],
+   "default_state": "MO",
+   "median_hourly_wage": {
+    "value": 21.38,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "16180": {
+   "name": "Carson City, NV",
+   "states": [
+    "NV"
+   ],
+   "default_state": "NV",
+   "median_hourly_wage": {
+    "value": 27.25,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "16220": {
+   "name": "Casper, WY",
+   "states": [
+    "WY"
+   ],
+   "default_state": "WY",
+   "median_hourly_wage": {
+    "value": 23.5,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "16300": {
+   "name": "Cedar Rapids, IA",
+   "states": [
+    "IA"
+   ],
+   "default_state": "IA",
+   "median_hourly_wage": {
+    "value": 23.73,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "16540": {
+   "name": "Chambersburg, PA",
+   "states": [
+    "PA"
+   ],
+   "default_state": "PA",
+   "median_hourly_wage": {
+    "value": 22.86,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "16580": {
+   "name": "Champaign-Urbana, IL",
+   "states": [
+    "IL"
+   ],
+   "default_state": "IL",
+   "median_hourly_wage": {
+    "value": 24.38,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "16620": {
+   "name": "Charleston, WV",
+   "states": [
+    "WV"
+   ],
+   "default_state": "WV",
+   "median_hourly_wage": {
+    "value": 22.03,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "16700": {
+   "name": "Charleston-North Charleston, SC",
+   "states": [
+    "SC"
+   ],
+   "default_state": "SC",
+   "median_hourly_wage": {
+    "value": 23.63,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "16740": {
+   "name": "Charlotte-Concord-Gastonia, NC-SC",
+   "states": [
+    "NC",
+    "SC"
+   ],
+   "default_state": "NC",
+   "median_hourly_wage": {
+    "value": 24.03,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "16820": {
+   "name": "Charlottesville, VA",
+   "states": [
+    "VA"
+   ],
+   "default_state": "VA",
+   "median_hourly_wage": {
+    "value": 26.53,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "16860": {
+   "name": "Chattanooga, TN-GA",
+   "states": [
+    "TN",
+    "GA"
+   ],
+   "default_state": "TN",
+   "median_hourly_wage": {
+    "value": 22.45,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "16940": {
+   "name": "Cheyenne, WY",
+   "states": [
+    "WY"
+   ],
+   "default_state": "WY",
+   "median_hourly_wage": {
+    "value": 24.78,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "16980": {
+   "name": "Chicago-Naperville-Elgin, IL-IN",
+   "states": [
+    "IL",
+    "IN"
+   ],
+   "default_state": "IL",
+   "median_hourly_wage": {
+    "value": 26.31,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "17020": {
+   "name": "Chico, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 23.1,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "17140": {
+   "name": "Cincinnati, OH-KY-IN",
+   "states": [
+    "OH",
+    "KY",
+    "IN"
+   ],
+   "default_state": "OH",
+   "median_hourly_wage": {
+    "value": 24.12,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "17300": {
+   "name": "Clarksville, TN-KY",
+   "states": [
+    "TN",
+    "KY"
+   ],
+   "default_state": "TN",
+   "median_hourly_wage": {
+    "value": 21.57,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "17410": {
+   "name": "Cleveland, OH",
+   "states": [
+    "OH"
+   ],
+   "default_state": "OH",
+   "median_hourly_wage": {
+    "value": 24.11,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "17420": {
+   "name": "Cleveland, TN",
+   "states": [
+    "TN"
+   ],
+   "default_state": "TN",
+   "median_hourly_wage": {
+    "value": 19.34,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "17660": {
+   "name": "Coeur d'Alene, ID",
+   "states": [
+    "ID"
+   ],
+   "default_state": "ID",
+   "median_hourly_wage": {
+    "value": 22.96,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "17780": {
+   "name": "College Station-Bryan, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 21.38,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "17820": {
+   "name": "Colorado Springs, CO",
+   "states": [
+    "CO"
+   ],
+   "default_state": "CO",
+   "median_hourly_wage": {
+    "value": 25.34,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "17860": {
+   "name": "Columbia, MO",
+   "states": [
+    "MO"
+   ],
+   "default_state": "MO",
+   "median_hourly_wage": {
+    "value": 22.72,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "17900": {
+   "name": "Columbia, SC",
+   "states": [
+    "SC"
+   ],
+   "default_state": "SC",
+   "median_hourly_wage": {
+    "value": 22.32,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "17980": {
+   "name": "Columbus, GA-AL",
+   "states": [
+    "GA",
+    "AL"
+   ],
+   "default_state": "GA",
+   "median_hourly_wage": {
+    "value": 20.93,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "18020": {
+   "name": "Columbus, IN",
+   "states": [
+    "IN"
+   ],
+   "default_state": "IN",
+   "median_hourly_wage": {
+    "value": 23.3,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "18140": {
+   "name": "Columbus, OH",
+   "states": [
+    "OH"
+   ],
+   "default_state": "OH",
+   "median_hourly_wage": {
+    "value": 24.69,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "18580": {
+   "name": "Corpus Christi, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 21.81,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "18700": {
+   "name": "Corvallis, OR",
+   "states": [
+    "OR"
+   ],
+   "default_state": "OR",
+   "median_hourly_wage": {
+    "value": 27.73,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "18880": {
+   "name": "Crestview-Fort Walton Beach-Destin, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 22.84,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "19100": {
+   "name": "Dallas-Fort Worth-Arlington, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 24.73,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "19140": {
+   "name": "Dalton, GA",
+   "states": [
+    "GA"
+   ],
+   "default_state": "GA",
+   "median_hourly_wage": {
+    "value": 20.29,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "19300": {
+   "name": "Daphne-Fairhope-Foley, AL",
+   "states": [
+    "AL"
+   ],
+   "default_state": "AL",
+   "median_hourly_wage": {
+    "value": 18.52,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "19340": {
+   "name": "Davenport-Moline-Rock Island, IA-IL",
+   "states": [
+    "IA",
+    "IL"
+   ],
+   "default_state": "IA",
+   "median_hourly_wage": {
+    "value": 23.34,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "19430": {
+   "name": "Dayton-Kettering-Beavercreek, OH",
+   "states": [
+    "OH"
+   ],
+   "default_state": "OH",
+   "median_hourly_wage": {
+    "value": 24.03,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "19460": {
+   "name": "Decatur, AL",
+   "states": [
+    "AL"
+   ],
+   "default_state": "AL",
+   "median_hourly_wage": {
+    "value": 22.25,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "19500": {
+   "name": "Decatur, IL",
+   "states": [
+    "IL"
+   ],
+   "default_state": "IL",
+   "median_hourly_wage": {
+    "value": 24.66,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "19660": {
+   "name": "Deltona-Daytona Beach-Ormond Beach, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 21.61,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "19740": {
+   "name": "Denver-Aurora-Centennial, CO",
+   "states": [
+    "CO"
+   ],
+   "default_state": "CO",
+   "median_hourly_wage": {
+    "value": 29.96,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "19780": {
+   "name": "Des Moines-West Des Moines, IA",
+   "states": [
+    "IA"
+   ],
+   "default_state": "IA",
+   "median_hourly_wage": {
+    "value": 24.91,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "19820": {
+   "name": "Detroit-Warren-Dearborn, MI",
+   "states": [
+    "MI"
+   ],
+   "default_state": "MI",
+   "median_hourly_wage": {
+    "value": 25.04,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "20020": {
+   "name": "Dothan, AL",
+   "states": [
+    "AL"
+   ],
+   "default_state": "AL",
+   "median_hourly_wage": {
+    "value": 18.35,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "20100": {
+   "name": "Dover, DE",
+   "states": [
+    "DE"
+   ],
+   "default_state": "DE",
+   "median_hourly_wage": {
+    "value": 22.45,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "20220": {
+   "name": "Dubuque, IA",
+   "states": [
+    "IA"
+   ],
+   "default_state": "IA",
+   "median_hourly_wage": {
+    "value": 23.44,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "20260": {
+   "name": "Duluth, MN-WI",
+   "states": [
+    "MN",
+    "WI"
+   ],
+   "default_state": "MN",
+   "median_hourly_wage": {
+    "value": 24.04,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "20500": {
+   "name": "Durham-Chapel Hill, NC",
+   "states": [
+    "NC"
+   ],
+   "default_state": "NC",
+   "median_hourly_wage": {
+    "value": 29.19,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "20580": {
+   "name": "Eagle Pass, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 17.1,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "20740": {
+   "name": "Eau Claire, WI",
+   "states": [
+    "WI"
+   ],
+   "default_state": "WI",
+   "median_hourly_wage": {
+    "value": 23.12,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "20940": {
+   "name": "El Centro, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 21.7,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "21060": {
+   "name": "Elizabethtown, KY",
+   "states": [
+    "KY"
+   ],
+   "default_state": "KY",
+   "median_hourly_wage": {
+    "value": 22.51,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "21140": {
+   "name": "Elkhart-Goshen, IN",
+   "states": [
+    "IN"
+   ],
+   "default_state": "IN",
+   "median_hourly_wage": {
+    "value": 23.11,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "21300": {
+   "name": "Elmira, NY",
+   "states": [
+    "NY"
+   ],
+   "default_state": "NY",
+   "median_hourly_wage": {
+    "value": 23.01,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "21340": {
+   "name": "El Paso, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 18.99,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "21420": {
+   "name": "Enid, OK",
+   "states": [
+    "OK"
+   ],
+   "default_state": "OK",
+   "median_hourly_wage": {
+    "value": 19.47,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "21500": {
+   "name": "Erie, PA",
+   "states": [
+    "PA"
+   ],
+   "default_state": "PA",
+   "median_hourly_wage": {
+    "value": 21.38,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "21660": {
+   "name": "Eugene-Springfield, OR",
+   "states": [
+    "OR"
+   ],
+   "default_state": "OR",
+   "median_hourly_wage": {
+    "value": 23.88,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "21780": {
+   "name": "Evansville, IN",
+   "states": [
+    "IN"
+   ],
+   "default_state": "IN",
+   "median_hourly_wage": {
+    "value": 22.38,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "21820": {
+   "name": "Fairbanks-College, AK",
+   "states": [
+    "AK"
+   ],
+   "default_state": "AK",
+   "median_hourly_wage": {
+    "value": 29.71,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "22020": {
+   "name": "Fargo, ND-MN",
+   "states": [
+    "ND",
+    "MN"
+   ],
+   "default_state": "ND",
+   "median_hourly_wage": {
+    "value": 24.54,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "22140": {
+   "name": "Farmington, NM",
+   "states": [
+    "NM"
+   ],
+   "default_state": "NM",
+   "median_hourly_wage": {
+    "value": 22.03,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "22180": {
+   "name": "Fayetteville, NC",
+   "states": [
+    "NC"
+   ],
+   "default_state": "NC",
+   "median_hourly_wage": {
+    "value": 21.93,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "22220": {
+   "name": "Fayetteville-Springdale-Rogers, AR",
+   "states": [
+    "AR"
+   ],
+   "default_state": "AR",
+   "median_hourly_wage": {
+    "value": 22.41,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "22380": {
+   "name": "Flagstaff, AZ",
+   "states": [
+    "AZ"
+   ],
+   "default_state": "AZ",
+   "median_hourly_wage": {
+    "value": 22.84,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "22420": {
+   "name": "Flint, MI",
+   "states": [
+    "MI"
+   ],
+   "default_state": "MI",
+   "median_hourly_wage": {
+    "value": 22.06,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "22500": {
+   "name": "Florence, SC",
+   "states": [
+    "SC"
+   ],
+   "default_state": "SC",
+   "median_hourly_wage": {
+    "value": 20.93,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "22520": {
+   "name": "Florence-Muscle Shoals, AL",
+   "states": [
+    "AL"
+   ],
+   "default_state": "AL",
+   "median_hourly_wage": {
+    "value": 19.1,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "22540": {
+   "name": "Fond du Lac, WI",
+   "states": [
+    "WI"
+   ],
+   "default_state": "WI",
+   "median_hourly_wage": {
+    "value": 24.2,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "22660": {
+   "name": "Fort Collins-Loveland, CO",
+   "states": [
+    "CO"
+   ],
+   "default_state": "CO",
+   "median_hourly_wage": {
+    "value": 26.59,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "22900": {
+   "name": "Fort Smith, AR-OK",
+   "states": [
+    "AR",
+    "OK"
+   ],
+   "default_state": "AR",
+   "median_hourly_wage": {
+    "value": 19.02,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "23060": {
+   "name": "Fort Wayne, IN",
+   "states": [
+    "IN"
+   ],
+   "default_state": "IN",
+   "median_hourly_wage": {
+    "value": 22.93,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "23420": {
+   "name": "Fresno, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 22.55,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "23460": {
+   "name": "Gadsden, AL",
+   "states": [
+    "AL"
+   ],
+   "default_state": "AL",
+   "median_hourly_wage": {
+    "value": 17.63,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "23540": {
+   "name": "Gainesville, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 22.61,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "23580": {
+   "name": "Gainesville, GA",
+   "states": [
+    "GA"
+   ],
+   "default_state": "GA",
+   "median_hourly_wage": {
+    "value": 22.07,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "23900": {
+   "name": "Gettysburg, PA",
+   "states": [
+    "PA"
+   ],
+   "default_state": "PA",
+   "median_hourly_wage": {
+    "value": 22.41,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "24020": {
+   "name": "Glens Falls, NY",
+   "states": [
+    "NY"
+   ],
+   "default_state": "NY",
+   "median_hourly_wage": {
+    "value": 23.6,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "24140": {
+   "name": "Goldsboro, NC",
+   "states": [
+    "NC"
+   ],
+   "default_state": "NC",
+   "median_hourly_wage": {
+    "value": 19.51,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "24220": {
+   "name": "Grand Forks, ND-MN",
+   "states": [
+    "ND",
+    "MN"
+   ],
+   "default_state": "ND",
+   "median_hourly_wage": {
+    "value": 23.92,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "24260": {
+   "name": "Grand Island, NE",
+   "states": [
+    "NE"
+   ],
+   "default_state": "NE",
+   "median_hourly_wage": {
+    "value": 23.75,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "24300": {
+   "name": "Grand Junction, CO",
+   "states": [
+    "CO"
+   ],
+   "default_state": "CO",
+   "median_hourly_wage": {
+    "value": 23.32,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "24340": {
+   "name": "Grand Rapids-Wyoming-Kentwood, MI",
+   "states": [
+    "MI"
+   ],
+   "default_state": "MI",
+   "median_hourly_wage": {
+    "value": 22.87,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "24420": {
+   "name": "Grants Pass, OR",
+   "states": [
+    "OR"
+   ],
+   "default_state": "OR",
+   "median_hourly_wage": {
+    "value": 24.39,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "24500": {
+   "name": "Great Falls, MT",
+   "states": [
+    "MT"
+   ],
+   "default_state": "MT",
+   "median_hourly_wage": {
+    "value": 22.36,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "24540": {
+   "name": "Greeley, CO",
+   "states": [
+    "CO"
+   ],
+   "default_state": "CO",
+   "median_hourly_wage": {
+    "value": 26.48,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "24580": {
+   "name": "Green Bay, WI",
+   "states": [
+    "WI"
+   ],
+   "default_state": "WI",
+   "median_hourly_wage": {
+    "value": 24.01,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "24660": {
+   "name": "Greensboro-High Point, NC",
+   "states": [
+    "NC"
+   ],
+   "default_state": "NC",
+   "median_hourly_wage": {
+    "value": 22.39,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "24780": {
+   "name": "Greenville, NC",
+   "states": [
+    "NC"
+   ],
+   "default_state": "NC",
+   "median_hourly_wage": {
+    "value": 22.39,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "24860": {
+   "name": "Greenville-Anderson-Greer, SC",
+   "states": [
+    "SC"
+   ],
+   "default_state": "SC",
+   "median_hourly_wage": {
+    "value": 22.39,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "25020": {
+   "name": "Guayama, PR",
+   "states": [
+    "PR"
+   ],
+   "default_state": "PR",
+   "median_hourly_wage": {
+    "value": 12.15,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "25060": {
+   "name": "Gulfport-Biloxi, MS",
+   "states": [
+    "MS"
+   ],
+   "default_state": "MS",
+   "median_hourly_wage": {
+    "value": 20.9,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "25180": {
+   "name": "Hagerstown-Martinsburg, MD-WV",
+   "states": [
+    "MD",
+    "WV"
+   ],
+   "default_state": "MD",
+   "median_hourly_wage": {
+    "value": 22.81,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "25220": {
+   "name": "Hammond, LA",
+   "states": [
+    "LA"
+   ],
+   "default_state": "LA",
+   "median_hourly_wage": {
+    "value": 18.5,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "25260": {
+   "name": "Hanford-Corcoran, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 23.3,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "25420": {
+   "name": "Harrisburg-Carlisle, PA",
+   "states": [
+    "PA"
+   ],
+   "default_state": "PA",
+   "median_hourly_wage": {
+    "value": 23.85,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "25500": {
+   "name": "Harrisonburg, VA",
+   "states": [
+    "VA"
+   ],
+   "default_state": "VA",
+   "median_hourly_wage": {
+    "value": 22.17,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "25540": {
+   "name": "Hartford-West Hartford-East Hartford, CT",
+   "states": [
+    "CT"
+   ],
+   "default_state": "CT",
+   "median_hourly_wage": {
+    "value": 28.82,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "25620": {
+   "name": "Hattiesburg, MS",
+   "states": [
+    "MS"
+   ],
+   "default_state": "MS",
+   "median_hourly_wage": {
+    "value": 18.15,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "25740": {
+   "name": "Helena, MT",
+   "states": [
+    "MT"
+   ],
+   "default_state": "MT",
+   "median_hourly_wage": {
+    "value": 26.46,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "25860": {
+   "name": "Hickory-Lenoir-Morganton, NC",
+   "states": [
+    "NC"
+   ],
+   "default_state": "NC",
+   "median_hourly_wage": {
+    "value": 21.74,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "25940": {
+   "name": "Hilton Head Island-Bluffton-Port Royal, SC",
+   "states": [
+    "SC"
+   ],
+   "default_state": "SC",
+   "median_hourly_wage": {
+    "value": 21.08,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "25980": {
+   "name": "Hinesville, GA",
+   "states": [
+    "GA"
+   ],
+   "default_state": "GA",
+   "median_hourly_wage": {
+    "value": 22.44,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "26140": {
+   "name": "Homosassa Springs, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 19.89,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "26300": {
+   "name": "Hot Springs, AR",
+   "states": [
+    "AR"
+   ],
+   "default_state": "AR",
+   "median_hourly_wage": {
+    "value": 17.57,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "26380": {
+   "name": "Houma-Bayou Cane-Thibodaux, LA",
+   "states": [
+    "LA"
+   ],
+   "default_state": "LA",
+   "median_hourly_wage": {
+    "value": 21.93,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "26420": {
+   "name": "Houston-Pasadena-The Woodlands, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 23.76,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "26580": {
+   "name": "Huntington-Ashland, WV-KY-OH",
+   "states": [
+    "WV",
+    "KY",
+    "OH"
+   ],
+   "default_state": "WV",
+   "median_hourly_wage": {
+    "value": 21.44,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "26620": {
+   "name": "Huntsville, AL",
+   "states": [
+    "AL"
+   ],
+   "default_state": "AL",
+   "median_hourly_wage": {
+    "value": 24.88,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "26820": {
+   "name": "Idaho Falls, ID",
+   "states": [
+    "ID"
+   ],
+   "default_state": "ID",
+   "median_hourly_wage": {
+    "value": 22.5,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "26900": {
+   "name": "Indianapolis-Carmel-Greenwood, IN",
+   "states": [
+    "IN"
+   ],
+   "default_state": "IN",
+   "median_hourly_wage": {
+    "value": 23.72,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "26980": {
+   "name": "Iowa City, IA",
+   "states": [
+    "IA"
+   ],
+   "default_state": "IA",
+   "median_hourly_wage": {
+    "value": 24.07,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "27060": {
+   "name": "Ithaca, NY",
+   "states": [
+    "NY"
+   ],
+   "default_state": "NY",
+   "median_hourly_wage": {
+    "value": 27.95,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "27100": {
+   "name": "Jackson, MI",
+   "states": [
+    "MI"
+   ],
+   "default_state": "MI",
+   "median_hourly_wage": {
+    "value": 22.96,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "27140": {
+   "name": "Jackson, MS",
+   "states": [
+    "MS"
+   ],
+   "default_state": "MS",
+   "median_hourly_wage": {
+    "value": 20.6,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "27180": {
+   "name": "Jackson, TN",
+   "states": [
+    "TN"
+   ],
+   "default_state": "TN",
+   "median_hourly_wage": {
+    "value": 21.53,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "27260": {
+   "name": "Jacksonville, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 23.48,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "27340": {
+   "name": "Jacksonville, NC",
+   "states": [
+    "NC"
+   ],
+   "default_state": "NC",
+   "median_hourly_wage": {
+    "value": 19.34,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "27500": {
+   "name": "Janesville-Beloit, WI",
+   "states": [
+    "WI"
+   ],
+   "default_state": "WI",
+   "median_hourly_wage": {
+    "value": 23.26,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "27620": {
+   "name": "Jefferson City, MO",
+   "states": [
+    "MO"
+   ],
+   "default_state": "MO",
+   "median_hourly_wage": {
+    "value": 23.09,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "27740": {
+   "name": "Johnson City, TN",
+   "states": [
+    "TN"
+   ],
+   "default_state": "TN",
+   "median_hourly_wage": {
+    "value": 20.9,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "27780": {
+   "name": "Johnstown, PA",
+   "states": [
+    "PA"
+   ],
+   "default_state": "PA",
+   "median_hourly_wage": {
+    "value": 21.21,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "27860": {
+   "name": "Jonesboro, AR",
+   "states": [
+    "AR"
+   ],
+   "default_state": "AR",
+   "median_hourly_wage": {
+    "value": 20.31,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "27900": {
+   "name": "Joplin, MO-KS",
+   "states": [
+    "MO",
+    "KS"
+   ],
+   "default_state": "MO",
+   "median_hourly_wage": {
+    "value": 21.63,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "27980": {
+   "name": "Kahului-Wailuku, HI",
+   "states": [
+    "HI"
+   ],
+   "default_state": "HI",
+   "median_hourly_wage": {
+    "value": 27.71,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "28020": {
+   "name": "Kalamazoo-Portage, MI",
+   "states": [
+    "MI"
+   ],
+   "default_state": "MI",
+   "median_hourly_wage": {
+    "value": 23.32,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "28100": {
+   "name": "Kankakee, IL",
+   "states": [
+    "IL"
+   ],
+   "default_state": "IL",
+   "median_hourly_wage": {
+    "value": 22.03,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "28140": {
+   "name": "Kansas City, MO-KS",
+   "states": [
+    "MO",
+    "KS"
+   ],
+   "default_state": "MO",
+   "median_hourly_wage": {
+    "value": 24.44,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "28420": {
+   "name": "Kennewick-Richland, WA",
+   "states": [
+    "WA"
+   ],
+   "default_state": "WA",
+   "median_hourly_wage": {
+    "value": 27.54,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "28450": {
+   "name": "Kenosha, WI",
+   "states": [
+    "WI"
+   ],
+   "default_state": "WI",
+   "median_hourly_wage": {
+    "value": 23.22,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "28660": {
+   "name": "Killeen-Temple, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 22.43,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "28700": {
+   "name": "Kingsport-Bristol, TN-VA",
+   "states": [
+    "TN",
+    "VA"
+   ],
+   "default_state": "TN",
+   "median_hourly_wage": {
+    "value": 21.75,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "28740": {
+   "name": "Kingston, NY",
+   "states": [
+    "NY"
+   ],
+   "default_state": "NY",
+   "median_hourly_wage": {
+    "value": 24.05,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "28880": {
+   "name": "Kiryas Joel-Poughkeepsie-Newburgh, NY",
+   "states": [
+    "NY"
+   ],
+   "default_state": "NY",
+   "median_hourly_wage": {
+    "value": 24.51,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "28940": {
+   "name": "Knoxville, TN",
+   "states": [
+    "TN"
+   ],
+   "default_state": "TN",
+   "median_hourly_wage": {
+    "value": 22.63,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "29020": {
+   "name": "Kokomo, IN",
+   "states": [
+    "IN"
+   ],
+   "default_state": "IN",
+   "median_hourly_wage": {
+    "value": 23.55,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "29100": {
+   "name": "La Crosse-Onalaska, WI-MN",
+   "states": [
+    "WI",
+    "MN"
+   ],
+   "default_state": "WI",
+   "median_hourly_wage": {
+    "value": 23.2,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "29180": {
+   "name": "Lafayette, LA",
+   "states": [
+    "LA"
+   ],
+   "default_state": "LA",
+   "median_hourly_wage": {
+    "value": 20.09,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "29200": {
+   "name": "Lafayette-West Lafayette, IN",
+   "states": [
+    "IN"
+   ],
+   "default_state": "IN",
+   "median_hourly_wage": {
+    "value": 23.45,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "29340": {
+   "name": "Lake Charles, LA",
+   "states": [
+    "LA"
+   ],
+   "default_state": "LA",
+   "median_hourly_wage": {
+    "value": 21.97,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "29420": {
+   "name": "Lake Havasu City-Kingman, AZ",
+   "states": [
+    "AZ"
+   ],
+   "default_state": "AZ",
+   "median_hourly_wage": {
+    "value": 21.26,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "29460": {
+   "name": "Lakeland-Winter Haven, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 22.18,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "29540": {
+   "name": "Lancaster, PA",
+   "states": [
+    "PA"
+   ],
+   "default_state": "PA",
+   "median_hourly_wage": {
+    "value": 23.18,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "29620": {
+   "name": "Lansing-East Lansing, MI",
+   "states": [
+    "MI"
+   ],
+   "default_state": "MI",
+   "median_hourly_wage": {
+    "value": 25.39,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "29700": {
+   "name": "Laredo, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 17.91,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "29740": {
+   "name": "Las Cruces, NM",
+   "states": [
+    "NM"
+   ],
+   "default_state": "NM",
+   "median_hourly_wage": {
+    "value": 20.23,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "29820": {
+   "name": "Las Vegas-Henderson-North Las Vegas, NV",
+   "states": [
+    "NV"
+   ],
+   "default_state": "NV",
+   "median_hourly_wage": {
+    "value": 22.44,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "29940": {
+   "name": "Lawrence, KS",
+   "states": [
+    "KS"
+   ],
+   "default_state": "KS",
+   "median_hourly_wage": {
+    "value": 22.78,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "30020": {
+   "name": "Lawton, OK",
+   "states": [
+    "OK"
+   ],
+   "default_state": "OK",
+   "median_hourly_wage": {
+    "value": 20.24,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "30140": {
+   "name": "Lebanon, PA",
+   "states": [
+    "PA"
+   ],
+   "default_state": "PA",
+   "median_hourly_wage": {
+    "value": 22.35,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "30300": {
+   "name": "Lewiston, ID-WA",
+   "states": [
+    "ID",
+    "WA"
+   ],
+   "default_state": "ID",
+   "median_hourly_wage": {
+    "value": 23.22,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "30340": {
+   "name": "Lewiston-Auburn, ME",
+   "states": [
+    "ME"
+   ],
+   "default_state": "ME",
+   "median_hourly_wage": {
+    "value": 23.82,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "30460": {
+   "name": "Lexington-Fayette, KY",
+   "states": [
+    "KY"
+   ],
+   "default_state": "KY",
+   "median_hourly_wage": {
+    "value": 23.38,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "30500": {
+   "name": "Lexington Park, MD",
+   "states": [
+    "MD"
+   ],
+   "default_state": "MD",
+   "median_hourly_wage": {
+    "value": 30.76,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "30620": {
+   "name": "Lima, OH",
+   "states": [
+    "OH"
+   ],
+   "default_state": "OH",
+   "median_hourly_wage": {
+    "value": 22.68,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "30700": {
+   "name": "Lincoln, NE",
+   "states": [
+    "NE"
+   ],
+   "default_state": "NE",
+   "median_hourly_wage": {
+    "value": 23.94,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "30780": {
+   "name": "Little Rock-North Little Rock-Conway, AR",
+   "states": [
+    "AR"
+   ],
+   "default_state": "AR",
+   "median_hourly_wage": {
+    "value": 22.02,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "30860": {
+   "name": "Logan, UT-ID",
+   "states": [
+    "UT",
+    "ID"
+   ],
+   "default_state": "UT",
+   "median_hourly_wage": {
+    "value": 22.29,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "30980": {
+   "name": "Longview, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 21.71,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "31020": {
+   "name": "Longview-Kelso, WA",
+   "states": [
+    "WA"
+   ],
+   "default_state": "WA",
+   "median_hourly_wage": {
+    "value": 27.61,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "31080": {
+   "name": "Los Angeles-Long Beach-Anaheim, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 26.85,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "31140": {
+   "name": "Louisville/Jefferson County, KY-IN",
+   "states": [
+    "KY",
+    "IN"
+   ],
+   "default_state": "KY",
+   "median_hourly_wage": {
+    "value": 23.25,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "31180": {
+   "name": "Lubbock, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 20.26,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "31340": {
+   "name": "Lynchburg, VA",
+   "states": [
+    "VA"
+   ],
+   "default_state": "VA",
+   "median_hourly_wage": {
+    "value": 22.21,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "31420": {
+   "name": "Macon-Bibb County, GA",
+   "states": [
+    "GA"
+   ],
+   "default_state": "GA",
+   "median_hourly_wage": {
+    "value": 21.71,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "31540": {
+   "name": "Madison, WI",
+   "states": [
+    "WI"
+   ],
+   "default_state": "WI",
+   "median_hourly_wage": {
+    "value": 27.92,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "31700": {
+   "name": "Manchester-Nashua, NH",
+   "states": [
+    "NH"
+   ],
+   "default_state": "NH",
+   "median_hourly_wage": {
+    "value": 27.18,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "31740": {
+   "name": "Manhattan, KS",
+   "states": [
+    "KS"
+   ],
+   "default_state": "KS",
+   "median_hourly_wage": {
+    "value": 22.07,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "31860": {
+   "name": "Mankato, MN",
+   "states": [
+    "MN"
+   ],
+   "default_state": "MN",
+   "median_hourly_wage": {
+    "value": 23.81,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "31900": {
+   "name": "Mansfield, OH",
+   "states": [
+    "OH"
+   ],
+   "default_state": "OH",
+   "median_hourly_wage": {
+    "value": 21.49,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "32420": {
+   "name": "Mayag\u00fcez, PR",
+   "states": [
+    "PR"
+   ],
+   "default_state": "PR",
+   "median_hourly_wage": {
+    "value": 12.15,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "32580": {
+   "name": "McAllen-Edinburg-Mission, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 17.23,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "32780": {
+   "name": "Medford, OR",
+   "states": [
+    "OR"
+   ],
+   "default_state": "OR",
+   "median_hourly_wage": {
+    "value": 23.99,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "32820": {
+   "name": "Memphis, TN-MS-AR",
+   "states": [
+    "TN",
+    "MS",
+    "AR"
+   ],
+   "default_state": "TN",
+   "median_hourly_wage": {
+    "value": 22.54,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "32900": {
+   "name": "Merced, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 22.7,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "33100": {
+   "name": "Miami-Fort Lauderdale-West Palm Beach, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 23.39,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "33140": {
+   "name": "Michigan City-La Porte, IN",
+   "states": [
+    "IN"
+   ],
+   "default_state": "IN",
+   "median_hourly_wage": {
+    "value": 21.89,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "33220": {
+   "name": "Midland, MI",
+   "states": [
+    "MI"
+   ],
+   "default_state": "MI",
+   "median_hourly_wage": {
+    "value": 23.72,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "33260": {
+   "name": "Midland, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 26.19,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "33340": {
+   "name": "Milwaukee-Waukesha, WI",
+   "states": [
+    "WI"
+   ],
+   "default_state": "WI",
+   "median_hourly_wage": {
+    "value": 24.6,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "33460": {
+   "name": "Minneapolis-St. Paul-Bloomington, MN-WI",
+   "states": [
+    "MN",
+    "WI"
+   ],
+   "default_state": "MN",
+   "median_hourly_wage": {
+    "value": 28.52,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "33500": {
+   "name": "Minot, ND",
+   "states": [
+    "ND"
+   ],
+   "default_state": "ND",
+   "median_hourly_wage": {
+    "value": 23.53,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "33540": {
+   "name": "Missoula, MT",
+   "states": [
+    "MT"
+   ],
+   "default_state": "MT",
+   "median_hourly_wage": {
+    "value": 23.0,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "33660": {
+   "name": "Mobile, AL",
+   "states": [
+    "AL"
+   ],
+   "default_state": "AL",
+   "median_hourly_wage": {
+    "value": 22.59,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "33700": {
+   "name": "Modesto, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 24.33,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "33740": {
+   "name": "Monroe, LA",
+   "states": [
+    "LA"
+   ],
+   "default_state": "LA",
+   "median_hourly_wage": {
+    "value": 18.34,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "33780": {
+   "name": "Monroe, MI",
+   "states": [
+    "MI"
+   ],
+   "default_state": "MI",
+   "median_hourly_wage": {
+    "value": 22.23,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "33860": {
+   "name": "Montgomery, AL",
+   "states": [
+    "AL"
+   ],
+   "default_state": "AL",
+   "median_hourly_wage": {
+    "value": 21.61,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "34060": {
+   "name": "Morgantown, WV",
+   "states": [
+    "WV"
+   ],
+   "default_state": "WV",
+   "median_hourly_wage": {
+    "value": 22.76,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "34100": {
+   "name": "Morristown, TN",
+   "states": [
+    "TN"
+   ],
+   "default_state": "TN",
+   "median_hourly_wage": {
+    "value": 21.29,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "34580": {
+   "name": "Mount Vernon-Anacortes, WA",
+   "states": [
+    "WA"
+   ],
+   "default_state": "WA",
+   "median_hourly_wage": {
+    "value": 28.65,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "34620": {
+   "name": "Muncie, IN",
+   "states": [
+    "IN"
+   ],
+   "default_state": "IN",
+   "median_hourly_wage": {
+    "value": 21.21,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "34740": {
+   "name": "Muskegon-Norton Shores, MI",
+   "states": [
+    "MI"
+   ],
+   "default_state": "MI",
+   "median_hourly_wage": {
+    "value": 22.15,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "34820": {
+   "name": "Myrtle Beach-Conway-North Myrtle Beach, SC",
+   "states": [
+    "SC"
+   ],
+   "default_state": "SC",
+   "median_hourly_wage": {
+    "value": 18.23,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "34900": {
+   "name": "Napa, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 26.54,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "34940": {
+   "name": "Naples-Marco Island, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 22.98,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "34980": {
+   "name": "Nashville-Davidson--Murfreesboro--Franklin, TN",
+   "states": [
+    "TN"
+   ],
+   "default_state": "TN",
+   "median_hourly_wage": {
+    "value": 24.23,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "35300": {
+   "name": "New Haven, CT",
+   "states": [
+    "CT"
+   ],
+   "default_state": "CT",
+   "median_hourly_wage": {
+    "value": 28.88,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "35380": {
+   "name": "New Orleans-Metairie, LA",
+   "states": [
+    "LA"
+   ],
+   "default_state": "LA",
+   "median_hourly_wage": {
+    "value": 22.73,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "35620": {
+   "name": "New York-Newark-Jersey City, NY-NJ",
+   "states": [
+    "NY",
+    "NJ"
+   ],
+   "default_state": "NY",
+   "median_hourly_wage": {
+    "value": 29.53,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "35660": {
+   "name": "Niles, MI",
+   "states": [
+    "MI"
+   ],
+   "default_state": "MI",
+   "median_hourly_wage": {
+    "value": 22.11,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "35840": {
+   "name": "North Port-Bradenton-Sarasota, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 22.81,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "35980": {
+   "name": "Norwich-New London-Willimantic, CT",
+   "states": [
+    "CT"
+   ],
+   "default_state": "CT",
+   "median_hourly_wage": {
+    "value": 27.58,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "36100": {
+   "name": "Ocala, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 21.15,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "36220": {
+   "name": "Odessa, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 23.36,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "36260": {
+   "name": "Ogden, UT",
+   "states": [
+    "UT"
+   ],
+   "default_state": "UT",
+   "median_hourly_wage": {
+    "value": 23.51,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "36420": {
+   "name": "Oklahoma City, OK",
+   "states": [
+    "OK"
+   ],
+   "default_state": "OK",
+   "median_hourly_wage": {
+    "value": 22.71,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "36500": {
+   "name": "Olympia-Lacey-Tumwater, WA",
+   "states": [
+    "WA"
+   ],
+   "default_state": "WA",
+   "median_hourly_wage": {
+    "value": 29.79,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "36540": {
+   "name": "Omaha, NE-IA",
+   "states": [
+    "NE",
+    "IA"
+   ],
+   "default_state": "NE",
+   "median_hourly_wage": {
+    "value": 23.88,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "36740": {
+   "name": "Orlando-Kissimmee-Sanford, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 22.42,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "36780": {
+   "name": "Oshkosh-Neenah, WI",
+   "states": [
+    "WI"
+   ],
+   "default_state": "WI",
+   "median_hourly_wage": {
+    "value": 25.99,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "36980": {
+   "name": "Owensboro, KY",
+   "states": [
+    "KY"
+   ],
+   "default_state": "KY",
+   "median_hourly_wage": {
+    "value": 21.62,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "37100": {
+   "name": "Oxnard-Thousand Oaks-Ventura, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 25.24,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "37140": {
+   "name": "Paducah, KY-IL",
+   "states": [
+    "KY",
+    "IL"
+   ],
+   "default_state": "KY",
+   "median_hourly_wage": {
+    "value": 22.05,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "37340": {
+   "name": "Palm Bay-Melbourne-Titusville, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 23.57,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "37460": {
+   "name": "Panama City-Panama City Beach, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 21.65,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "37620": {
+   "name": "Parkersburg-Vienna, WV",
+   "states": [
+    "WV"
+   ],
+   "default_state": "WV",
+   "median_hourly_wage": {
+    "value": 20.19,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "37860": {
+   "name": "Pensacola-Ferry Pass-Brent, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 22.23,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "37900": {
+   "name": "Peoria, IL",
+   "states": [
+    "IL"
+   ],
+   "default_state": "IL",
+   "median_hourly_wage": {
+    "value": 23.84,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "37980": {
+   "name": "Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",
+   "states": [
+    "PA",
+    "NJ",
+    "DE",
+    "MD"
+   ],
+   "default_state": "PA",
+   "median_hourly_wage": {
+    "value": 26.11,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "38060": {
+   "name": "Phoenix-Mesa-Chandler, AZ",
+   "states": [
+    "AZ"
+   ],
+   "default_state": "AZ",
+   "median_hourly_wage": {
+    "value": 24.7,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "38240": {
+   "name": "Pinehurst-Southern Pines, NC",
+   "states": [
+    "NC"
+   ],
+   "default_state": "NC",
+   "median_hourly_wage": {
+    "value": 20.64,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "38300": {
+   "name": "Pittsburgh, PA",
+   "states": [
+    "PA"
+   ],
+   "default_state": "PA",
+   "median_hourly_wage": {
+    "value": 23.87,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "38340": {
+   "name": "Pittsfield, MA",
+   "states": [
+    "MA"
+   ],
+   "default_state": "MA",
+   "median_hourly_wage": {
+    "value": 24.93,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "38540": {
+   "name": "Pocatello, ID",
+   "states": [
+    "ID"
+   ],
+   "default_state": "ID",
+   "median_hourly_wage": {
+    "value": 21.71,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "38660": {
+   "name": "Ponce, PR",
+   "states": [
+    "PR"
+   ],
+   "default_state": "PR",
+   "median_hourly_wage": {
+    "value": 12.95,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "38860": {
+   "name": "Portland-South Portland, ME",
+   "states": [
+    "ME"
+   ],
+   "default_state": "ME",
+   "median_hourly_wage": {
+    "value": 27.39,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "38900": {
+   "name": "Portland-Vancouver-Hillsboro, OR-WA",
+   "states": [
+    "OR",
+    "WA"
+   ],
+   "default_state": "OR",
+   "median_hourly_wage": {
+    "value": 29.18,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "38940": {
+   "name": "Port St. Lucie, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 22.35,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "39150": {
+   "name": "Prescott Valley-Prescott, AZ",
+   "states": [
+    "AZ"
+   ],
+   "default_state": "AZ",
+   "median_hourly_wage": {
+    "value": 22.27,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "39300": {
+   "name": "Providence-Warwick, RI-MA",
+   "states": [
+    "RI",
+    "MA"
+   ],
+   "default_state": "RI",
+   "median_hourly_wage": {
+    "value": 25.81,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "39340": {
+   "name": "Provo-Orem-Lehi, UT",
+   "states": [
+    "UT"
+   ],
+   "default_state": "UT",
+   "median_hourly_wage": {
+    "value": 23.08,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "39380": {
+   "name": "Pueblo, CO",
+   "states": [
+    "CO"
+   ],
+   "default_state": "CO",
+   "median_hourly_wage": {
+    "value": 23.53,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "39460": {
+   "name": "Punta Gorda, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 21.88,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "39540": {
+   "name": "Racine-Mount Pleasant, WI",
+   "states": [
+    "WI"
+   ],
+   "default_state": "WI",
+   "median_hourly_wage": {
+    "value": 23.5,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "39580": {
+   "name": "Raleigh-Cary, NC",
+   "states": [
+    "NC"
+   ],
+   "default_state": "NC",
+   "median_hourly_wage": {
+    "value": 24.99,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "39660": {
+   "name": "Rapid City, SD",
+   "states": [
+    "SD"
+   ],
+   "default_state": "SD",
+   "median_hourly_wage": {
+    "value": 22.25,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "39740": {
+   "name": "Reading, PA",
+   "states": [
+    "PA"
+   ],
+   "default_state": "PA",
+   "median_hourly_wage": {
+    "value": 23.77,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "39820": {
+   "name": "Redding, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 23.52,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "39900": {
+   "name": "Reno, NV",
+   "states": [
+    "NV"
+   ],
+   "default_state": "NV",
+   "median_hourly_wage": {
+    "value": 23.87,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "40060": {
+   "name": "Richmond, VA",
+   "states": [
+    "VA"
+   ],
+   "default_state": "VA",
+   "median_hourly_wage": {
+    "value": 24.74,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "40140": {
+   "name": "Riverside-San Bernardino-Ontario, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 23.27,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "40220": {
+   "name": "Roanoke, VA",
+   "states": [
+    "VA"
+   ],
+   "default_state": "VA",
+   "median_hourly_wage": {
+    "value": 22.67,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "40340": {
+   "name": "Rochester, MN",
+   "states": [
+    "MN"
+   ],
+   "default_state": "MN",
+   "median_hourly_wage": {
+    "value": 29.15,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "40380": {
+   "name": "Rochester, NY",
+   "states": [
+    "NY"
+   ],
+   "default_state": "NY",
+   "median_hourly_wage": {
+    "value": 24.62,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "40420": {
+   "name": "Rockford, IL",
+   "states": [
+    "IL"
+   ],
+   "default_state": "IL",
+   "median_hourly_wage": {
+    "value": 22.65,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "40580": {
+   "name": "Rocky Mount, NC",
+   "states": [
+    "NC"
+   ],
+   "default_state": "NC",
+   "median_hourly_wage": {
+    "value": 21.13,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "40660": {
+   "name": "Rome, GA",
+   "states": [
+    "GA"
+   ],
+   "default_state": "GA",
+   "median_hourly_wage": {
+    "value": 20.51,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "40900": {
+   "name": "Sacramento-Roseville-Folsom, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 28.73,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "40980": {
+   "name": "Saginaw, MI",
+   "states": [
+    "MI"
+   ],
+   "default_state": "MI",
+   "median_hourly_wage": {
+    "value": 22.21,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "41060": {
+   "name": "St. Cloud, MN",
+   "states": [
+    "MN"
+   ],
+   "default_state": "MN",
+   "median_hourly_wage": {
+    "value": 24.44,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "41100": {
+   "name": "St. George, UT",
+   "states": [
+    "UT"
+   ],
+   "default_state": "UT",
+   "median_hourly_wage": {
+    "value": 21.7,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "41140": {
+   "name": "St. Joseph, MO-KS",
+   "states": [
+    "MO",
+    "KS"
+   ],
+   "default_state": "MO",
+   "median_hourly_wage": {
+    "value": 22.76,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "41180": {
+   "name": "St. Louis, MO-IL",
+   "states": [
+    "MO",
+    "IL"
+   ],
+   "default_state": "MO",
+   "median_hourly_wage": {
+    "value": 24.03,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "41420": {
+   "name": "Salem, OR",
+   "states": [
+    "OR"
+   ],
+   "default_state": "OR",
+   "median_hourly_wage": {
+    "value": 26.59,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "41500": {
+   "name": "Salinas, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 22.78,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "41540": {
+   "name": "Salisbury, MD",
+   "states": [
+    "MD"
+   ],
+   "default_state": "MD",
+   "median_hourly_wage": {
+    "value": 23.42,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "41620": {
+   "name": "Salt Lake City-Murray, UT",
+   "states": [
+    "UT"
+   ],
+   "default_state": "UT",
+   "median_hourly_wage": {
+    "value": 26.56,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "41660": {
+   "name": "San Angelo, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 20.93,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "41700": {
+   "name": "San Antonio-New Braunfels, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 22.6,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "41740": {
+   "name": "San Diego-Chula Vista-Carlsbad, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 28.21,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "41780": {
+   "name": "Sandusky, OH",
+   "states": [
+    "OH"
+   ],
+   "default_state": "OH",
+   "median_hourly_wage": {
+    "value": 21.62,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "41860": {
+   "name": "San Francisco-Oakland-Fremont, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 35.7,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "41940": {
+   "name": "San Jose-Sunnyvale-Santa Clara, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 40.41,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "41980": {
+   "name": "San Juan-Bayam\u00f3n-Caguas, PR",
+   "states": [
+    "PR"
+   ],
+   "default_state": "PR",
+   "median_hourly_wage": {
+    "value": 14.15,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "42020": {
+   "name": "San Luis Obispo-Paso Robles, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 24.41,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "42100": {
+   "name": "Santa Cruz-Watsonville, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 26.31,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "42140": {
+   "name": "Santa Fe, NM",
+   "states": [
+    "NM"
+   ],
+   "default_state": "NM",
+   "median_hourly_wage": {
+    "value": 23.42,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "42200": {
+   "name": "Santa Maria-Santa Barbara, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 24.85,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "42220": {
+   "name": "Santa Rosa-Petaluma, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 27.33,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "42340": {
+   "name": "Savannah, GA",
+   "states": [
+    "GA"
+   ],
+   "default_state": "GA",
+   "median_hourly_wage": {
+    "value": 22.71,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "42540": {
+   "name": "Scranton--Wilkes-Barre, PA",
+   "states": [
+    "PA"
+   ],
+   "default_state": "PA",
+   "median_hourly_wage": {
+    "value": 22.28,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "42660": {
+   "name": "Seattle-Tacoma-Bellevue, WA",
+   "states": [
+    "WA"
+   ],
+   "default_state": "WA",
+   "median_hourly_wage": {
+    "value": 34.91,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "42680": {
+   "name": "Sebastian-Vero Beach-West Vero Corridor, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 21.87,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "42700": {
+   "name": "Sebring, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 19.42,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "43100": {
+   "name": "Sheboygan, WI",
+   "states": [
+    "WI"
+   ],
+   "default_state": "WI",
+   "median_hourly_wage": {
+    "value": 24.95,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "43300": {
+   "name": "Sherman-Denison, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 21.45,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "43340": {
+   "name": "Shreveport-Bossier City, LA",
+   "states": [
+    "LA"
+   ],
+   "default_state": "LA",
+   "median_hourly_wage": {
+    "value": 21.55,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "43420": {
+   "name": "Sierra Vista-Douglas, AZ",
+   "states": [
+    "AZ"
+   ],
+   "default_state": "AZ",
+   "median_hourly_wage": {
+    "value": 22.62,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "43580": {
+   "name": "Sioux City, IA-NE-SD",
+   "states": [
+    "IA",
+    "NE",
+    "SD"
+   ],
+   "default_state": "IA",
+   "median_hourly_wage": {
+    "value": 22.61,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "43620": {
+   "name": "Sioux Falls, SD-MN",
+   "states": [
+    "SD",
+    "MN"
+   ],
+   "default_state": "SD",
+   "median_hourly_wage": {
+    "value": 23.06,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "43640": {
+   "name": "Slidell-Mandeville-Covington, LA",
+   "states": [
+    "LA"
+   ],
+   "default_state": "LA",
+   "median_hourly_wage": {
+    "value": 21.01,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "43780": {
+   "name": "South Bend-Mishawaka, IN-MI",
+   "states": [
+    "IN",
+    "MI"
+   ],
+   "default_state": "IN",
+   "median_hourly_wage": {
+    "value": 22.38,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "43900": {
+   "name": "Spartanburg, SC",
+   "states": [
+    "SC"
+   ],
+   "default_state": "SC",
+   "median_hourly_wage": {
+    "value": 22.91,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "44060": {
+   "name": "Spokane-Spokane Valley, WA",
+   "states": [
+    "WA"
+   ],
+   "default_state": "WA",
+   "median_hourly_wage": {
+    "value": 26.28,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "44100": {
+   "name": "Springfield, IL",
+   "states": [
+    "IL"
+   ],
+   "default_state": "IL",
+   "median_hourly_wage": {
+    "value": 25.32,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "44140": {
+   "name": "Springfield, MA",
+   "states": [
+    "MA"
+   ],
+   "default_state": "MA",
+   "median_hourly_wage": {
+    "value": 24.97,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "44180": {
+   "name": "Springfield, MO",
+   "states": [
+    "MO"
+   ],
+   "default_state": "MO",
+   "median_hourly_wage": {
+    "value": 22.01,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "44220": {
+   "name": "Springfield, OH",
+   "states": [
+    "OH"
+   ],
+   "default_state": "OH",
+   "median_hourly_wage": {
+    "value": 21.86,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "44300": {
+   "name": "State College, PA",
+   "states": [
+    "PA"
+   ],
+   "default_state": "PA",
+   "median_hourly_wage": {
+    "value": 23.66,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "44420": {
+   "name": "Staunton-Stuarts Draft, VA",
+   "states": [
+    "VA"
+   ],
+   "default_state": "VA",
+   "median_hourly_wage": {
+    "value": 23.1,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "44700": {
+   "name": "Stockton-Lodi, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 23.55,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "44940": {
+   "name": "Sumter, SC",
+   "states": [
+    "SC"
+   ],
+   "default_state": "SC",
+   "median_hourly_wage": {
+    "value": 20.62,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "45060": {
+   "name": "Syracuse, NY",
+   "states": [
+    "NY"
+   ],
+   "default_state": "NY",
+   "median_hourly_wage": {
+    "value": 25.48,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "45220": {
+   "name": "Tallahassee, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 22.37,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "45300": {
+   "name": "Tampa-St. Petersburg-Clearwater, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 23.53,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "45460": {
+   "name": "Terre Haute, IN",
+   "states": [
+    "IN"
+   ],
+   "default_state": "IN",
+   "median_hourly_wage": {
+    "value": 21.57,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "45500": {
+   "name": "Texarkana, TX-AR",
+   "states": [
+    "TX",
+    "AR"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 20.77,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "45780": {
+   "name": "Toledo, OH",
+   "states": [
+    "OH"
+   ],
+   "default_state": "OH",
+   "median_hourly_wage": {
+    "value": 23.18,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "45820": {
+   "name": "Topeka, KS",
+   "states": [
+    "KS"
+   ],
+   "default_state": "KS",
+   "median_hourly_wage": {
+    "value": 23.82,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "45900": {
+   "name": "Traverse City, MI",
+   "states": [
+    "MI"
+   ],
+   "default_state": "MI",
+   "median_hourly_wage": {
+    "value": 22.82,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "45940": {
+   "name": "Trenton-Princeton, NJ",
+   "states": [
+    "NJ"
+   ],
+   "default_state": "NJ",
+   "median_hourly_wage": {
+    "value": 30.52,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "46060": {
+   "name": "Tucson, AZ",
+   "states": [
+    "AZ"
+   ],
+   "default_state": "AZ",
+   "median_hourly_wage": {
+    "value": 22.96,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "46140": {
+   "name": "Tulsa, OK",
+   "states": [
+    "OK"
+   ],
+   "default_state": "OK",
+   "median_hourly_wage": {
+    "value": 22.44,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "46220": {
+   "name": "Tuscaloosa, AL",
+   "states": [
+    "AL"
+   ],
+   "default_state": "AL",
+   "median_hourly_wage": {
+    "value": 21.74,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "46300": {
+   "name": "Twin Falls, ID",
+   "states": [
+    "ID"
+   ],
+   "default_state": "ID",
+   "median_hourly_wage": {
+    "value": 21.83,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "46340": {
+   "name": "Tyler, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 20.51,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "46520": {
+   "name": "Urban Honolulu, HI",
+   "states": [
+    "HI"
+   ],
+   "default_state": "HI",
+   "median_hourly_wage": {
+    "value": 27.51,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "46540": {
+   "name": "Utica-Rome, NY",
+   "states": [
+    "NY"
+   ],
+   "default_state": "NY",
+   "median_hourly_wage": {
+    "value": 23.55,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "46660": {
+   "name": "Valdosta, GA",
+   "states": [
+    "GA"
+   ],
+   "default_state": "GA",
+   "median_hourly_wage": {
+    "value": 18.8,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "46700": {
+   "name": "Vallejo, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 28.18,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "47020": {
+   "name": "Victoria, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 20.7,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "47220": {
+   "name": "Vineland, NJ",
+   "states": [
+    "NJ"
+   ],
+   "default_state": "NJ",
+   "median_hourly_wage": {
+    "value": 23.17,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "47260": {
+   "name": "Virginia Beach-Chesapeake-Norfolk, VA-NC",
+   "states": [
+    "VA",
+    "NC"
+   ],
+   "default_state": "VA",
+   "median_hourly_wage": {
+    "value": 23.76,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "47300": {
+   "name": "Visalia, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 21.7,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "47380": {
+   "name": "Waco, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 22.13,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "47460": {
+   "name": "Walla Walla, WA",
+   "states": [
+    "WA"
+   ],
+   "default_state": "WA",
+   "median_hourly_wage": {
+    "value": 25.53,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "47580": {
+   "name": "Warner Robins, GA",
+   "states": [
+    "GA"
+   ],
+   "default_state": "GA",
+   "median_hourly_wage": {
+    "value": 23.37,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "47900": {
+   "name": "Washington-Arlington-Alexandria, DC-VA-MD-WV",
+   "states": [
+    "DC",
+    "VA",
+    "MD",
+    "WV"
+   ],
+   "default_state": "DC",
+   "median_hourly_wage": {
+    "value": 34.16,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "47930": {
+   "name": "Waterbury-Shelton, CT",
+   "states": [
+    "CT"
+   ],
+   "default_state": "CT",
+   "median_hourly_wage": {
+    "value": 24.73,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "47940": {
+   "name": "Waterloo-Cedar Falls, IA",
+   "states": [
+    "IA"
+   ],
+   "default_state": "IA",
+   "median_hourly_wage": {
+    "value": 22.8,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "48060": {
+   "name": "Watertown-Fort Drum, NY",
+   "states": [
+    "NY"
+   ],
+   "default_state": "NY",
+   "median_hourly_wage": {
+    "value": 22.89,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "48140": {
+   "name": "Wausau, WI",
+   "states": [
+    "WI"
+   ],
+   "default_state": "WI",
+   "median_hourly_wage": {
+    "value": 23.46,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "48260": {
+   "name": "Weirton-Steubenville, WV-OH",
+   "states": [
+    "WV",
+    "OH"
+   ],
+   "default_state": "WV",
+   "median_hourly_wage": {
+    "value": 22.04,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "48300": {
+   "name": "Wenatchee-East Wenatchee, WA",
+   "states": [
+    "WA"
+   ],
+   "default_state": "WA",
+   "median_hourly_wage": {
+    "value": 23.7,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "48540": {
+   "name": "Wheeling, WV-OH",
+   "states": [
+    "WV",
+    "OH"
+   ],
+   "default_state": "WV",
+   "median_hourly_wage": {
+    "value": 21.28,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "48620": {
+   "name": "Wichita, KS",
+   "states": [
+    "KS"
+   ],
+   "default_state": "KS",
+   "median_hourly_wage": {
+    "value": 22.9,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "48660": {
+   "name": "Wichita Falls, TX",
+   "states": [
+    "TX"
+   ],
+   "default_state": "TX",
+   "median_hourly_wage": {
+    "value": 20.77,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "48680": {
+   "name": "Wildwood-The Villages, FL",
+   "states": [
+    "FL"
+   ],
+   "default_state": "FL",
+   "median_hourly_wage": {
+    "value": 22.04,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "48700": {
+   "name": "Williamsport, PA",
+   "states": [
+    "PA"
+   ],
+   "default_state": "PA",
+   "median_hourly_wage": {
+    "value": 22.14,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "48900": {
+   "name": "Wilmington, NC",
+   "states": [
+    "NC"
+   ],
+   "default_state": "NC",
+   "median_hourly_wage": {
+    "value": 22.02,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "49020": {
+   "name": "Winchester, VA-WV",
+   "states": [
+    "VA",
+    "WV"
+   ],
+   "default_state": "VA",
+   "median_hourly_wage": {
+    "value": 22.63,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "49180": {
+   "name": "Winston-Salem, NC",
+   "states": [
+    "NC"
+   ],
+   "default_state": "NC",
+   "median_hourly_wage": {
+    "value": 22.3,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "49340": {
+   "name": "Worcester, MA",
+   "states": [
+    "MA"
+   ],
+   "default_state": "MA",
+   "median_hourly_wage": {
+    "value": 27.8,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "49420": {
+   "name": "Yakima, WA",
+   "states": [
+    "WA"
+   ],
+   "default_state": "WA",
+   "median_hourly_wage": {
+    "value": 22.99,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "49620": {
+   "name": "York-Hanover, PA",
+   "states": [
+    "PA"
+   ],
+   "default_state": "PA",
+   "median_hourly_wage": {
+    "value": 23.16,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "49660": {
+   "name": "Youngstown-Warren, OH",
+   "states": [
+    "OH"
+   ],
+   "default_state": "OH",
+   "median_hourly_wage": {
+    "value": 21.06,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "49700": {
+   "name": "Yuba City, CA",
+   "states": [
+    "CA"
+   ],
+   "default_state": "CA",
+   "median_hourly_wage": {
+    "value": 24.03,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  },
+  "49740": {
+   "name": "Yuma, AZ",
+   "states": [
+    "AZ"
+   ],
+   "default_state": "AZ",
+   "median_hourly_wage": {
+    "value": 21.23,
+    "status": "ok",
+    "tier": "observed",
+    "method": "oews_hourly_median"
+   }
+  }
+ }
+}
