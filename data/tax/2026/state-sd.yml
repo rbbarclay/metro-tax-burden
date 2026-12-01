@@ -11,7 +11,7 @@ methods:
     inputs:
       - source: South Dakota Department of Revenue
         url: https://dor.sd.gov/individuals/taxes/
-        license: State publication (site footer, © Copyright 2026 - State of South Dakota); reuse terms UNVERIFIED
+        license: State publication (site footer, © Copyright 2026 - State of South Dakota); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 filing_status:
   single:
     standard_deduction: {value: 0, tier: observed, method: no_income_tax}

@@ -18,7 +18,7 @@ methods:
       - source: Indiana Department of Revenue
         title: Income tax rates
         url: https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/
-        license: State publication (Copyright © 2026 State of Indiana - All rights reserved.); reuse terms UNVERIFIED
+        license: State publication (Copyright © 2026 State of Indiana - All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   in_exemption_2025:
     description: $1,000 exemption for the taxpayer and $1,000 for a spouse on a joint return, with no income limit. 2025 booklet figure, used for 2026 until the 2026 booklet is published.
     as_of: "2025-12"
@@ -26,7 +26,7 @@ methods:
       - source: Indiana Department of Revenue
         title: 2025 IT-40 Income Tax Instruction Booklet (SP 265), Schedule 3, Line 1
         url: https://forms.in.gov/Download.aspx?id=16915
-        license: State publication (Copyright © 2026 State of Indiana - All rights reserved.); reuse terms UNVERIFIED
+        license: State publication (Copyright © 2026 State of Indiana - All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   in_no_standard_deduction:
     description: Indiana has no standard deduction; the IT-40 starts from federal adjusted gross income.
     as_of: "2025-12"
@@ -34,7 +34,7 @@ methods:
       - source: Indiana Department of Revenue
         title: 2025 IT-40 Income Tax Instruction Booklet (SP 265)
         url: https://forms.in.gov/Download.aspx?id=16915
-        license: State publication (Copyright © 2026 State of Indiana - All rights reserved.); reuse terms UNVERIFIED
+        license: State publication (Copyright © 2026 State of Indiana - All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 filing_status:
   single:
     standard_deduction: {value: 0, tier: observed, method: in_no_standard_deduction}

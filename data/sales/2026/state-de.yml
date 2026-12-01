@@ -10,5 +10,5 @@ methods:
       - source: Delaware Division of Revenue
         title: Business tax forms (Gross Receipts Tax; no sales tax listed)
         url: https://revenue.delaware.gov/business-tax-forms/
-        license: State publication; reuse terms UNVERIFIED
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 default: {value: 0, tier: observed, method: de_no_sales_tax}

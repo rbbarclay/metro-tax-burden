@@ -14,7 +14,7 @@ methods:
       - source: Texas Legislature
         title: Texas Constitution, Article 8, Section 24-a
         url: https://statutes.capitol.texas.gov/Docs/CN/htm/CN.8/CN.8.24-a.htm
-        license: State constitution (public law); site reuse terms UNVERIFIED
+        license: State constitution (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 filing_status:
   single:
     standard_deduction: {value: 0, tier: observed, method: no_income_tax}

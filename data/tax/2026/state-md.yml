@@ -25,11 +25,11 @@ methods:
       - source: Maryland General Assembly
         title: Tax-General § 10-105
         url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-105&enactments=false
-        license: State statute (public law); site reuse terms UNVERIFIED
+        license: State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
       - source: Comptroller of Maryland
         title: Tax Alert, Changes to Standard and Itemized Deductions and to State and Local Income Tax Rates from the 2025 Legislative Session
         url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/alerts/tax-alert-changes-to-standard-and-itemized-deductions-and-to-state-and-local-income-tax-rates-from-the-2025-legislative-session.pdf
-        license: State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); reuse terms UNVERIFIED
+        license: State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   md_std_2026_single:
     description: Single standard deduction for 2026, $3,400, the $3,350 base indexed under Tax-General § 10-217(c), as given in the Comptroller's 2026 withholding guide.
     as_of: "2025-12"
@@ -37,7 +37,7 @@ methods:
       - source: Comptroller of Maryland
         title: 2026 Maryland Employer Withholding Guide
         url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/withholding/2026/withholding-guide.pdf
-        license: State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); reuse terms UNVERIFIED
+        license: State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   md_std_2025_joint:
     description: Joint standard deduction of $6,700 for 2025 (Tax-General § 10-217(b)(3)). Used for 2026 until the Comptroller publishes the indexed 2026 joint amount.
     as_of: "2025-12-22"
@@ -45,11 +45,11 @@ methods:
       - source: Maryland General Assembly
         title: Tax-General § 10-217
         url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-217&enactments=false
-        license: State statute (public law); site reuse terms UNVERIFIED
+        license: State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
       - source: Comptroller of Maryland
         title: Tax Alert, Changes to Standard and Itemized Deductions and to State and Local Income Tax Rates from the 2025 Legislative Session
         url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/alerts/tax-alert-changes-to-standard-and-itemized-deductions-and-to-state-and-local-income-tax-rates-from-the-2025-legislative-session.pdf
-        license: State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); reuse terms UNVERIFIED
+        license: State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   md_10_211:
     description: $3,200 exemption for the taxpayer and for a spouse on a joint return, stepping down to half, a quarter, then zero as federal AGI rises (Tax-General § 10-211).
     as_of: "2025-12"
@@ -57,11 +57,11 @@ methods:
       - source: Maryland General Assembly
         title: Tax-General § 10-211
         url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-211&enactments=false
-        license: State statute (public law); site reuse terms UNVERIFIED
+        license: State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
       - source: Comptroller of Maryland
         title: 2026 Maryland Employer Withholding Guide
         url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/withholding/2026/withholding-guide.pdf
-        license: State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); reuse terms UNVERIFIED
+        license: State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 filing_status:
   single:
     standard_deduction: {value: 3400, tier: observed, method: md_std_2026_single}

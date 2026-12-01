@@ -11,5 +11,5 @@ methods:
       - source: Oregon Department of Revenue
         title: Sales tax
         url: https://www.oregon.gov/dor/programs/businesses/Pages/sales-tax.aspx
-        license: State publication; reuse terms UNVERIFIED
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 default: {value: 0, tier: observed, method: or_no_sales_tax}

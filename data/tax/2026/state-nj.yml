@@ -16,7 +16,7 @@ methods:
       - source: New Jersey Division of Taxation
         title: New Jersey Tax Rate Schedules (2020 and after)
         url: https://www.nj.gov/treasury/taxation/pdf/current/njtaxratesch.pdf
-        license: State publication (Copyright © State of New Jersey); reuse terms UNVERIFIED
+        license: State publication (Copyright © State of New Jersey); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   nj_exemptions:
     description: $1,000 regular exemption for the taxpayer and, on a joint return, the spouse. New Jersey has no standard deduction.
     as_of: "2025-12-03"
@@ -24,7 +24,7 @@ methods:
       - source: New Jersey Division of Taxation
         title: Exemptions and deductions
         url: https://www.nj.gov/treasury/taxation/njit13.shtml
-        license: State publication (Copyright © State of New Jersey); reuse terms UNVERIFIED
+        license: State publication (Copyright © State of New Jersey); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 filing_status:
   single:
     standard_deduction: {value: 0, tier: observed, method: nj_exemptions}

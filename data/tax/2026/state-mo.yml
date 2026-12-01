@@ -17,11 +17,11 @@ methods:
       - source: Missouri Department of Revenue
         title: Individual income tax year changes (tax rate table, tax year 2025)
         url: https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/
-        license: State publication; no copyright or terms statement found; reuse terms UNVERIFIED
+        license: State publication; no copyright or terms statement found; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
       - source: Missouri Department of Revenue
         title: 2025 Tax Chart
         url: https://dor.mo.gov/forms/2025%20Tax%20Chart_2025.pdf
-        license: State publication; no copyright or terms statement found; reuse terms UNVERIFIED
+        license: State publication; no copyright or terms statement found; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   mo_2025_std:
     description: Missouri 2025 standard deduction, used for 2026 until 2026 figures are published.
     as_of: "2025-12-23"
@@ -29,7 +29,7 @@ methods:
       - source: Missouri Department of Revenue
         title: Individual income tax year changes (standard deduction, 2025 updates)
         url: https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/
-        license: State publication; no copyright or terms statement found; reuse terms UNVERIFIED
+        license: State publication; no copyright or terms statement found; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   mo_no_exemption_assumed:
     description: No personal exemption is applied. None appears in the 2025 tax chart or the DOR year-changes page; not confirmed against the MO-1040 instructions.
     as_of: "2025-12-23"
@@ -37,7 +37,7 @@ methods:
       - source: Missouri Department of Revenue
         title: Individual income tax year changes
         url: https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/
-        license: State publication; no copyright or terms statement found; reuse terms UNVERIFIED
+        license: State publication; no copyright or terms statement found; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 filing_status:
   single:
     standard_deduction: {value: 15750, year: 2025, tier: observed, method: mo_2025_std}

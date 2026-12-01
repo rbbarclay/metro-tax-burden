@@ -24,7 +24,7 @@ methods:
       - source: New York State Senate
         title: Tax Law § 601
         url: https://www.nysenate.gov/legislation/laws/TAX/601
-        license: State statute (public law); site reuse terms UNVERIFIED
+        license: State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   ny_std_2025:
     description: Standard deduction of $8,000 (single, not claimed as a dependent) or $16,050 (married filing jointly), from the 2025 IT-201 instructions. Used for 2026 until the 2026 instructions are published.
     as_of: "2025-12"
@@ -32,7 +32,7 @@ methods:
       - source: New York State Department of Taxation and Finance
         title: IT-201-I (2025), line 34 standard deduction table
         url: https://www.tax.ny.gov/pdf/current_forms/it/it201i.pdf
-        license: State publication; reuse terms UNVERIFIED
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   ny_no_exemption:
     description: New York allows no personal exemption for the taxpayer or spouse; its $1,000 exemption is for dependents, which v1 doesn't model.
     as_of: "2025-12"
@@ -40,7 +40,7 @@ methods:
       - source: New York State Department of Taxation and Finance
         title: IT-201-I (2025), line 36
         url: https://www.tax.ny.gov/pdf/current_forms/it/it201i.pdf
-        license: State publication; reuse terms UNVERIFIED
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   ny_recapture:
     description: >-
       Tax benefit recapture for New York AGI over $107,650: over a $50,000 phase-in, all taxable income moves to
@@ -52,11 +52,11 @@ methods:
       - source: New York State Department of Taxation and Finance
         title: IT-201-I (2025), Tax computation - New York adjusted gross income of more than $107,650
         url: https://www.tax.ny.gov/pdf/current_forms/it/it201i.pdf
-        license: State publication; reuse terms UNVERIFIED
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
       - source: New York State Senate
         title: Tax Law § 601(d)
         url: https://www.nysenate.gov/legislation/laws/TAX/601
-        license: State statute (public law); site reuse terms UNVERIFIED
+        license: State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 filing_status:
   single:
     standard_deduction: {value: 8000, year: 2025, tier: observed, method: ny_std_2025}

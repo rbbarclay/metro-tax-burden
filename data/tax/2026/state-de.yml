@@ -22,11 +22,11 @@ methods:
       - source: Delaware General Assembly
         title: Delaware Code, Title 30, Chapter 11, Subchapter I (§ 1102)
         url: https://delcode.delaware.gov/title30/c011/sc01/index.html
-        license: State statute (public law); site reuse terms UNVERIFIED
+        license: State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
       - source: Delaware Division of Revenue
         title: 2025 State Income Tax Table and Schedule
         url: https://revenuefiles.delaware.gov/2025/TY25_taxtable.pdf
-        license: State publication (©MMXXVI Delaware.gov); reuse terms UNVERIFIED
+        license: State publication (©MMXXVI Delaware.gov); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   de_1108_std:
     description: Standard deduction of $3,250, or $6,500 for a joint return (30 Del. C. § 1108(a)(3)).
     as_of: "2026-11-20"
@@ -34,11 +34,11 @@ methods:
       - source: Delaware General Assembly
         title: Delaware Code, Title 30, Chapter 11, Subchapter II (§ 1108)
         url: https://delcode.delaware.gov/title30/c011/sc02/index.html
-        license: State statute (public law); site reuse terms UNVERIFIED
+        license: State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
       - source: Delaware Division of Revenue
         title: 2025 Resident Individual Income Tax Return Instructions, Line 20a
         url: https://revenuefiles.delaware.gov/2025/PITForms_Instructions/Instructions/PIT-RES_Instructions_2025-01.pdf
-        license: State publication (©MMXXVI Delaware.gov); reuse terms UNVERIFIED
+        license: State publication (©MMXXVI Delaware.gov); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   de_1110_credit:
     description: >-
       Delaware gives its personal exemption as a nonrefundable $110 credit per person ($220 for a
@@ -49,11 +49,11 @@ methods:
       - source: Delaware General Assembly
         title: Delaware Code, Title 30, Chapter 11, Subchapter II (§ 1110)
         url: https://delcode.delaware.gov/title30/c011/sc02/index.html
-        license: State statute (public law); site reuse terms UNVERIFIED
+        license: State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
       - source: Delaware Division of Revenue
         title: 2025 Resident Individual Income Tax Return Instructions, Line 27a
         url: https://revenuefiles.delaware.gov/2025/PITForms_Instructions/Instructions/PIT-RES_Instructions_2025-01.pdf
-        license: State publication (©MMXXVI Delaware.gov); reuse terms UNVERIFIED
+        license: State publication (©MMXXVI Delaware.gov); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 filing_status:
   single:
     standard_deduction: {value: 3250, tier: observed, method: de_1108_std}

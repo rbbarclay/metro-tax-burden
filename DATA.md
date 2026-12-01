@@ -11,7 +11,7 @@ Only public or clearly licensed sources are used, preferring primary government 
 - **Primary source:** Rev. Proc. 2025-32 (https://www.irs.gov/pub/irs-drop/rp-25-32.pdf), section 4.01 (tax rate tables: Table 1 for married filing jointly, Table 3 for unmarried individuals) and section 4.14 (standard deduction). The tests check that tax at every threshold equals the "$X plus Y% of the excess" base amount printed in section 4.01.
 - **Cross-check:** IR-2025-103, Oct. 9, 2025 (https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill): same thresholds and standard deductions; states that the personal exemption remains $0. The page is labeled "Historical Content" but covers tax year 2026.
 - **Checked 2026-11-20** on irs.gov.
-- **Terms:** U.S. government work (17 U.S.C. § 105). **UNVERIFIED:** no IRS page on reuse of its content was found (irs.gov/copyright returns 404).
+- **Terms:** U.S. government work (17 U.S.C. § 105); the tax figures are also facts of law, not copyrightable (owner decision 2026-12-01). No IRS page on reuse of its content was found (irs.gov/copyright returns 404).
 - **Attribution text:** "Source: Internal Revenue Service"
 
 ### IRS: FICA, 2026 wages (`data/tax/2026/fica.yml`)
@@ -23,7 +23,7 @@ Only public or clearly licensed sources are used, preferring primary government 
 - **Attribution text:** "Source: Internal Revenue Service"
 
 ### State revenue departments and statutes: state income tax (`data/tax/2026/state-*.yml`)
-Checked 2026-11-20. Each table's YAML header quotes its sources, and its `methods` entries carry URLs. A `year: 2025` value is a prior-year fallback (plan 13.12). **Reuse terms:** the sites show copyright notices, often "All rights reserved", but none of their terms pages were reviewed (**UNVERIFIED**). Only the tax figures, which are facts of law, are used.
+Checked 2026-11-20. Each table's YAML header quotes its sources, and its `methods` entries carry URLs. A `year: 2025` value is a prior-year fallback (plan 13.12). **Reuse terms:** the sites show copyright notices, often "All rights reserved". **Decided 2026-12-01 (owner):** only the tax figures are used, and they are facts of law, not copyrightable, so the sites' terms don't restrict them.
 
 | State | Tax year of figures | Sources | Notes |
 |---|---|---|---|
@@ -69,7 +69,7 @@ Checked 2026-11-20. Each table's YAML header quotes its sources, and its `method
 - **Attribution text:** "Source: U.S. Census Bureau, OMB metropolitan delineations (July 2023)"
 
 ### State revenue departments and Census: sales tax, pilot metros (`pipeline/sales_tax.py` → `web/data/sales_tax.json`)
-Combined state and local general sales tax rates, weighted by population within each metro's counties in each state. Downloaded 2026-12-01 into `data/raw/sales/` unless noted. **Reuse terms:** each site shows a copyright notice; no terms page granting reuse was found (**UNVERIFIED**). Only the rates, which are facts of law, are used. Kansas's terms of service say "Some of the information may be protected by copyright" and that the user "must assume any and all responsibility for obtaining appropriate permission". **Decided 2026-12-01 (owner):** keep using the file; tax rates are facts of law and not copyrightable, and only the rates are taken.
+Combined state and local general sales tax rates, weighted by population within each metro's counties in each state. Downloaded 2026-12-01 into `data/raw/sales/` unless noted. **Reuse terms:** each site shows a copyright notice; no terms page granting reuse was found. **Decided 2026-12-01 (owner):** only the rates are used, and they are facts of law, not copyrightable, so the sites' terms don't restrict them. Kansas's terms of service say "Some of the information may be protected by copyright" and that the user "must assume any and all responsibility for obtaining appropriate permission". **Decided 2026-12-01 (owner):** keep using the file; tax rates are facts of law and not copyrightable, and only the rates are taken.
 
 | State | Source | Rates in effect | Notes |
 |---|---|---|---|

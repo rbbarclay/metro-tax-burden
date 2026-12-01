@@ -250,7 +250,7 @@
       "description": "Alaska has no individual income tax, so wages are not taxed by the state.",
       "inputs": [
        {
-        "license": "State publication (site footer, Copyright © State of Alaska); reuse terms UNVERIFIED",
+        "license": "State publication (site footer, Copyright © State of Alaska); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Alaska Department of Revenue, Tax Division",
         "url": "https://tax.alaska.gov/programs/programs/index.aspx?10001"
        }
@@ -374,13 +374,13 @@
       "description": "Graduated rates from 2.2% to 6.6% on taxable income over $2,000, in effect for taxable years after 2013 (30 Del. C. § 1102(a)(14)).",
       "inputs": [
        {
-        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "license": "State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Delaware General Assembly",
         "title": "Delaware Code, Title 30, Chapter 11, Subchapter I (§ 1102)",
         "url": "https://delcode.delaware.gov/title30/c011/sc01/index.html"
        },
        {
-        "license": "State publication (©MMXXVI Delaware.gov); reuse terms UNVERIFIED",
+        "license": "State publication (©MMXXVI Delaware.gov); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Delaware Division of Revenue",
         "title": "2025 State Income Tax Table and Schedule",
         "url": "https://revenuefiles.delaware.gov/2025/TY25_taxtable.pdf"
@@ -392,13 +392,13 @@
       "description": "Standard deduction of $3,250, or $6,500 for a joint return (30 Del. C. § 1108(a)(3)).",
       "inputs": [
        {
-        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "license": "State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Delaware General Assembly",
         "title": "Delaware Code, Title 30, Chapter 11, Subchapter II (§ 1108)",
         "url": "https://delcode.delaware.gov/title30/c011/sc02/index.html"
        },
        {
-        "license": "State publication (©MMXXVI Delaware.gov); reuse terms UNVERIFIED",
+        "license": "State publication (©MMXXVI Delaware.gov); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Delaware Division of Revenue",
         "title": "2025 Resident Individual Income Tax Return Instructions, Line 20a",
         "url": "https://revenuefiles.delaware.gov/2025/PITForms_Instructions/Instructions/PIT-RES_Instructions_2025-01.pdf"
@@ -410,13 +410,13 @@
       "description": "Delaware gives its personal exemption as a nonrefundable $110 credit per person ($220 for a single-earner joint return with no dependents), capped at the tax (30 Del. C. § 1110). There is no personal exemption deduction.",
       "inputs": [
        {
-        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "license": "State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Delaware General Assembly",
         "title": "Delaware Code, Title 30, Chapter 11, Subchapter II (§ 1110)",
         "url": "https://delcode.delaware.gov/title30/c011/sc02/index.html"
        },
        {
-        "license": "State publication (©MMXXVI Delaware.gov); reuse terms UNVERIFIED",
+        "license": "State publication (©MMXXVI Delaware.gov); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Delaware Division of Revenue",
         "title": "2025 Resident Individual Income Tax Return Instructions, Line 27a",
         "url": "https://revenuefiles.delaware.gov/2025/PITForms_Instructions/Instructions/PIT-RES_Instructions_2025-01.pdf"
@@ -495,7 +495,7 @@
       "description": "No exemption allowance if federal AGI is over $250,000 (single) or $500,000 (married filing jointly). 2025 limits, used for 2026 until the 2026 instructions are published.",
       "inputs": [
        {
-        "license": "State publication (site footer © 2026); reuse terms UNVERIFIED",
+        "license": "State publication (site footer © 2026); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Illinois Department of Revenue",
         "title": "2025 IL-1040 instructions, Step 4 (Exemptions)",
         "url": "https://tax.illinois.gov/forms/incometax/currentyear/individual/il-1040-instr/step-4---exemptions.html"
@@ -507,7 +507,7 @@
       "description": "Flat 4.95% rate and $2,925 personal exemption allowance per person for 2026.",
       "inputs": [
        {
-        "license": "State publication (site footer © 2026); reuse terms UNVERIFIED",
+        "license": "State publication (site footer © 2026); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Illinois Department of Revenue",
         "title": "IL-700-T, 2026 Illinois Withholding Tax Tables",
         "url": "https://tax.illinois.gov/forms/withholding/currentyear/il-700-t-withholding-guide-tables.html"
@@ -519,7 +519,7 @@
       "description": "Illinois has no standard deduction; the IL-1040 goes from base income to exemptions with no standard deduction line.",
       "inputs": [
        {
-        "license": "State publication (site footer © 2026); reuse terms UNVERIFIED",
+        "license": "State publication (site footer © 2026); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Illinois Department of Revenue",
         "title": "2025 IL-1040 instructions, Steps 3 to 5",
         "url": "https://tax.illinois.gov/forms/incometax/currentyear/individual/il-1040-instr.html"
@@ -588,7 +588,7 @@
       "description": "$1,000 exemption for the taxpayer and $1,000 for a spouse on a joint return, with no income limit. 2025 booklet figure, used for 2026 until the 2026 booklet is published.",
       "inputs": [
        {
-        "license": "State publication (Copyright © 2026 State of Indiana - All rights reserved.); reuse terms UNVERIFIED",
+        "license": "State publication (Copyright © 2026 State of Indiana - All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Indiana Department of Revenue",
         "title": "2025 IT-40 Income Tax Instruction Booklet (SP 265), Schedule 3, Line 1",
         "url": "https://forms.in.gov/Download.aspx?id=16915"
@@ -600,7 +600,7 @@
       "description": "Indiana has no standard deduction; the IT-40 starts from federal adjusted gross income.",
       "inputs": [
        {
-        "license": "State publication (Copyright © 2026 State of Indiana - All rights reserved.); reuse terms UNVERIFIED",
+        "license": "State publication (Copyright © 2026 State of Indiana - All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Indiana Department of Revenue",
         "title": "2025 IT-40 Income Tax Instruction Booklet (SP 265)",
         "url": "https://forms.in.gov/Download.aspx?id=16915"
@@ -612,7 +612,7 @@
       "description": "Flat 2.95% state adjusted gross income tax rate for 2026, per the Indiana DOR.",
       "inputs": [
        {
-        "license": "State publication (Copyright © 2026 State of Indiana - All rights reserved.); reuse terms UNVERIFIED",
+        "license": "State publication (Copyright © 2026 State of Indiana - All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Indiana Department of Revenue",
         "title": "Income tax rates",
         "url": "https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/"
@@ -693,7 +693,7 @@
       "description": "Kansas 2025 rates, standard deduction and exemption allowance, used for 2026 until 2026 figures are published.",
       "inputs": [
        {
-        "license": "State publication (© Kansas Dept. of Revenue. All Rights Reserved.); reuse terms UNVERIFIED",
+        "license": "State publication (© Kansas Dept. of Revenue. All Rights Reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Kansas Department of Revenue",
         "title": "2025 Kansas Individual Income Tax booklet",
         "url": "https://www.ksrevenue.gov/incomebook25.html"
@@ -760,13 +760,13 @@
       "description": "Flat 3.5% rate on net income for taxable years beginning in 2026 (KRS 141.020(2)(f)).",
       "inputs": [
        {
-        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "license": "State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Kentucky General Assembly",
         "title": "KRS 141.020",
         "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56339"
        },
        {
-        "license": "State publication (© Commonwealth of Kentucky. All rights reserved.); reuse terms UNVERIFIED",
+        "license": "State publication (© Commonwealth of Kentucky. All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Kentucky Department of Revenue",
         "title": "Employer payroll withholding",
         "url": "https://revenue.ky.gov/Business/Pages/Employer-Payroll-Withholding.aspx"
@@ -778,7 +778,7 @@
       "description": "Kentucky has no personal exemption deduction; its personal tax credits apply only for age 65 or over, blindness, or National Guard service.",
       "inputs": [
        {
-        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "license": "State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Kentucky General Assembly",
         "title": "KRS 141.020",
         "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56339"
@@ -790,7 +790,7 @@
       "description": "Kentucky standard deduction for 2026, $3,360, indexed under KRS 141.081.",
       "inputs": [
        {
-        "license": "State publication (© Commonwealth of Kentucky. All rights reserved.); reuse terms UNVERIFIED",
+        "license": "State publication (© Commonwealth of Kentucky. All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Kentucky Department of Revenue",
         "title": "Kentucky DOR announces 2026 standard deduction",
         "url": "https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2026-Standard-Deduction.aspx"
@@ -802,7 +802,7 @@
       "description": "Assumes a single-earner married couple filing jointly takes one $3,360 standard deduction. KRS 141.081 grants the deduction per individual; how it applies on a joint return was not confirmed against the Form 740 instructions.",
       "inputs": [
        {
-        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "license": "State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Kentucky General Assembly",
         "title": "KRS 141.081",
         "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=29067"
@@ -978,13 +978,13 @@
       "description": "Graduated rates from 2% to 6.5% (Tax-General § 10-105(a)), including the 6.25% and 6.5% brackets in effect for tax years after 2024.",
       "inputs": [
        {
-        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "license": "State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Maryland General Assembly",
         "title": "Tax-General § 10-105",
         "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-105&enactments=false"
        },
        {
-        "license": "State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); reuse terms UNVERIFIED",
+        "license": "State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Comptroller of Maryland",
         "title": "Tax Alert, Changes to Standard and Itemized Deductions and to State and Local Income Tax Rates from the 2025 Legislative Session",
         "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/alerts/tax-alert-changes-to-standard-and-itemized-deductions-and-to-state-and-local-income-tax-rates-from-the-2025-legislative-session.pdf"
@@ -996,13 +996,13 @@
       "description": "$3,200 exemption for the taxpayer and for a spouse on a joint return, stepping down to half, a quarter, then zero as federal AGI rises (Tax-General § 10-211).",
       "inputs": [
        {
-        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "license": "State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Maryland General Assembly",
         "title": "Tax-General § 10-211",
         "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-211&enactments=false"
        },
        {
-        "license": "State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); reuse terms UNVERIFIED",
+        "license": "State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Comptroller of Maryland",
         "title": "2026 Maryland Employer Withholding Guide",
         "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/withholding/2026/withholding-guide.pdf"
@@ -1014,13 +1014,13 @@
       "description": "Joint standard deduction of $6,700 for 2025 (Tax-General § 10-217(b)(3)). Used for 2026 until the Comptroller publishes the indexed 2026 joint amount.",
       "inputs": [
        {
-        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "license": "State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Maryland General Assembly",
         "title": "Tax-General § 10-217",
         "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-217&enactments=false"
        },
        {
-        "license": "State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); reuse terms UNVERIFIED",
+        "license": "State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Comptroller of Maryland",
         "title": "Tax Alert, Changes to Standard and Itemized Deductions and to State and Local Income Tax Rates from the 2025 Legislative Session",
         "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/alerts/tax-alert-changes-to-standard-and-itemized-deductions-and-to-state-and-local-income-tax-rates-from-the-2025-legislative-session.pdf"
@@ -1032,7 +1032,7 @@
       "description": "Single standard deduction for 2026, $3,400, the $3,350 base indexed under Tax-General § 10-217(c), as given in the Comptroller's 2026 withholding guide.",
       "inputs": [
        {
-        "license": "State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); reuse terms UNVERIFIED",
+        "license": "State publication (Copyright © 2026 Comptroller of Maryland. All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Comptroller of Maryland",
         "title": "2026 Maryland Employer Withholding Guide",
         "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/withholding/2026/withholding-guide.pdf"
@@ -1099,13 +1099,13 @@
       "description": "Flat 4.25% rate and $5,900 personal exemption per person for 2026, from Treasury's 2026 withholding guide.",
       "inputs": [
        {
-        "license": "State publication; reuse terms UNVERIFIED",
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Michigan Department of Treasury",
         "title": "2026 Michigan Income Tax Withholding Guide (Form 446, Rev. 02-26)",
         "url": "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/SUW/TY2026/446_Withholding-Guide_2026.pdf"
        },
        {
-        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "license": "State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Michigan Legislature",
         "title": "MCL 206.30 and 206.51",
         "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-51"
@@ -1117,7 +1117,7 @@
       "description": "Michigan has no standard deduction for working-age filers; taxable income is income less personal exemptions (MCL 206.30).",
       "inputs": [
        {
-        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "license": "State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Michigan Legislature",
         "title": "MCL 206.30",
         "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-30"
@@ -1260,13 +1260,13 @@
       "description": "Missouri 2025 tax rate chart (0% up to $1,313, then 2.0% to 4.7%), one schedule for all filers, used for 2026 until 2026 figures are published.",
       "inputs": [
        {
-        "license": "State publication; no copyright or terms statement found; reuse terms UNVERIFIED",
+        "license": "State publication; no copyright or terms statement found; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Missouri Department of Revenue",
         "title": "Individual income tax year changes (tax rate table, tax year 2025)",
         "url": "https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/"
        },
        {
-        "license": "State publication; no copyright or terms statement found; reuse terms UNVERIFIED",
+        "license": "State publication; no copyright or terms statement found; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Missouri Department of Revenue",
         "title": "2025 Tax Chart",
         "url": "https://dor.mo.gov/forms/2025%20Tax%20Chart_2025.pdf"
@@ -1278,7 +1278,7 @@
       "description": "Missouri 2025 standard deduction, used for 2026 until 2026 figures are published.",
       "inputs": [
        {
-        "license": "State publication; no copyright or terms statement found; reuse terms UNVERIFIED",
+        "license": "State publication; no copyright or terms statement found; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Missouri Department of Revenue",
         "title": "Individual income tax year changes (standard deduction, 2025 updates)",
         "url": "https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/"
@@ -1290,7 +1290,7 @@
       "description": "No personal exemption is applied. None appears in the 2025 tax chart or the DOR year-changes page; not confirmed against the MO-1040 instructions.",
       "inputs": [
        {
-        "license": "State publication; no copyright or terms statement found; reuse terms UNVERIFIED",
+        "license": "State publication; no copyright or terms statement found; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Missouri Department of Revenue",
         "title": "Individual income tax year changes",
         "url": "https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/"
@@ -1424,7 +1424,7 @@
       "description": "$1,000 regular exemption for the taxpayer and, on a joint return, the spouse. New Jersey has no standard deduction.",
       "inputs": [
        {
-        "license": "State publication (Copyright © State of New Jersey); reuse terms UNVERIFIED",
+        "license": "State publication (Copyright © State of New Jersey); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "New Jersey Division of Taxation",
         "title": "Exemptions and deductions",
         "url": "https://www.nj.gov/treasury/taxation/njit13.shtml"
@@ -1436,7 +1436,7 @@
       "description": "New Jersey tax rate schedules, Table A (single) and Table B (married/CU couple filing jointly), in effect for 2020 and after.",
       "inputs": [
        {
-        "license": "State publication (Copyright © State of New Jersey); reuse terms UNVERIFIED",
+        "license": "State publication (Copyright © State of New Jersey); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "New Jersey Division of Taxation",
         "title": "New Jersey Tax Rate Schedules (2020 and after)",
         "url": "https://www.nj.gov/treasury/taxation/pdf/current/njtaxratesch.pdf"
@@ -1605,7 +1605,7 @@
       "description": "2026 rate schedules, 3.9% to 10.9%, with bases as printed (Tax Law § 601(a)(1)(vii), (c)(1)(vii)).",
       "inputs": [
        {
-        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "license": "State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "New York State Senate",
         "title": "Tax Law § 601",
         "url": "https://www.nysenate.gov/legislation/laws/TAX/601"
@@ -1617,7 +1617,7 @@
       "description": "New York allows no personal exemption for the taxpayer or spouse; its $1,000 exemption is for dependents, which v1 doesn't model.",
       "inputs": [
        {
-        "license": "State publication; reuse terms UNVERIFIED",
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "New York State Department of Taxation and Finance",
         "title": "IT-201-I (2025), line 36",
         "url": "https://www.tax.ny.gov/pdf/current_forms/it/it201i.pdf"
@@ -1629,13 +1629,13 @@
       "description": "Tax benefit recapture for New York AGI over $107,650: over a $50,000 phase-in, all taxable income moves to the rate of its bracket; over $25,000,000 AGI, 10.9% on all of it. Thresholds and the rule are from the 2025 IT-201 tax computation worksheets; applying the rule to the 2026 rates is an estimate until the 2026 worksheets are published.",
       "inputs": [
        {
-        "license": "State publication; reuse terms UNVERIFIED",
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "New York State Department of Taxation and Finance",
         "title": "IT-201-I (2025), Tax computation - New York adjusted gross income of more than $107,650",
         "url": "https://www.tax.ny.gov/pdf/current_forms/it/it201i.pdf"
        },
        {
-        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "license": "State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "New York State Senate",
         "title": "Tax Law § 601(d)",
         "url": "https://www.nysenate.gov/legislation/laws/TAX/601"
@@ -1647,7 +1647,7 @@
       "description": "Standard deduction of $8,000 (single, not claimed as a dependent) or $16,050 (married filing jointly), from the 2025 IT-201 instructions. Used for 2026 until the 2026 instructions are published.",
       "inputs": [
        {
-        "license": "State publication; reuse terms UNVERIFIED",
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "New York State Department of Taxation and Finance",
         "title": "IT-201-I (2025), line 34 standard deduction table",
         "url": "https://www.tax.ny.gov/pdf/current_forms/it/it201i.pdf"
@@ -1786,7 +1786,7 @@
       "description": "Personal exemption per person by modified AGI ($2,400 / $2,150 / $1,900), from the 2025 IT 1040 instructions. Used for 2026 until the 2026 amounts are published.",
       "inputs": [
        {
-        "license": "State publication; reuse terms UNVERIFIED",
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Ohio Department of Taxation",
         "title": "2025 Ohio IT 1040 / SD 100 instructions, p. 17",
         "url": "https://tax.ohio.gov/forms"
@@ -1798,7 +1798,7 @@
       "description": "$20 credit per exemption when modified AGI less exemptions is under $30,000 (ORC 5747.022; 2025 IT 1040 instructions, line 9). The income limit is that $30,000 plus the $2,400 exemptions.",
       "inputs": [
        {
-        "license": "State publication; reuse terms UNVERIFIED",
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Ohio Department of Taxation",
         "title": "2025 Ohio IT 1040 / SD 100 instructions, line 9",
         "url": "https://tax.ohio.gov/forms"
@@ -1810,13 +1810,13 @@
       "description": "Exemption per person steps down to $2,150 over $40,000 and $1,900 over $80,000 of modified AGI (2025 amounts, 2025 IT 1040 instructions), and to $0 at $500,000 or more (the 2026 limit, ORC 5747.025(A) as amended by H.B. 96).",
       "inputs": [
        {
-        "license": "State publication; reuse terms UNVERIFIED",
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Ohio Department of Taxation",
         "title": "2025 Ohio IT 1040 / SD 100 instructions, p. 17",
         "url": "https://tax.ohio.gov/forms"
        },
        {
-        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "license": "State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Ohio Legislative Service Commission",
         "title": "Ohio Revised Code 5747.025",
         "url": "https://codes.ohio.gov/ohio-revised-code/section-5747.025"
@@ -1828,7 +1828,7 @@
       "description": "Ohio has no standard deduction; taxable nonbusiness income is Ohio AGI less exemptions.",
       "inputs": [
        {
-        "license": "State publication; reuse terms UNVERIFIED",
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Ohio Department of Taxation",
         "title": "2025 Ohio IT 1040 / SD 100 instructions",
         "url": "https://tax.ohio.gov/forms"
@@ -1840,7 +1840,7 @@
       "description": "No tax on the first $26,050, then $332 plus 2.75% of the excess, for 2026 and later (ORC 5747.02(A)(3) as amended by H.B. 96).",
       "inputs": [
        {
-        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "license": "State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Ohio Legislative Service Commission",
         "title": "Ohio Revised Code 5747.02",
         "url": "https://codes.ohio.gov/ohio-revised-code/section-5747.02"
@@ -2011,7 +2011,7 @@
       "description": "Oregon's 2026 inflation-adjusted brackets, standard deduction, $263 exemption credit and $8,750 federal tax subtraction cap with its phase-out, from the DOR's 2026 withholding formulas.",
       "inputs": [
        {
-        "license": "State publication; reuse terms UNVERIFIED",
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Oregon Department of Revenue",
         "title": "Oregon Withholding Tax Formulas, 150-206-436 (Rev. 12-31-25)",
         "url": "https://www.oregon.gov/dor/forms/FormsPubs/withholding-tax-formulas_206-436_2026.pdf"
@@ -2023,7 +2023,7 @@
       "description": "No personal exemption credit if federal AGI exceeds $100,000 (single) or $200,000 (joint) (ORS 316.085(5)); not indexed.",
       "inputs": [
        {
-        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "license": "State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Oregon State Legislature",
         "title": "ORS chapter 316 (2025 edition), § 316.085",
         "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors316.html"
@@ -2090,7 +2090,7 @@
       "description": "Flat 3.07% on taxable compensation, with no standard deduction or personal exemption. Current-law rate from the DOR page, checked 2026-11-20.",
       "inputs": [
        {
-        "license": "State publication (site footer copyright 2026); reuse terms UNVERIFIED",
+        "license": "State publication (site footer copyright 2026); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Pennsylvania Department of Revenue",
         "title": "Personal income tax",
         "url": "https://www.pa.gov/en/agencies/revenue/resources/tax-types-and-information/personal-income-tax.html"
@@ -2147,7 +2147,7 @@
       "description": "South Dakota has no individual income tax, so wages are not taxed by the state.",
       "inputs": [
        {
-        "license": "State publication (site footer, © Copyright 2026 - State of South Dakota); reuse terms UNVERIFIED",
+        "license": "State publication (site footer, © Copyright 2026 - State of South Dakota); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "South Dakota Department of Revenue",
         "url": "https://dor.sd.gov/individuals/taxes/"
        }
@@ -2203,7 +2203,7 @@
       "description": "The Texas Constitution bars a tax on the net incomes of individuals, so wages are not taxed by the state.",
       "inputs": [
        {
-        "license": "State constitution (public law); site reuse terms UNVERIFIED",
+        "license": "State constitution (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Texas Legislature",
         "title": "Texas Constitution, Article 8, Section 24-a",
         "url": "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.8/CN.8.24-a.htm"
@@ -2260,7 +2260,7 @@
       "description": "Washington has no individual income tax, so wages are not taxed by the state.",
       "inputs": [
        {
-        "license": "State publication (site footer, Washington State Department of Revenue and its licensors. All rights reserved.); reuse terms UNVERIFIED",
+        "license": "State publication (site footer, Washington State Department of Revenue and its licensors. All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
         "source": "Washington State Department of Revenue",
         "url": "https://dor.wa.gov/taxes-rates/income-tax"
        }

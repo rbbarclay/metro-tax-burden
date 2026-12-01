@@ -12,7 +12,7 @@ methods:
     inputs:
       - source: Washington State Department of Revenue
         url: https://dor.wa.gov/taxes-rates/income-tax
-        license: State publication (site footer, Washington State Department of Revenue and its licensors. All rights reserved.); reuse terms UNVERIFIED
+        license: State publication (site footer, Washington State Department of Revenue and its licensors. All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 filing_status:
   single:
     standard_deduction: {value: 0, tier: observed, method: no_income_tax}

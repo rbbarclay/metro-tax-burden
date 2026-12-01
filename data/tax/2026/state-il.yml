@@ -15,7 +15,7 @@ methods:
       - source: Illinois Department of Revenue
         title: IL-700-T, 2026 Illinois Withholding Tax Tables
         url: https://tax.illinois.gov/forms/withholding/currentyear/il-700-t-withholding-guide-tables.html
-        license: State publication (site footer © 2026); reuse terms UNVERIFIED
+        license: State publication (site footer © 2026); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   il_1040_2025_limits:
     description: No exemption allowance if federal AGI is over $250,000 (single) or $500,000 (married filing jointly). 2025 limits, used for 2026 until the 2026 instructions are published.
     as_of: "2025-12"
@@ -23,7 +23,7 @@ methods:
       - source: Illinois Department of Revenue
         title: 2025 IL-1040 instructions, Step 4 (Exemptions)
         url: https://tax.illinois.gov/forms/incometax/currentyear/individual/il-1040-instr/step-4---exemptions.html
-        license: State publication (site footer © 2026); reuse terms UNVERIFIED
+        license: State publication (site footer © 2026); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   il_no_standard_deduction:
     description: Illinois has no standard deduction; the IL-1040 goes from base income to exemptions with no standard deduction line.
     as_of: "2025-12"
@@ -31,7 +31,7 @@ methods:
       - source: Illinois Department of Revenue
         title: 2025 IL-1040 instructions, Steps 3 to 5
         url: https://tax.illinois.gov/forms/incometax/currentyear/individual/il-1040-instr.html
-        license: State publication (site footer © 2026); reuse terms UNVERIFIED
+        license: State publication (site footer © 2026); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 filing_status:
   single:
     standard_deduction: {value: 0, tier: observed, method: il_no_standard_deduction}

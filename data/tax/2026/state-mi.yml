@@ -20,11 +20,11 @@ methods:
       - source: Michigan Department of Treasury
         title: 2026 Michigan Income Tax Withholding Guide (Form 446, Rev. 02-26)
         url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/SUW/TY2026/446_Withholding-Guide_2026.pdf
-        license: State publication; reuse terms UNVERIFIED
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
       - source: Michigan Legislature
         title: MCL 206.30 and 206.51
         url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-51
-        license: State statute (public law); site reuse terms UNVERIFIED
+        license: State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   mi_no_standard_deduction:
     description: Michigan has no standard deduction for working-age filers; taxable income is income less personal exemptions (MCL 206.30).
     as_of: "2026-12-01"
@@ -32,7 +32,7 @@ methods:
       - source: Michigan Legislature
         title: MCL 206.30
         url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-30
-        license: State statute (public law); site reuse terms UNVERIFIED
+        license: State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 filing_status:
   single:
     standard_deduction: {value: 0, tier: observed, method: mi_no_standard_deduction}

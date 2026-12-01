@@ -12,5 +12,5 @@ methods:
       - source: Maryland General Assembly
         title: Tax-General § 11-104
         url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=11-104
-        license: State statute (public law); site reuse terms UNVERIFIED
+        license: State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 default: {value: 0.06, tier: observed, method: md_tg_11_104}

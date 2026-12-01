@@ -15,5 +15,5 @@ methods:
       - source: New Jersey Division of Taxation
         title: Tax Topic Bulletin S&U-4, New Jersey Sales Tax Guide (Rev. 07/22)
         url: https://nj.gov/treasury/taxation/pdf/pubs/sales/su4.pdf
-        license: State publication; reuse terms UNVERIFIED
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 default: {value: 0.06625, tier: observed, method: nj_sales_rate}

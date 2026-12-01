@@ -12,5 +12,5 @@ methods:
       - source: Michigan Legislature
         title: MCL 205.52
         url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-205-52
-        license: State statute (public law); site reuse terms UNVERIFIED
+        license: State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 default: {value: 0.06, tier: observed, method: mi_mcl_205_52}

@@ -68,7 +68,7 @@ POP_URL = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/ci
 POP_PATH = RAW_DIR / "census_popest" / "sub-est2025.csv"
 POP_METHOD = "census_subcounty_pop_2025"
 CENSUS_LICENSE = "U.S. government work (17 U.S.C. § 105); cite the U.S. Census Bureau"
-UNVERIFIED = "State publication; rates are facts of law; site reuse terms UNVERIFIED"
+RATE_LICENSE = "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)"
 
 FILES = {
     "WA": {"url": "https://dor.wa.gov/sites/default/files/2026-08/Rates_26Q4.zip", "path": "wa_Rates_26Q4.zip",
@@ -342,9 +342,9 @@ def build_methods(hand: dict, file_states: list[str], states_weighted: set[str])
     sources = {}
     for st in file_states:
         f = FILES[st]
-        inputs = [{"source": f["source"], "title": f["title"], "url": f["url"], "license": UNVERIFIED}]
+        inputs = [{"source": f["source"], "title": f["title"], "url": f["url"], "license": RATE_LICENSE}]
         if "names_url" in f:
-            inputs.append({"source": f["source"], "title": f["names_title"], "url": f["names_url"], "license": UNVERIFIED})
+            inputs.append({"source": f["source"], "title": f["names_title"], "url": f["names_url"], "license": RATE_LICENSE})
         methods[f["method"]] = method_entry(f["description"], inputs, f["as_of"])
         sources[st] = inputs
     for st, table in hand.items():

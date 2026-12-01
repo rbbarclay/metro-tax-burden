@@ -11,5 +11,5 @@ methods:
       - source: Kentucky Department of Revenue
         title: Sales & Use Tax
         url: https://revenue.ky.gov/Business/Sales-Use-Tax/Pages/default.aspx
-        license: State publication; reuse terms UNVERIFIED
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 default: {value: 0.06, tier: observed, method: ky_sales_rate}

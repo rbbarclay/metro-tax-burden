@@ -16,11 +16,11 @@ methods:
       - source: Kentucky General Assembly
         title: KRS 141.020
         url: https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56339
-        license: State statute (public law); site reuse terms UNVERIFIED
+        license: State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
       - source: Kentucky Department of Revenue
         title: Employer payroll withholding
         url: https://revenue.ky.gov/Business/Pages/Employer-Payroll-Withholding.aspx
-        license: State publication (© Commonwealth of Kentucky. All rights reserved.); reuse terms UNVERIFIED
+        license: State publication (© Commonwealth of Kentucky. All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   ky_std_2026:
     description: Kentucky standard deduction for 2026, $3,360, indexed under KRS 141.081.
     as_of: "2025-09-04"
@@ -28,7 +28,7 @@ methods:
       - source: Kentucky Department of Revenue
         title: Kentucky DOR announces 2026 standard deduction
         url: https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2026-Standard-Deduction.aspx
-        license: State publication (© Commonwealth of Kentucky. All rights reserved.); reuse terms UNVERIFIED
+        license: State publication (© Commonwealth of Kentucky. All rights reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   ky_std_joint_assumption:
     description: >-
       Assumes a single-earner married couple filing jointly takes one $3,360 standard deduction.
@@ -39,7 +39,7 @@ methods:
       - source: Kentucky General Assembly
         title: KRS 141.081
         url: https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=29067
-        license: State statute (public law); site reuse terms UNVERIFIED
+        license: State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   ky_no_exemption:
     description: Kentucky has no personal exemption deduction; its personal tax credits apply only for age 65 or over, blindness, or National Guard service.
     as_of: "2025-06-27"
@@ -47,7 +47,7 @@ methods:
       - source: Kentucky General Assembly
         title: KRS 141.020
         url: https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56339
-        license: State statute (public law); site reuse terms UNVERIFIED
+        license: State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 filing_status:
   single:
     standard_deduction: {value: 3360, tier: observed, method: ky_std_2026}

@@ -14,7 +14,7 @@ methods:
       - source: New York State Department of Taxation and Finance
         title: Publication 718, New York State Sales and Use Tax Rates by Jurisdiction (2/25)
         url: https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf
-        license: State publication; reuse terms UNVERIFIED
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 counties:
   "005": {name: Bronx, value: 0.08875, tier: observed, method: ny_pub718_2025}        # "*New York City 8⅞"
   "047": {name: Kings, value: 0.08875, tier: observed, method: ny_pub718_2025}

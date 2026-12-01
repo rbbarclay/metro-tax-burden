@@ -14,7 +14,7 @@ methods:
       - source: Pennsylvania Department of Revenue
         title: Personal income tax
         url: https://www.pa.gov/en/agencies/revenue/resources/tax-types-and-information/personal-income-tax.html
-        license: State publication (site footer copyright 2026); reuse terms UNVERIFIED
+        license: State publication (site footer copyright 2026); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 filing_status:
   single:
     standard_deduction: {value: 0, tier: observed, method: pa_pit}

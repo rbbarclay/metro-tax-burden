@@ -26,7 +26,7 @@ methods:
       - source: Oregon Department of Revenue
         title: Oregon Withholding Tax Formulas, 150-206-436 (Rev. 12-31-25)
         url: https://www.oregon.gov/dor/forms/FormsPubs/withholding-tax-formulas_206-436_2026.pdf
-        license: State publication; reuse terms UNVERIFIED
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   ors_316_085_limit:
     description: No personal exemption credit if federal AGI exceeds $100,000 (single) or $200,000 (joint) (ORS 316.085(5)); not indexed.
     as_of: "2026-11-20"
@@ -34,7 +34,7 @@ methods:
       - source: Oregon State Legislature
         title: ORS chapter 316 (2025 edition), § 316.085
         url: https://www.oregonlegislature.gov/bills_laws/ors/ors316.html
-        license: State statute (public law); site reuse terms UNVERIFIED
+        license: State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 filing_status:
   single:
     standard_deduction: {value: 2910, tier: observed, method: or_wh_2026}

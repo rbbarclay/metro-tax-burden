@@ -15,7 +15,7 @@ methods:
       - source: Kansas Department of Revenue
         title: 2025 Kansas Individual Income Tax booklet
         url: https://www.ksrevenue.gov/incomebook25.html
-        license: State publication (© Kansas Dept. of Revenue. All Rights Reserved.); reuse terms UNVERIFIED
+        license: State publication (© Kansas Dept. of Revenue. All Rights Reserved.); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 filing_status:
   single:
     standard_deduction: {value: 3605, year: 2025, tier: observed, method: ks_2025_booklet}

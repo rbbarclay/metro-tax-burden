@@ -17,7 +17,7 @@ methods:
       - source: Ohio Department of Taxation
         title: Sales and Use Tax Rates by County - October 1, 2026 - December 31, 2026
         url: https://tax.ohio.gov
-        license: State publication; reuse terms UNVERIFIED
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 counties:
   "041": {name: Delaware, value: 0.07, tier: observed, method: oh_county_rates_2026q4}     # Delaware | 21 | 7.00%
   "045": {name: Fairfield, value: 0.0675, tier: observed, method: oh_county_rates_2026q4}  # Fairfield | 23 | 6.75%

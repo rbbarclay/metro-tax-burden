@@ -28,7 +28,7 @@ methods:
       - source: Ohio Legislative Service Commission
         title: Ohio Revised Code 5747.02
         url: https://codes.ohio.gov/ohio-revised-code/section-5747.02
-        license: State statute (public law); site reuse terms UNVERIFIED
+        license: State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   oh_exemption_2025:
     description: Personal exemption per person by modified AGI ($2,400 / $2,150 / $1,900), from the 2025 IT 1040 instructions. Used for 2026 until the 2026 amounts are published.
     as_of: "2025-11-27"
@@ -36,7 +36,7 @@ methods:
       - source: Ohio Department of Taxation
         title: 2025 Ohio IT 1040 / SD 100 instructions, p. 17
         url: https://tax.ohio.gov/forms
-        license: State publication; reuse terms UNVERIFIED
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   oh_exemption_steps:
     description: >-
       Exemption per person steps down to $2,150 over $40,000 and $1,900 over $80,000 of modified AGI (2025
@@ -47,11 +47,11 @@ methods:
       - source: Ohio Department of Taxation
         title: 2025 Ohio IT 1040 / SD 100 instructions, p. 17
         url: https://tax.ohio.gov/forms
-        license: State publication; reuse terms UNVERIFIED
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
       - source: Ohio Legislative Service Commission
         title: Ohio Revised Code 5747.025
         url: https://codes.ohio.gov/ohio-revised-code/section-5747.025
-        license: State statute (public law); site reuse terms UNVERIFIED
+        license: State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   oh_exemption_credit:
     description: $20 credit per exemption when modified AGI less exemptions is under $30,000 (ORC 5747.022; 2025 IT 1040 instructions, line 9). The income limit is that $30,000 plus the $2,400 exemptions.
     as_of: "2025-11-27"
@@ -59,7 +59,7 @@ methods:
       - source: Ohio Department of Taxation
         title: 2025 Ohio IT 1040 / SD 100 instructions, line 9
         url: https://tax.ohio.gov/forms
-        license: State publication; reuse terms UNVERIFIED
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
   oh_no_standard_deduction:
     description: Ohio has no standard deduction; taxable nonbusiness income is Ohio AGI less exemptions.
     as_of: "2025-11-27"
@@ -67,7 +67,7 @@ methods:
       - source: Ohio Department of Taxation
         title: 2025 Ohio IT 1040 / SD 100 instructions
         url: https://tax.ohio.gov/forms
-        license: State publication; reuse terms UNVERIFIED
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
 filing_status:
   single:
     standard_deduction: {value: 0, tier: observed, method: oh_no_standard_deduction}
