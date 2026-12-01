@@ -1043,6 +1043,91 @@
     "tax_year": 2026
    }
   },
+  "state:MI": {
+   "income_tax": {
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "mi_446_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.0425
+        }
+       ]
+      },
+      "personal_exemption": {
+       "method": "mi_446_2026",
+       "tier": "observed",
+       "value": 11800
+      },
+      "standard_deduction": {
+       "method": "mi_no_standard_deduction",
+       "tier": "observed",
+       "value": 0
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "mi_446_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.0425
+        }
+       ]
+      },
+      "personal_exemption": {
+       "method": "mi_446_2026",
+       "tier": "observed",
+       "value": 5900
+      },
+      "standard_deduction": {
+       "method": "mi_no_standard_deduction",
+       "tier": "observed",
+       "value": 0
+      }
+     }
+    },
+    "jurisdiction": "state:MI",
+    "kind": "income_tax",
+    "methods": {
+     "mi_446_2026": {
+      "as_of": "2026-02",
+      "description": "Flat 4.25% rate and $5,900 personal exemption per person for 2026, from Treasury's 2026 withholding guide.",
+      "inputs": [
+       {
+        "license": "State publication; reuse terms UNVERIFIED",
+        "source": "Michigan Department of Treasury",
+        "title": "2026 Michigan Income Tax Withholding Guide (Form 446, Rev. 02-26)",
+        "url": "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/SUW/TY2026/446_Withholding-Guide_2026.pdf"
+       },
+       {
+        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "source": "Michigan Legislature",
+        "title": "MCL 206.30 and 206.51",
+        "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-51"
+       }
+      ]
+     },
+     "mi_no_standard_deduction": {
+      "as_of": "2026-12-01",
+      "description": "Michigan has no standard deduction for working-age filers; taxable income is income less personal exemptions (MCL 206.30).",
+      "inputs": [
+       {
+        "license": "State statute (public law); site reuse terms UNVERIFIED",
+        "source": "Michigan Legislature",
+        "title": "MCL 206.30",
+        "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-30"
+       }
+      ]
+     }
+    },
+    "tax_year": 2026
+   }
+  },
   "state:MO": {
    "income_tax": {
     "filing_status": {

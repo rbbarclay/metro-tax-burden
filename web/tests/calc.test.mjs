@@ -229,3 +229,8 @@ test("New York 2026: 3.9% schedule, standard deduction, recapture above $107,650
   near(incomeTax(ny, 150000, "single"), s + (0.059 * x - s) * 0.847); // (150,000 - 107,650) / 50,000
   near(incomeTax(ny, 400000, "married_joint"), 0.0685 * (400000 - 16050)); // fully phased in: 6.85% on all of it
 });
+
+test("Michigan 2026: 4.25% after $5,900 per person (2026 withholding guide)", () => {
+  near(incomeTax(state("MI"), 60000, "single"), 0.0425 * (60000 - 5900));
+  near(incomeTax(state("MI"), 60000, "married_joint"), 0.0425 * (60000 - 11800));
+});

@@ -1,0 +1,44 @@
+# Michigan individual income tax, tax year 2026. City income taxes (e.g. Detroit) come in M5.
+# Rate and exemption: Treasury, 2026 Michigan Income Tax Withholding Guide (Form 446, Rev. 02-26), p. 1:
+#   "Withholding Rate: 4.25% Personal Exemption Amount: $5,900". The guide says the total exemption is "the
+#   personal exemption amount by the number of personal and dependency exemptions allowed under Part 1 of the
+#   Michigan Income Tax Act". Copy downloaded by the user from michigan.gov (2026-12-01); michigan.gov refuses
+#   automated fetches.
+# Rate: MCL 206.51(1)(b), 4.25% unless reduced under (1)(c); the guide shows no reduction for 2026. 2026 PA 82
+#   amended § 51 but only its revenue distribution.
+# Exemption: MCL 206.30(2), $3,700 base, indexed under § 30(7); "Each taxpayer may claim 1 personal exemption",
+#   so a joint return has two.
+# No standard deduction for working-age filers (MCL 206.30; the retirement deductions don't apply to wages).
+kind: income_tax
+jurisdiction: state:MI
+tax_year: 2026
+methods:
+  mi_446_2026:
+    description: Flat 4.25% rate and $5,900 personal exemption per person for 2026, from Treasury's 2026 withholding guide.
+    as_of: "2026-02"
+    inputs:
+      - source: Michigan Department of Treasury
+        title: 2026 Michigan Income Tax Withholding Guide (Form 446, Rev. 02-26)
+        url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/SUW/TY2026/446_Withholding-Guide_2026.pdf
+        license: State publication; reuse terms UNVERIFIED
+      - source: Michigan Legislature
+        title: MCL 206.30 and 206.51
+        url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-51
+        license: State statute (public law); site reuse terms UNVERIFIED
+  mi_no_standard_deduction:
+    description: Michigan has no standard deduction for working-age filers; taxable income is income less personal exemptions (MCL 206.30).
+    as_of: "2026-12-01"
+    inputs:
+      - source: Michigan Legislature
+        title: MCL 206.30
+        url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-30
+        license: State statute (public law); site reuse terms UNVERIFIED
+filing_status:
+  single:
+    standard_deduction: {value: 0, tier: observed, method: mi_no_standard_deduction}
+    personal_exemption: {value: 5900, tier: observed, method: mi_446_2026}
+    brackets: {value: [{over: 0, rate: 0.0425}], tier: observed, method: mi_446_2026}
+  married_joint:
+    standard_deduction: {value: 0, tier: observed, method: mi_no_standard_deduction}
+    personal_exemption: {value: 11800, tier: observed, method: mi_446_2026}   # 2 x $5,900
+    brackets: {value: [{over: 0, rate: 0.0425}], tier: observed, method: mi_446_2026}

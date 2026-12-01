@@ -41,9 +41,10 @@ Checked 2026-11-20. Each table's YAML header quotes its sources, and its `method
 | DE | 2026 (statute) | 30 Del. C. §§ 1102, 1108, 1110 (delcode.delaware.gov); 2025 PIT-RES instructions; 2025 tax table | $110 personal credit per person; tested against 2025 tax table rows |
 | MD | 2026; joint standard deduction 2025 | Tax-General §§ 10-105, 10-211, 10-217 (mgaleg.maryland.gov); Comptroller tax alert (Dec. 22, 2025); 2026 Employer Withholding Guide | Single standard deduction $3,400 from the withholding guide; **recheck** the joint amount |
 | OR | 2026 | DOR 2026 Withholding Tax Formulas (150-206-436, Rev. 12-31-25); ORS 316.085 | Employer publication; **recheck** against the 2026 OR-40 instructions |
+| MI | 2026 | Treasury 2026 Withholding Guide (Form 446, Rev. 02-26; downloaded by the user, michigan.gov refuses automated fetches); MCL 206.30, 206.51 | 4.25%, $5,900 per person |
 | NY | 2026 brackets; standard deduction 2025 | Tax Law § 601(a)(1)(vii), (c)(1)(vii) (nysenate.gov); 2025 IT-201 instructions (line 34 table; tax computation worksheets over $107,650) | Recapture rule checked against the 2025 worksheets; applied to 2026 rates as `estimated`. **Recheck** against the 2026 worksheets |
 
-**Not yet entered (official sources blocked, 2026-12-01):** OH (tax.ohio.gov returns 404 to automated fetches; ORC 5747.02, 5747.025 read on codes.ohio.gov, but the 2026 indexed exemption amounts are not in the statute) and MI (michigan.gov returns 403; MCL 206.51 and 206.30 read on legislature.mi.gov, but the 2026 indexed exemption is not in the statute).
+**Not yet entered:** OH. tax.ohio.gov returns 404 to automated fetches; ORC 5747.02 and 5747.025 were read on codes.ohio.gov, but the 2026 indexed exemption amounts are not in the statute. The 2026 employer withholding percentage method (effective Aug. 1, 2026, downloaded by the user) uses its own approximation ($650 per exemption, 1.6% / 2.99% / 3.4%) and doesn't give the return's figures. Needs the IT 1040 instructions.
 
 ### BLS Occupational Employment and Wage Statistics (OEWS): wage fallback (`pipeline/wages.py` → `data/wages.json`)
 - **Publisher:** U.S. Bureau of Labor Statistics
