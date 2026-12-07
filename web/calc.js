@@ -181,3 +181,92 @@ export function localIncomeTax(tables, side, wage, status, stateTaxable) {
   }));
   return { total: items.reduce((sum, i) => sum + i.amount, 0), items, noneListed: side.status === "none_listed" };
 }
+
+export const TAX_YEAR = 2026;
+export const ACS_YEAR = 2025; // property data: ACS 1-year estimates paired with the tax year (plan 13.4)
+const STATE_AND_LOCAL = ["state_income", "local_income", "property", "sales"];
+
+/** A total over the components that have an amount, with what it leaves out (plan 11.6). */
+function totalOf(components, hourly, annual) {
+  const amount = components.reduce((sum, c) => sum + (c.status === "ok" ? c.amount : 0), 0);
+  const excludes = components.filter((c) => c.status !== "ok").map((c) => ({ key: c.key, status: c.status }));
+  return {
+    amount, complete: excludes.length === 0, excludes,
+    lowerBound: components.some((c) => c.status === "ok" && c.lowerBound), // show "at least"
+    effectiveRate: annual > 0 ? amount / annual : null,
+    hoursPerMonth: hourly > 0 ? amount / 12 / hourly : null,
+  };
+}
+
+/**
+ * The tax burden for one metro (plan 11.6, section 3). Total = federal + FICA + state + local income
+ * + property + sales; a state-and-local subtotal leaves out federal and FICA (decided 2026-12-07).
+ * Each total is partial when a component has no amount, and lists what it leaves out:
+ *   needs_input      sales tax until taxable spending is entered (plan 13.6)
+ *   not_yet_covered  local income or sales tax outside the states done so far (13.9); a state income
+ *                    tax table not entered yet
+ *   missing          no data (e.g. Puerto Rico's income tax, a metro without property data)
+ * `lowerBound` totals are "at least" (top-coded property tax). Effective rate = total ÷ gross wage;
+ * hours of work per month = total ÷ 12 ÷ hourly wage.
+ *
+ * inputs: {cbsa, state?, wage: {hourly?, annual?}, status, housing: {tenure, homeValue?}, taxableSpending?}
+ * data:   {bundle, metros, property, sales, local}: the parsed web/data files' top-level objects
+ * Returns null when there is no wage (no entry and no metro median).
+ */
+export function burden(inputs, data) {
+  const { cbsa, status = "single", housing = { tenure: "rent" }, taxableSpending = null } = inputs;
+  const metro = data.metros.metros[cbsa];
+  const state = inputs.state ?? metro.default_state;
+  if (!metro.states.includes(state)) throw new Error(`${state} is not one of ${metro.name}'s states`);
+  const wage = wageFor(inputs.wage ?? {}, metro);
+  if (!wage) return null;
+  const tables = data.bundle.tables;
+  const components = [];
+
+  const federal = incomeTax(tables.US.income_tax, wage.annual, status);
+  components.push({ key: "federal_income", status: "ok", amount: federal });
+  components.push({ key: "fica", status: "ok", amount: fica(tables.US.fica, wage.annual, status).total });
+
+  // State income tax; Oregon subtracts federal tax. Its taxable income is the base of some local taxes.
+  const stateTable = tables[`state:${state}`]?.income_tax;
+  let stateTaxable;
+  if (stateTable) {
+    stateTaxable = taxableIncome(stateTable, wage.annual, status, federal);
+    components.push({ key: "state_income", status: "ok", amount: incomeTax(stateTable, wage.annual, status, federal) });
+  } else {
+    components.push({ key: "state_income", status: state === "PR" ? "missing" : "not_yet_covered", amount: null });
+  }
+
+  const side = data.local.metros[cbsa]?.states[state];
+  const needsStateTaxable = side?.jurisdictions.some((j) => tables[j.jurisdiction].local_income_tax.base !== "wages");
+  if (!side) {
+    components.push({ key: "local_income", status: "not_yet_covered", amount: null });
+  } else if (needsStateTaxable && stateTaxable === undefined) {
+    components.push({ key: "local_income", status: "missing", amount: null });
+  } else {
+    const local = localIncomeTax(tables, side, wage.annual, status, stateTaxable);
+    components.push({ key: "local_income", status: "ok", amount: local.total, items: local.items, noneListed: local.noneListed,
+      principalCity: side.jurisdictions.some((j) => j.level === "city") ? side.principal_city.name : null,
+      approximate: side.jurisdictions.some((j) => j.level === "county") });
+  }
+
+  const propertyMetro = data.property.metros[cbsa];
+  const property = propertyMetro ? propertyTax(housing, propertyMetro) : null;
+  components.push(property ? { key: "property", status: "ok", ...property } : { key: "property", status: "missing", amount: null });
+
+  const salesRate = data.sales.metros[cbsa]?.states[state]?.rate;
+  if (!salesRate) components.push({ key: "sales", status: "not_yet_covered", amount: null });
+  else if (taxableSpending == null) components.push({ key: "sales", status: "needs_input", amount: null, rate: salesRate.value });
+  else components.push({ key: "sales", status: "ok", ...salesTax(taxableSpending, salesRate) });
+
+  return {
+    components,
+    total: totalOf(components, wage.hourly, wage.annual),
+    stateAndLocal: totalOf(components.filter((c) => STATE_AND_LOCAL.includes(c.key)), wage.hourly, wage.annual),
+    context: {
+      metro: metro.name, state, stateIsDefault: state === metro.default_state,
+      wage, filingStatus: status, oneEarner: status === "married_joint", // plan 13.11
+      housing: housing.tenure, taxYear: TAX_YEAR, acsYear: ACS_YEAR, tier: "scenario",
+    },
+  };
+}

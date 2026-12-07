@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { bracketTax, taxableIncome, incomeTax, fica, wageFor, recaptureTax, propertyTax, salesTax, localTableTax, localIncomeTax } from "../calc.js";
+import { bracketTax, taxableIncome, incomeTax, fica, wageFor, recaptureTax, propertyTax, salesTax, localTableTax, localIncomeTax, burden } from "../calc.js";
 
 const bundle = JSON.parse(readFileSync(new URL("../data/tax-2026.json", import.meta.url), "utf8"));
 const federal = bundle.tables.US.income_tax;
@@ -358,4 +358,78 @@ test("localIncomeTax: Philadelphia metro by state side: wage tax (PA), Wilmingto
   near(localIncomeTax(bundle.tables, sides.DE, 60000, "single").total, 750);
   near(localIncomeTax(bundle.tables, sides.MD, 60000, "single", 50000).total, 50000 * 0.0274);
   assert.equal(localIncomeTax(bundle.tables, sides.NJ, 60000, "single").noneListed, true);
+});
+
+// ---- Burden calculation (plan 11.6, section 3).
+const DATA = { bundle, metros: { metros }, property: { metros: property }, sales: { metros: sales }, local: { metros: local } };
+const run = (inputs) => burden({ status: "single", housing: { tenure: "rent" }, ...inputs }, DATA);
+const amounts = (b) => Object.fromEntries(b.components.map((c) => [c.key, c.amount]));
+
+test("burden: Columbus, $30/hour, single renter, $20,000 spending, checked by hand", () => {
+  const b = run({ cbsa: "18140", wage: { hourly: 30 }, taxableSpending: 20000 });
+  const a = amounts(b);
+  near(a.federal_income, 1240 + (62400 - 16100 - 12400) * 0.12);       // 2026 single: $16,100 deduction, 10% to $12,400, 12%
+  near(a.fica, 62400 * 0.0765);
+  near(a.state_income, 332 + (62400 - 2150 - 26050) * 0.0275);          // exemption $2,150 over $40,000 MAGI
+  near(a.local_income, 62400 * 0.025);
+  assert.equal(a.property, 0);
+  near(a.sales, 20000 * sales["18140"].states.OH.rate.value);
+  near(b.total.amount, 14444.64);
+  near(b.stateAndLocal.amount, a.state_income + a.local_income + a.property + a.sales);
+  near(b.total.effectiveRate, 14444.64 / 62400);
+  near(b.total.hoursPerMonth, 14444.64 / 12 / 30);
+  assert.equal(b.total.complete, true);
+  assert.deepEqual(b.context.state, "OH");
+  assert.equal(b.context.tier, "scenario");
+});
+
+test("burden: Portland, $150/hour single owner: federal -> Oregon -> Metro SHS, PFA and Arts Tax, checked by hand", () => {
+  const b = run({ cbsa: "38900", wage: { hourly: 150 }, housing: { tenure: "own" }, taxableSpending: 30000 });
+  const a = amounts(b);
+  const orTaxable = 312000 - 2910;          // no federal tax subtraction over $145,000; no exemption credit over $100,000
+  within(a.state_income, 216.125 + 462.375 + 9940 + (orTaxable - 125000) * 0.099, 1);
+  const shs = (orTaxable - 128000) * 0.01;
+  const pfa = (orTaxable - 125000) * 0.015 + (orTaxable - 250000) * 0.015;
+  near(a.local_income, shs + pfa + 50 + 312000 * 0.001);
+  near(a.property, property["38900"].rate.value * property["38900"].home_value.value);
+  assert.equal(a.sales, 0);
+  const local = b.components.find((c) => c.key === "local_income");
+  assert.equal(local.principalCity, "Portland");
+});
+
+test("burden: every pilot metro and state side, $30/hour: complete totals that add up", () => {
+  for (const [cbsa, m] of Object.entries(sales)) {
+    for (const state of Object.keys(m.states)) {
+      const b = run({ cbsa, state, wage: { hourly: 30 }, taxableSpending: 20000 });
+      assert.equal(b.total.complete, true, `${cbsa} ${state}`);
+      const sum = b.components.reduce((s, c) => s + c.amount, 0);
+      near(b.total.amount, sum);
+      assert.ok(b.stateAndLocal.amount < b.total.amount, `${cbsa} ${state}`);
+      assert.equal(b.context.stateIsDefault, state === metros[cbsa].default_state);
+    }
+  }
+});
+
+test("burden: partial totals list what they leave out; lower bounds; uncovered and missing components", () => {
+  const noSpending = run({ cbsa: "42660", wage: { hourly: 30 } });
+  assert.equal(noSpending.total.complete, false);
+  assert.deepEqual(noSpending.total.excludes, [{ key: "sales", status: "needs_input" }]);
+  assert.deepEqual(noSpending.stateAndLocal.excludes, [{ key: "sales", status: "needs_input" }]);
+
+  const ny = run({ cbsa: "35620", wage: { hourly: 30 }, housing: { tenure: "own" }, taxableSpending: 20000 });
+  assert.equal(ny.total.lowerBound, true);
+  assert.equal(run({ cbsa: "35620", wage: { hourly: 30 }, taxableSpending: 20000 }).total.lowerBound, false); // renter
+
+  const chicago = run({ cbsa: "16980", wage: { hourly: 30 }, taxableSpending: 20000 }); // IL table done; local and sales not yet
+  assert.deepEqual(chicago.total.excludes, [{ key: "local_income", status: "not_yet_covered" }, { key: "sales", status: "not_yet_covered" }]);
+  near(amounts(chicago).state_income, (62400 - 2925) * 0.0495);
+
+  const pr = run({ cbsa: "10380", wage: { hourly: 20 } });              // Aguadilla, PR
+  assert.deepEqual(pr.total.excludes.map((e) => [e.key, e.status]),
+    [["state_income", "missing"], ["local_income", "not_yet_covered"], ["sales", "not_yet_covered"]]);
+
+  const median = run({ cbsa: "19820", taxableSpending: 0 });            // Detroit, no wage entered
+  assert.equal(median.context.wage.source, "metro_median");
+  assert.equal(run({ cbsa: "37980", state: "DE", wage: { hourly: 30 } }).context.stateIsDefault, false);
+  assert.throws(() => run({ cbsa: "18140", state: "IN", wage: { hourly: 30 } }), /not one of/);
 });

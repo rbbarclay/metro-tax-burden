@@ -62,6 +62,7 @@ Estimate the total state and local tax burden a household would pay in each U.S.
   - `pipeline/local_tax.py` writes `web/data/local_tax.json`: per pilot metro and state side, the principal city (first title city in that state per OMB List 2: Wilmington for DE, Camden for NJ, none for Philadelphia's MD side), the applicable jurisdictions with weights (1 for statewide or principal-city taxes; county population share for county taxes) and status `listed` / `none_listed`.
   - `localTableTax` and `localIncomeTax(tables, side, wage, status, stateTaxable)` in `web/calc.js`; state-taxable-income bases take the state's `taxableIncome` (Oregon's needs federal tax, M6).
   - Louisville, Kansas City MO and Wilmington came from documents the user downloaded (the sites block automated fetches). Still to confirm: Columbus City Schools has no school district income tax.
+- **M6 burden calculation (2026-12-07):** `burden(inputs, data)` in `web/calc.js` combines the parts: wage (entered or metro median), federal income tax and FICA, state income tax (given the federal tax, for Oregon), local income tax (on the state's taxable income where the table says so, so federal -> Oregon -> Portland's SHS/PFA/Arts taxes chain), property tax and sales tax. Each component has an amount and a status (`ok`, `needs_input`, `not_yet_covered`, `missing`) plus flags (`lowerBound`, `approximate`, `principalCity`). Returns a full `total` and a `stateAndLocal` subtotal, each with amount, effective rate, hours per month, `complete`, `excludes` and `lowerBound`, and a `context` (state used and whether it's the default, wage and its source, filing status, one earner, housing, tax year 2026, ACS 2025, tier `scenario`). Tests: Columbus and Portland worked by hand, every pilot metro and state side, and partial / lower-bound / uncovered / Puerto Rico cases.
 - Check tables and rebuild the site bundle: `.venv/bin/python pipeline/taxtables.py --build` (add `--update-snapshot` after a deliberate table change)
 - Build property tax: `.venv/bin/python pipeline/property_tax.py` (downloads the ACS files on first run)
 - Build sales tax: `.venv/bin/python pipeline/sales_tax.py` (downloads the rate and population files on first run; needs List 1 from the metros build)
@@ -91,6 +92,7 @@ Full list in plan section 13. In short:
 - **Prior-year fallback (decided 2026-11-20):** where a state hasn't published a 2026 figure, the 2025 figure is used as is and labeled; each value records its year (plan 13.12, amends 13.4).
 - **Tax tables are hand-entered YAML (decided 2026-11-20),** not downloaded, because tax law comes as PDFs, worksheets and statutes. YAML lets each figure carry a comment citing its page or line. The pipeline validates them and hashes their parsed content for the snapshot test.
 - **Top-coded property taxes (decided 2026-12-01):** where the Census reports a metro's median taxes paid only as "$10,000 or more" (2025: New York, San Jose), the rate is shown as a lower bound, $10,000 ÷ median home value, with status `lower_bound` and its own method. `propertyTax` returns `lowerBound: true`, and the site must show the amount as "at least $X" with a note that the Census caps reported taxes at $10,000. An exception to showing special values as missing, because the bound is what the data says.
+- **Partial totals and a state-and-local subtotal (decided 2026-12-07):** when a component has no amount (sales tax before spending is entered, a component not yet covered, missing data), totals are shown for what is available and labeled with what they leave out; a lower-bound property tax makes them "at least". Besides the full total (federal + FICA + state + local + property + sales, build plan M6), a state-and-local subtotal (state, local, property, sales) gets its own effective rate and hours, since the site's purpose is state and local burden; this adds to the build plan's single total. Hours of work per month = annual total ÷ 12 ÷ hourly wage.
 - **Privacy:** user inputs never leave the browser or go into URLs.
 - **License:** MIT for code; data under each source's terms (DATA.md).
 - **Hosting:** GitHub Pages via `.github/workflows/pages.yml`, tests first, publishing `web/` without tests and `package.json`.
@@ -107,8 +109,9 @@ Full list in plan section 13. In short:
 - [x] M3: Property tax (ACS B25103 ÷ B25077), all 393 metros (New York and San Jose as lower bounds)
 - [x] M4: Sales tax, pilot metros
 - [x] M5: Local income tax, pilot metros
-- [ ] M6: Burden calculation
+- [x] M6: Burden calculation
 - [ ] M7: Front end and methodology page
+  - Show partial totals with what they leave out (e.g. "excludes sales tax: enter taxable spending"), the state-and-local subtotal beside the full total, and "at least" for lower-bound totals.
   - Label city taxes "principal city rate; suburbs may differ"; show "none listed" where no local tax applies.
   - Label sales tax as an approximation when `approximate`; show "Enter taxable spending to calculate" until spending is entered.
   - Show `lowerBound` property tax as "at least $X" with the Census $10,000 cap note; list the lower-bound metros on the methodology page.
