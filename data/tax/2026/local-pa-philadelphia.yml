@@ -1,0 +1,27 @@
+# Philadelphia Wage Tax, resident rate, tax year 2026. Base: wages ("All employed Philadelphia residents owe the Wage
+#   Tax, regardless of where they work"; it "applies to payments that a person receives from an employer in return
+#   for work or services").
+# Rates: City of Philadelphia, Wage Tax (employers) page (fetched 2026-12-07), rate table: "July 1, 2026 | 3.735% |
+#   3.425%"; "July 1, 2025 | 3.74% | 3.43%" (effective date | resident | non-resident).
+# 2026 rate: half the year at 3.74% and half at 3.735% (decided 2026-12-07): 3.7375%, labeled estimated.
+# Philadelphia residents owe no separate PA earned income tax and the city levies no Local Services Tax.
+kind: local_income_tax
+jurisdiction: local:PA:philadelphia
+name: Philadelphia Wage Tax
+tax_year: 2026
+covers: {state: PA, level: city, place: "60000"}
+base: wages
+methods:
+  phl_wage_tax_2026_blend:
+    description: Average of Philadelphia's resident Wage Tax rates for January-June 2026 (3.74%, from July 1, 2025) and July-December 2026 (3.735%, from July 1, 2026).
+    as_of: "2026-07-01"
+    inputs:
+      - source: City of Philadelphia Department of Revenue
+        title: Wage Tax (employers), Tax rates
+        url: https://www.phila.gov/services/payments-assistance-taxes/business-taxes/wage-tax-employers/
+        license: City publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
+filing_status:
+  single:
+    brackets: {value: [{over: 0, rate: 0.037375}], tier: estimated, method: phl_wage_tax_2026_blend}
+  married_joint:
+    brackets: {value: [{over: 0, rate: 0.037375}], tier: estimated, method: phl_wage_tax_2026_blend}

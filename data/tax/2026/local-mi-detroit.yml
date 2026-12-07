@@ -1,0 +1,28 @@
+# Detroit city income tax, resident rate, 2026. Base: wages less personal exemptions.
+# Source: City of Detroit, Income Tax Information page (fetched 2026-12-07): "Income tax rates for the calendar year
+#   2013 and subsequent years are as follows, unless otherwise notified: ... Resident Individuals: 2.4%"; "Personal
+#   Exemptions: Effective tax year 2005, personal tax exemptions reduced from $750 to $600." No later change is posted,
+#   so 2.4% and $600 per exemption (two on a joint return) are used. RECHECK against the 2026 Detroit return
+#   (michigan.gov, which now administers the tax, refuses automated fetches).
+kind: local_income_tax
+jurisdiction: local:MI:detroit
+name: Detroit city income tax
+tax_year: 2026
+covers: {state: MI, level: city, place: "22000"}
+base: wages
+methods:
+  detroit_income_tax:
+    description: Detroit's 2.4% resident income tax (2013 and later) and $600 personal exemption per person (since 2005), City of Detroit.
+    as_of: "2026-12-07"
+    inputs:
+      - source: City of Detroit
+        title: Income Tax Information
+        url: https://detroitmi.gov/taxonomy/term/2286
+        license: City publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
+filing_status:
+  single:
+    exemption: {value: 600, tier: observed, method: detroit_income_tax}
+    brackets: {value: [{over: 0, rate: 0.024}], tier: observed, method: detroit_income_tax}
+  married_joint:
+    exemption: {value: 1200, tier: observed, method: detroit_income_tax}   # 2 x $600
+    brackets: {value: [{over: 0, rate: 0.024}], tier: observed, method: detroit_income_tax}

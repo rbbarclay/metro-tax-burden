@@ -1,0 +1,431 @@
+{
+ "source": "Local income tax tables in tax-2026.json; U.S. Census Bureau population estimates and OMB principal cities",
+ "reference_period": "Tax year 2026; population July 1, 2025",
+ "as_of": "2026-12-07",
+ "attribution": "Sources: local and state tax agencies; U.S. Census Bureau",
+ "methods": {
+  "local_statewide": {
+   "description": "A local-income-type tax levied on every resident of the state; applies in full.",
+   "inputs": [
+    {
+     "source": "U.S. Census Bureau",
+     "url": "https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx",
+     "license": "U.S. government work (17 U.S.C. § 105); cite the U.S. Census Bureau and OMB"
+    }
+   ],
+   "as_of": "2023-07"
+  },
+  "local_county_population_share": {
+   "description": "County tax weighted by the county's share of the metro's population in that state (Census Vintage 2025 county estimates). The weighted amount approximates a typical resident's; the tax in a given county differs.",
+   "inputs": [
+    {
+     "source": "U.S. Census Bureau",
+     "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+     "license": "U.S. government work (17 U.S.C. § 105); cite the U.S. Census Bureau"
+    }
+   ],
+   "as_of": "2025"
+  },
+  "local_principal_city": {
+   "description": "City tax applied at the principal city's rate for the whole state side of the metro: principal city rate; suburbs may differ (plan 13.8). The principal city is the first city in the metro's title in that state (OMB List 2, July 2023).",
+   "inputs": [
+    {
+     "source": "U.S. Census Bureau",
+     "url": "https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list2_2023.xlsx",
+     "license": "U.S. government work (17 U.S.C. § 105); cite the U.S. Census Bureau and OMB"
+    }
+   ],
+   "as_of": "2023-07"
+  }
+ },
+ "metros": {
+  "35620": {
+   "name": "New York-Newark-Jersey City, NY-NJ",
+   "states": {
+    "NY": {
+     "principal_city": {
+      "name": "New York",
+      "place": "51000"
+     },
+     "status": "listed",
+     "jurisdictions": [
+      {
+       "jurisdiction": "local:NY:new-york-city",
+       "name": "New York City personal income tax",
+       "level": "city",
+       "weight": {
+        "value": 1,
+        "tier": "estimated",
+        "method": "local_principal_city"
+       }
+      }
+     ]
+    },
+    "NJ": {
+     "principal_city": {
+      "name": "Newark",
+      "place": "51000"
+     },
+     "status": "none_listed",
+     "jurisdictions": []
+    }
+   }
+  },
+  "37980": {
+   "name": "Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",
+   "states": {
+    "PA": {
+     "principal_city": {
+      "name": "Philadelphia",
+      "place": "60000"
+     },
+     "status": "listed",
+     "jurisdictions": [
+      {
+       "jurisdiction": "local:PA:philadelphia",
+       "name": "Philadelphia Wage Tax",
+       "level": "city",
+       "weight": {
+        "value": 1,
+        "tier": "estimated",
+        "method": "local_principal_city"
+       }
+      }
+     ]
+    },
+    "NJ": {
+     "principal_city": {
+      "name": "Camden",
+      "place": "10000"
+     },
+     "status": "none_listed",
+     "jurisdictions": []
+    },
+    "DE": {
+     "principal_city": {
+      "name": "Wilmington",
+      "place": "77580"
+     },
+     "status": "none_listed",
+     "jurisdictions": []
+    },
+    "MD": {
+     "principal_city": null,
+     "status": "listed",
+     "jurisdictions": [
+      {
+       "jurisdiction": "local:MD:cecil-county",
+       "name": "Cecil County local income tax",
+       "level": "county",
+       "weight": {
+        "value": 1.0,
+        "tier": "estimated",
+        "method": "local_county_population_share"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "18140": {
+   "name": "Columbus, OH",
+   "states": {
+    "OH": {
+     "principal_city": {
+      "name": "Columbus",
+      "place": "18000"
+     },
+     "status": "listed",
+     "jurisdictions": [
+      {
+       "jurisdiction": "local:OH:columbus",
+       "name": "Columbus municipal income tax",
+       "level": "city",
+       "weight": {
+        "value": 1,
+        "tier": "estimated",
+        "method": "local_principal_city"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "19820": {
+   "name": "Detroit-Warren-Dearborn, MI",
+   "states": {
+    "MI": {
+     "principal_city": {
+      "name": "Detroit",
+      "place": "22000"
+     },
+     "status": "listed",
+     "jurisdictions": [
+      {
+       "jurisdiction": "local:MI:detroit",
+       "name": "Detroit city income tax",
+       "level": "city",
+       "weight": {
+        "value": 1,
+        "tier": "estimated",
+        "method": "local_principal_city"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "12580": {
+   "name": "Baltimore-Columbia-Towson, MD",
+   "states": {
+    "MD": {
+     "principal_city": {
+      "name": "Baltimore",
+      "place": "04000"
+     },
+     "status": "listed",
+     "jurisdictions": [
+      {
+       "jurisdiction": "local:MD:anne-arundel-county",
+       "name": "Anne Arundel County local income tax",
+       "level": "county",
+       "weight": {
+        "value": 0.211136,
+        "tier": "estimated",
+        "method": "local_county_population_share"
+       }
+      },
+      {
+       "jurisdiction": "local:MD:baltimore-city",
+       "name": "Baltimore City local income tax",
+       "level": "county",
+       "weight": {
+        "value": 0.199454,
+        "tier": "estimated",
+        "method": "local_county_population_share"
+       }
+      },
+      {
+       "jurisdiction": "local:MD:baltimore-county",
+       "name": "Baltimore County local income tax",
+       "level": "county",
+       "weight": {
+        "value": 0.296611,
+        "tier": "estimated",
+        "method": "local_county_population_share"
+       }
+      },
+      {
+       "jurisdiction": "local:MD:carroll-county",
+       "name": "Carroll County local income tax",
+       "level": "county",
+       "weight": {
+        "value": 0.061823,
+        "tier": "estimated",
+        "method": "local_county_population_share"
+       }
+      },
+      {
+       "jurisdiction": "local:MD:harford-county",
+       "name": "Harford County local income tax",
+       "level": "county",
+       "weight": {
+        "value": 0.093235,
+        "tier": "estimated",
+        "method": "local_county_population_share"
+       }
+      },
+      {
+       "jurisdiction": "local:MD:howard-county",
+       "name": "Howard County local income tax",
+       "level": "county",
+       "weight": {
+        "value": 0.118688,
+        "tier": "estimated",
+        "method": "local_county_population_share"
+       }
+      },
+      {
+       "jurisdiction": "local:MD:queen-annes-county",
+       "name": "Queen Anne's County local income tax",
+       "level": "county",
+       "weight": {
+        "value": 0.019053,
+        "tier": "estimated",
+        "method": "local_county_population_share"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "31140": {
+   "name": "Louisville/Jefferson County, KY-IN",
+   "states": {
+    "KY": {
+     "principal_city": {
+      "name": "Louisville/Jefferson County",
+      "place": "48006"
+     },
+     "status": "none_listed",
+     "jurisdictions": []
+    },
+    "IN": {
+     "principal_city": null,
+     "status": "listed",
+     "jurisdictions": [
+      {
+       "jurisdiction": "local:IN:clark-county",
+       "name": "Clark County local income tax",
+       "level": "county",
+       "weight": {
+        "value": 0.463539,
+        "tier": "estimated",
+        "method": "local_county_population_share"
+       }
+      },
+      {
+       "jurisdiction": "local:IN:floyd-county",
+       "name": "Floyd County local income tax",
+       "level": "county",
+       "weight": {
+        "value": 0.291919,
+        "tier": "estimated",
+        "method": "local_county_population_share"
+       }
+      },
+      {
+       "jurisdiction": "local:IN:harrison-county",
+       "name": "Harrison County local income tax",
+       "level": "county",
+       "weight": {
+        "value": 0.143687,
+        "tier": "estimated",
+        "method": "local_county_population_share"
+       }
+      },
+      {
+       "jurisdiction": "local:IN:washington-county",
+       "name": "Washington County local income tax",
+       "level": "county",
+       "weight": {
+        "value": 0.100855,
+        "tier": "estimated",
+        "method": "local_county_population_share"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "28140": {
+   "name": "Kansas City, MO-KS",
+   "states": {
+    "MO": {
+     "principal_city": {
+      "name": "Kansas City",
+      "place": "38000"
+     },
+     "status": "none_listed",
+     "jurisdictions": []
+    },
+    "KS": {
+     "principal_city": {
+      "name": "Kansas City",
+      "place": "36000"
+     },
+     "status": "none_listed",
+     "jurisdictions": []
+    }
+   }
+  },
+  "38900": {
+   "name": "Portland-Vancouver-Hillsboro, OR-WA",
+   "states": {
+    "OR": {
+     "principal_city": {
+      "name": "Portland",
+      "place": "59000"
+     },
+     "status": "listed",
+     "jurisdictions": [
+      {
+       "jurisdiction": "local:OR:metro-shs",
+       "name": "Metro Supportive Housing Services income tax",
+       "level": "city",
+       "weight": {
+        "value": 1,
+        "tier": "estimated",
+        "method": "local_principal_city"
+       }
+      },
+      {
+       "jurisdiction": "local:OR:multnomah-pfa",
+       "name": "Multnomah County Preschool for All income tax",
+       "level": "city",
+       "weight": {
+        "value": 1,
+        "tier": "estimated",
+        "method": "local_principal_city"
+       }
+      },
+      {
+       "jurisdiction": "local:OR:portland-arts",
+       "name": "Portland Arts Tax",
+       "level": "city",
+       "weight": {
+        "value": 1,
+        "tier": "estimated",
+        "method": "local_principal_city"
+       }
+      },
+      {
+       "jurisdiction": "local:OR:statewide-transit",
+       "name": "Oregon statewide transit tax",
+       "level": "state",
+       "weight": {
+        "value": 1,
+        "tier": "observed",
+        "method": "local_statewide"
+       }
+      }
+     ]
+    },
+    "WA": {
+     "principal_city": {
+      "name": "Vancouver",
+      "place": "74060"
+     },
+     "status": "none_listed",
+     "jurisdictions": []
+    }
+   }
+  },
+  "42660": {
+   "name": "Seattle-Tacoma-Bellevue, WA",
+   "states": {
+    "WA": {
+     "principal_city": {
+      "name": "Seattle",
+      "place": "63000"
+     },
+     "status": "none_listed",
+     "jurisdictions": []
+    }
+   }
+  },
+  "26420": {
+   "name": "Houston-Pasadena-The Woodlands, TX",
+   "states": {
+    "TX": {
+     "principal_city": {
+      "name": "Houston",
+      "place": "35000"
+     },
+     "status": "none_listed",
+     "jurisdictions": []
+    }
+   }
+  }
+ }
+}

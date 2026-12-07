@@ -53,7 +53,27 @@ the site labels it. Without `year`, a value is for the table's tax year.
       single: {additional_medicare_threshold: <value>}
       married_joint: {...}
 
-Sales, local and property kinds are added in the milestones that need them.
+    kind: local_income_tax
+    jurisdiction: local:<state>:<name>      # e.g. local:NY:new-york-city
+    name: New York City personal income tax
+    covers: {state: NY, level: city, place: "51000"}    # Census place FIPS
+            # or {state: MD, level: county, counties: ["003"]} (county FIPS)
+            # or {state: OR, level: state} (every resident of the state)
+    base: state_taxable_income              # or wages
+    filing_status:
+      single:
+        brackets: {...as for income_tax...}  # may be empty
+        exemption: {...}                     # optional, wages base only: subtracted from wages
+        flat_amount: {...}                   # optional: dollars owed on top of the brackets
+        flat_amount_income_floor: {...}      # optional: flat_amount owed only when the base is at least this
+      married_joint: {...}
+
+A local tax's base is the wage, or the state's taxable income as computed by
+the state's income_tax table (NYC, Maryland and Indiana counties, Oregon's
+Metro and Multnomah taxes). Which metros a local tax applies to, and with what
+population weight, is decided by pipeline/local_tax.py, not here.
+
+Sales and property data are built by their own pipeline modules.
 
 The site reads one JSON bundle per tax year, web/data/tax-<year>.json, keyed by
 jurisdiction and kind. It is generated with `--build` and must stay in sync
@@ -170,7 +190,44 @@ def _check_fica(label: str, t: dict, methods: dict) -> list[str]:
     return errors
 
 
-KIND_CHECKS = {"income_tax": _check_income_tax, "fica": _check_fica}
+LOCAL_LEVELS = ("city", "county", "state")
+LOCAL_BASES = ("wages", "state_taxable_income")
+
+
+def _check_local_income_tax(label: str, t: dict, methods: dict) -> list[str]:
+    errors = []
+    if not str(t.get("name", "")).strip():
+        errors.append(f"{label}: missing name")
+    if t.get("base") not in LOCAL_BASES:
+        errors.append(f"{label}: base must be one of {', '.join(LOCAL_BASES)}")
+    c = t.get("covers")
+    if not isinstance(c, dict) or c.get("level") not in LOCAL_LEVELS or not str(c.get("state", "")).strip():
+        errors.append(f"{label}: covers needs a state and a level ({', '.join(LOCAL_LEVELS)})")
+    elif c["level"] == "city" and not (isinstance(c.get("place"), str) and len(c["place"]) == 5):
+        errors.append(f"{label}: a city covers one 5-digit Census place code")
+    elif c["level"] == "county" and not (isinstance(c.get("counties"), list) and c["counties"]
+                                         and all(isinstance(x, str) and len(x) == 3 for x in c["counties"])):
+        errors.append(f"{label}: a county covers a list of 3-digit county FIPS codes")
+    if isinstance(c, dict) and t.get("jurisdiction", "").split(":")[:2] != ["local", c.get("state")]:
+        errors.append(f"{label}: jurisdiction must start with local:{c.get('state')}:")
+    fs = t.get("filing_status")
+    if not isinstance(fs, dict) or set(fs) != set(FILING_STATUSES):
+        return errors + [f"{label}: filing_status must have exactly {', '.join(FILING_STATUSES)}"]
+    for status in FILING_STATUSES:
+        where = f"{label} {status}"
+        entry = fs[status] if isinstance(fs[status], dict) else {}
+        errors += _check_brackets(f"{where}.brackets", entry.get("brackets"), methods)
+        for field in ("exemption", "flat_amount", "flat_amount_income_floor"):
+            if field in entry:
+                errors += _check_amount(f"{where}.{field}", entry[field], methods)
+        if "exemption" in entry and t.get("base") != "wages":
+            errors.append(f"{where}: exemption applies only to a wages base")
+        if "flat_amount_income_floor" in entry and "flat_amount" not in entry:
+            errors.append(f"{where}: flat_amount_income_floor needs flat_amount")
+    return errors
+
+
+KIND_CHECKS = {"income_tax": _check_income_tax, "fica": _check_fica, "local_income_tax": _check_local_income_tax}
 
 
 def _is_number(x) -> bool:

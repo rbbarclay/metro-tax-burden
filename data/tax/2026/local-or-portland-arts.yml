@@ -1,0 +1,30 @@
+# Portland Arts Education and Access Income Tax ("Arts Tax"), tax year 2026. A flat amount, owed by residents age 18 and
+#   older who file an Oregon return and meet the income threshold.
+# Source: City of Portland Revenue Division, Arts Tax page (fetched 2026-12-07): "New tax rates: $50 for single filers and
+#   $100 for joint filers"; thresholds "$20,000 in Oregon taxable income if filing as single or married filing separately"
+#   and "$40,000 in Oregon taxable income if filing as married filing jointly". Ordinance 192185 made these changes for 2026
+#   (the $35 tax and $1,000 / poverty-guideline tests applied 2012-2025).
+kind: local_income_tax
+jurisdiction: local:OR:portland-arts
+name: Portland Arts Tax
+tax_year: 2026
+covers: {state: OR, level: city, place: "59000"}
+base: state_taxable_income
+methods:
+  portland_arts_2026:
+    description: Portland Arts Tax for 2026, $50 single / $100 joint, owed at Oregon taxable income of at least $20,000 / $40,000 (Ordinance 192185).
+    as_of: "2026-12-07"
+    inputs:
+      - source: City of Portland Revenue Division
+        title: Arts Tax
+        url: https://www.portland.gov/revenue/arts-tax
+        license: City publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
+filing_status:
+  single:
+    brackets: {value: [], tier: observed, method: portland_arts_2026}
+    flat_amount: {value: 50, tier: observed, method: portland_arts_2026}
+    flat_amount_income_floor: {value: 20000, tier: observed, method: portland_arts_2026}
+  married_joint:
+    brackets: {value: [], tier: observed, method: portland_arts_2026}
+    flat_amount: {value: 100, tier: observed, method: portland_arts_2026}
+    flat_amount_income_floor: {value: 40000, tier: observed, method: portland_arts_2026}

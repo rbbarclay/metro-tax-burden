@@ -1,0 +1,26 @@
+# Metro Supportive Housing Services (SHS) personal income tax, tax year 2026. Base: Oregon (Metro) taxable income.
+# Source: City of Portland Revenue Division, Personal tax page (fetched 2026-12-07): "The Metro Supportive Housing Services
+#   (SHS) personal income tax rate is 1% on Metro taxable income over the tax year's income threshold shown for your filing
+#   status." Thresholds table: "2026 $128,000 / $205,000" (single / joint); "Beginning in tax year 2026, these income
+#   exemption thresholds will be adjusted annually for inflation".
+# Applied to residents of Portland, the principal city (plan 13.8); the tax covers the Metro district, which includes Portland.
+kind: local_income_tax
+jurisdiction: local:OR:metro-shs
+name: Metro Supportive Housing Services income tax
+tax_year: 2026
+covers: {state: OR, level: city, place: "59000"}
+base: state_taxable_income
+methods:
+  metro_shs_2026:
+    description: Metro SHS tax, 1% of Oregon taxable income over $128,000 single / $205,000 joint for 2026 (City of Portland Revenue Division).
+    as_of: "2026-12-07"
+    inputs:
+      - source: City of Portland Revenue Division
+        title: Personal tax (Metro SHS and Multnomah County PFA)
+        url: https://www.portland.gov/revenue/personal-tax
+        license: City publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
+filing_status:
+  single:
+    brackets: {value: [{over: 0, rate: 0}, {over: 128000, rate: 0.01}], tier: observed, method: metro_shs_2026}
+  married_joint:
+    brackets: {value: [{over: 0, rate: 0}, {over: 205000, rate: 0.01}], tier: observed, method: metro_shs_2026}

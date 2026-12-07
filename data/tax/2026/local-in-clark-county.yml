@@ -1,0 +1,24 @@
+# Clark County local income tax (Indiana), 2026. Base: the state taxable income (adjusted gross income less exemptions):
+#   "The taxable income ... is the amount on which state and county tax should be calculated."
+# Rate: Indiana DOR Departmental Notice #1 (R47 / 10-26), "Indiana County Tax Rates: Effective Oct. 1, 2026":
+#   "Clark 10 0.02" (no asterisk, so unchanged since the Jan. 1, 2026 notice). Fetched 2026-12-07.
+kind: local_income_tax
+jurisdiction: local:IN:clark-county
+name: Clark County local income tax
+tax_year: 2026
+covers: {state: IN, level: county, counties: ["019"]}
+base: state_taxable_income
+methods:
+  in_dn01_2026:
+    description: Indiana county local income tax rates for 2026, Departmental Notice #1, applied to the state taxable income.
+    as_of: "2026-10-01"
+    inputs:
+      - source: Indiana Department of Revenue
+        title: "Departmental Notice #1, How to Compute Withholding for State and County Income Tax (R47 / 10-26)"
+        url: https://www.in.gov/dor/files/dn01.pdf
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
+filing_status:
+  single:
+    brackets: {value: [{over: 0, rate: 0.02}], tier: observed, method: in_dn01_2026}
+  married_joint:
+    brackets: {value: [{over: 0, rate: 0.02}], tier: observed, method: in_dn01_2026}

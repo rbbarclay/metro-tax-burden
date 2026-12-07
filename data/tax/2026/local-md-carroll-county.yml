@@ -1,0 +1,23 @@
+# Carroll County local income tax (Maryland), tax year 2026. Base: Maryland taxable net income (the state return's).
+# Rate: Department of Legislative Services, "Local Income Tax Rates in Maryland" (source: Office of the Comptroller),
+#   CY 2026 column: "Carroll ... 3.03%" (fetched 2026-12-07).
+kind: local_income_tax
+jurisdiction: local:MD:carroll-county
+name: Carroll County local income tax
+tax_year: 2026
+covers: {state: MD, level: county, counties: ["013"]}
+base: state_taxable_income
+methods:
+  md_dls_local_rates_2026:
+    description: Maryland county local income tax rates for calendar year 2026 (Department of Legislative Services, from the Comptroller), applied to Maryland taxable net income.
+    as_of: "2026"
+    inputs:
+      - source: Maryland Department of Legislative Services
+        title: Local Income Tax Rates in Maryland, CY 2022-CY 2026 (County Local Tax Rates 2026)
+        url: https://dls.maryland.gov/pubs/prod/NoPblTabPDF/2026CountyLocalTaxRates.pdf
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
+filing_status:
+  single:
+    brackets: {value: [{over: 0, rate: 0.0303}], tier: observed, method: md_dls_local_rates_2026}
+  married_joint:
+    brackets: {value: [{over: 0, rate: 0.0303}], tier: observed, method: md_dls_local_rates_2026}

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { bracketTax, taxableIncome, incomeTax, fica, wageFor, recaptureTax, propertyTax, salesTax } from "../calc.js";
+import { bracketTax, taxableIncome, incomeTax, fica, wageFor, recaptureTax, propertyTax, salesTax, localTableTax, localIncomeTax } from "../calc.js";
 
 const bundle = JSON.parse(readFileSync(new URL("../data/tax-2026.json", import.meta.url), "utf8"));
 const federal = bundle.tables.US.income_tax;
@@ -299,4 +299,44 @@ test("sales_tax.json: each pilot metro has a rate for every state it spans, with
   assert.ok(ny.NY.rate.value > 0.08375 && ny.NY.rate.value < 0.08875); // Pub. 718: 8 3/8% to 8 7/8%
   assert.equal(ny.NJ.rate.value, 0.06625);
   assert.ok(sales["26420"].states.TX.rate.value <= 0.0825); // Texas combined cap
+});
+
+// ---- Local income tax (plan 11.5, 13.8).
+const local = JSON.parse(readFileSync(new URL("../data/local_tax.json", import.meta.url), "utf8")).metros;
+const localTable = (j) => bundle.tables[j].local_income_tax;
+
+test("localTableTax: NYC schedule on NY taxable income, against the IT-201 rate schedule rows", () => {
+  const nyc = localTable("local:NY:new-york-city");
+  near(localTableTax(nyc, 0, "single", 60000), 1813 + 10000 * 0.03876);
+  within(localTableTax(nyc, 0, "married_joint", 45000), 1545, 1); // the schedule rounds its bases
+  near(localTableTax(nyc, 0, "single", 10000), 307.8);
+  assert.throws(() => localTableTax(nyc, 50000, "single"), /pass stateTaxable/);
+});
+
+test("localTableTax: wage taxes, Detroit's exemption, the Arts Tax floor and the transit tax", () => {
+  near(localTableTax(localTable("local:MI:detroit"), 50000, "single"), (50000 - 600) * 0.024);
+  near(localTableTax(localTable("local:MI:detroit"), 50000, "married_joint"), (50000 - 1200) * 0.024);
+  near(localTableTax(localTable("local:PA:philadelphia"), 80000, "single"), 80000 * 0.037375);
+  const arts = localTable("local:OR:portland-arts");
+  assert.equal(localTableTax(arts, 0, "single", 19999), 0);
+  assert.equal(localTableTax(arts, 0, "single", 20000), 50);
+  assert.equal(localTableTax(arts, 0, "married_joint", 40000), 100);
+  near(localTableTax(localTable("local:OR:statewide-transit"), 70000, "single"), 70);
+  near(localTableTax(localTable("local:OR:metro-shs"), 0, "single", 150000), 220);
+  near(localTableTax(localTable("local:OR:multnomah-pfa"), 0, "married_joint", 450000), 200000 * 0.015 + 50000 * 0.03);
+});
+
+test("localIncomeTax: weighted county taxes (Baltimore), principal city (Columbus), none listed (Houston)", () => {
+  const baltimore = local["12580"].states.MD;
+  const weights = baltimore.jurisdictions.reduce((s, j) => s + j.weight.value, 0);
+  assert.ok(Math.abs(weights - 1) < 1e-5, `weights sum ${weights}`);
+  const result = localIncomeTax(bundle.tables, baltimore, 60000, "single", 50000);
+  // Every Baltimore-area county is at 3.03%-3.20% on $50,000 (Anne Arundel 2.7%/2.94%)
+  assert.ok(result.total > 50000 * 0.029 && result.total < 50000 * 0.032, `${result.total}`);
+  assert.equal(result.noneListed, false);
+  const columbus = localIncomeTax(bundle.tables, local["18140"].states.OH, 60000, "single");
+  near(columbus.total, 1500);
+  assert.equal(columbus.items[0].weight, 1);
+  const houston = localIncomeTax(bundle.tables, local["26420"].states.TX, 60000, "single");
+  assert.deepEqual(houston, { total: 0, items: [], noneListed: true });
 });

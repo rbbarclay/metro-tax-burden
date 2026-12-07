@@ -204,6 +204,1209 @@
     "tax_year": 2026
    }
   },
+  "local:IN:clark-county": {
+   "local_income_tax": {
+    "base": "state_taxable_income",
+    "covers": {
+     "counties": [
+      "019"
+     ],
+     "level": "county",
+     "state": "IN"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "in_dn01_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.02
+        }
+       ]
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "in_dn01_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.02
+        }
+       ]
+      }
+     }
+    },
+    "jurisdiction": "local:IN:clark-county",
+    "kind": "local_income_tax",
+    "methods": {
+     "in_dn01_2026": {
+      "as_of": "2026-10-01",
+      "description": "Indiana county local income tax rates for 2026, Departmental Notice",
+      "inputs": [
+       {
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "Indiana Department of Revenue",
+        "title": "Departmental Notice #1, How to Compute Withholding for State and County Income Tax (R47 / 10-26)",
+        "url": "https://www.in.gov/dor/files/dn01.pdf"
+       }
+      ]
+     }
+    },
+    "name": "Clark County local income tax",
+    "tax_year": 2026
+   }
+  },
+  "local:IN:floyd-county": {
+   "local_income_tax": {
+    "base": "state_taxable_income",
+    "covers": {
+     "counties": [
+      "043"
+     ],
+     "level": "county",
+     "state": "IN"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "in_dn01_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.0189
+        }
+       ]
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "in_dn01_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.0189
+        }
+       ]
+      }
+     }
+    },
+    "jurisdiction": "local:IN:floyd-county",
+    "kind": "local_income_tax",
+    "methods": {
+     "in_dn01_2026": {
+      "as_of": "2026-10-01",
+      "description": "Indiana county local income tax rates for 2026, Departmental Notice",
+      "inputs": [
+       {
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "Indiana Department of Revenue",
+        "title": "Departmental Notice #1, How to Compute Withholding for State and County Income Tax (R47 / 10-26)",
+        "url": "https://www.in.gov/dor/files/dn01.pdf"
+       }
+      ]
+     }
+    },
+    "name": "Floyd County local income tax",
+    "tax_year": 2026
+   }
+  },
+  "local:IN:harrison-county": {
+   "local_income_tax": {
+    "base": "state_taxable_income",
+    "covers": {
+     "counties": [
+      "061"
+     ],
+     "level": "county",
+     "state": "IN"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "in_dn01_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.01
+        }
+       ]
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "in_dn01_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.01
+        }
+       ]
+      }
+     }
+    },
+    "jurisdiction": "local:IN:harrison-county",
+    "kind": "local_income_tax",
+    "methods": {
+     "in_dn01_2026": {
+      "as_of": "2026-10-01",
+      "description": "Indiana county local income tax rates for 2026, Departmental Notice",
+      "inputs": [
+       {
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "Indiana Department of Revenue",
+        "title": "Departmental Notice #1, How to Compute Withholding for State and County Income Tax (R47 / 10-26)",
+        "url": "https://www.in.gov/dor/files/dn01.pdf"
+       }
+      ]
+     }
+    },
+    "name": "Harrison County local income tax",
+    "tax_year": 2026
+   }
+  },
+  "local:IN:washington-county": {
+   "local_income_tax": {
+    "base": "state_taxable_income",
+    "covers": {
+     "counties": [
+      "175"
+     ],
+     "level": "county",
+     "state": "IN"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "in_dn01_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.02
+        }
+       ]
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "in_dn01_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.02
+        }
+       ]
+      }
+     }
+    },
+    "jurisdiction": "local:IN:washington-county",
+    "kind": "local_income_tax",
+    "methods": {
+     "in_dn01_2026": {
+      "as_of": "2026-10-01",
+      "description": "Indiana county local income tax rates for 2026, Departmental Notice",
+      "inputs": [
+       {
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "Indiana Department of Revenue",
+        "title": "Departmental Notice #1, How to Compute Withholding for State and County Income Tax (R47 / 10-26)",
+        "url": "https://www.in.gov/dor/files/dn01.pdf"
+       }
+      ]
+     }
+    },
+    "name": "Washington County local income tax",
+    "tax_year": 2026
+   }
+  },
+  "local:MD:anne-arundel-county": {
+   "local_income_tax": {
+    "base": "state_taxable_income",
+    "covers": {
+     "counties": [
+      "003"
+     ],
+     "level": "county",
+     "state": "MD"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "md_aa_graduated",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.027
+        },
+        {
+         "over": 75000,
+         "rate": 0.0294
+        },
+        {
+         "over": 480000,
+         "rate": 0.032
+        }
+       ],
+       "year": 2025
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "md_aa_graduated",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.027
+        },
+        {
+         "over": 50000,
+         "rate": 0.0294
+        },
+        {
+         "over": 400000,
+         "rate": 0.032
+        }
+       ],
+       "year": 2025
+      }
+     }
+    },
+    "jurisdiction": "local:MD:anne-arundel-county",
+    "kind": "local_income_tax",
+    "methods": {
+     "md_aa_graduated": {
+      "as_of": "2026-01",
+      "description": "Anne Arundel County's graduated local income tax (2.70% / 2.94% / 3.20%) on Maryland taxable net income, from the 2026 Maryland Employer Withholding Guide.",
+      "inputs": [
+       {
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "Comptroller of Maryland",
+        "title": "2026 Maryland Employer Withholding Guide, p. 9",
+        "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/withholding/2026/withholding-guide.pdf"
+       }
+      ]
+     }
+    },
+    "name": "Anne Arundel County local income tax",
+    "tax_year": 2026
+   }
+  },
+  "local:MD:baltimore-city": {
+   "local_income_tax": {
+    "base": "state_taxable_income",
+    "covers": {
+     "counties": [
+      "510"
+     ],
+     "level": "county",
+     "state": "MD"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "md_dls_local_rates_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.032
+        }
+       ]
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "md_dls_local_rates_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.032
+        }
+       ]
+      }
+     }
+    },
+    "jurisdiction": "local:MD:baltimore-city",
+    "kind": "local_income_tax",
+    "methods": {
+     "md_dls_local_rates_2026": {
+      "as_of": "2026",
+      "description": "Maryland county local income tax rates for calendar year 2026 (Department of Legislative Services, from the Comptroller), applied to Maryland taxable net income.",
+      "inputs": [
+       {
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "Maryland Department of Legislative Services",
+        "title": "Local Income Tax Rates in Maryland, CY 2022-CY 2026 (County Local Tax Rates 2026)",
+        "url": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/2026CountyLocalTaxRates.pdf"
+       }
+      ]
+     }
+    },
+    "name": "Baltimore City local income tax",
+    "tax_year": 2026
+   }
+  },
+  "local:MD:baltimore-county": {
+   "local_income_tax": {
+    "base": "state_taxable_income",
+    "covers": {
+     "counties": [
+      "005"
+     ],
+     "level": "county",
+     "state": "MD"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "md_dls_local_rates_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.032
+        }
+       ]
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "md_dls_local_rates_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.032
+        }
+       ]
+      }
+     }
+    },
+    "jurisdiction": "local:MD:baltimore-county",
+    "kind": "local_income_tax",
+    "methods": {
+     "md_dls_local_rates_2026": {
+      "as_of": "2026",
+      "description": "Maryland county local income tax rates for calendar year 2026 (Department of Legislative Services, from the Comptroller), applied to Maryland taxable net income.",
+      "inputs": [
+       {
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "Maryland Department of Legislative Services",
+        "title": "Local Income Tax Rates in Maryland, CY 2022-CY 2026 (County Local Tax Rates 2026)",
+        "url": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/2026CountyLocalTaxRates.pdf"
+       }
+      ]
+     }
+    },
+    "name": "Baltimore County local income tax",
+    "tax_year": 2026
+   }
+  },
+  "local:MD:carroll-county": {
+   "local_income_tax": {
+    "base": "state_taxable_income",
+    "covers": {
+     "counties": [
+      "013"
+     ],
+     "level": "county",
+     "state": "MD"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "md_dls_local_rates_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.0303
+        }
+       ]
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "md_dls_local_rates_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.0303
+        }
+       ]
+      }
+     }
+    },
+    "jurisdiction": "local:MD:carroll-county",
+    "kind": "local_income_tax",
+    "methods": {
+     "md_dls_local_rates_2026": {
+      "as_of": "2026",
+      "description": "Maryland county local income tax rates for calendar year 2026 (Department of Legislative Services, from the Comptroller), applied to Maryland taxable net income.",
+      "inputs": [
+       {
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "Maryland Department of Legislative Services",
+        "title": "Local Income Tax Rates in Maryland, CY 2022-CY 2026 (County Local Tax Rates 2026)",
+        "url": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/2026CountyLocalTaxRates.pdf"
+       }
+      ]
+     }
+    },
+    "name": "Carroll County local income tax",
+    "tax_year": 2026
+   }
+  },
+  "local:MD:cecil-county": {
+   "local_income_tax": {
+    "base": "state_taxable_income",
+    "covers": {
+     "counties": [
+      "015"
+     ],
+     "level": "county",
+     "state": "MD"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "md_dls_local_rates_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.0274
+        }
+       ]
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "md_dls_local_rates_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.0274
+        }
+       ]
+      }
+     }
+    },
+    "jurisdiction": "local:MD:cecil-county",
+    "kind": "local_income_tax",
+    "methods": {
+     "md_dls_local_rates_2026": {
+      "as_of": "2026",
+      "description": "Maryland county local income tax rates for calendar year 2026 (Department of Legislative Services, from the Comptroller), applied to Maryland taxable net income.",
+      "inputs": [
+       {
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "Maryland Department of Legislative Services",
+        "title": "Local Income Tax Rates in Maryland, CY 2022-CY 2026 (County Local Tax Rates 2026)",
+        "url": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/2026CountyLocalTaxRates.pdf"
+       }
+      ]
+     }
+    },
+    "name": "Cecil County local income tax",
+    "tax_year": 2026
+   }
+  },
+  "local:MD:harford-county": {
+   "local_income_tax": {
+    "base": "state_taxable_income",
+    "covers": {
+     "counties": [
+      "025"
+     ],
+     "level": "county",
+     "state": "MD"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "md_dls_local_rates_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.0306
+        }
+       ]
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "md_dls_local_rates_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.0306
+        }
+       ]
+      }
+     }
+    },
+    "jurisdiction": "local:MD:harford-county",
+    "kind": "local_income_tax",
+    "methods": {
+     "md_dls_local_rates_2026": {
+      "as_of": "2026",
+      "description": "Maryland county local income tax rates for calendar year 2026 (Department of Legislative Services, from the Comptroller), applied to Maryland taxable net income.",
+      "inputs": [
+       {
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "Maryland Department of Legislative Services",
+        "title": "Local Income Tax Rates in Maryland, CY 2022-CY 2026 (County Local Tax Rates 2026)",
+        "url": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/2026CountyLocalTaxRates.pdf"
+       }
+      ]
+     }
+    },
+    "name": "Harford County local income tax",
+    "tax_year": 2026
+   }
+  },
+  "local:MD:howard-county": {
+   "local_income_tax": {
+    "base": "state_taxable_income",
+    "covers": {
+     "counties": [
+      "027"
+     ],
+     "level": "county",
+     "state": "MD"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "md_dls_local_rates_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.032
+        }
+       ]
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "md_dls_local_rates_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.032
+        }
+       ]
+      }
+     }
+    },
+    "jurisdiction": "local:MD:howard-county",
+    "kind": "local_income_tax",
+    "methods": {
+     "md_dls_local_rates_2026": {
+      "as_of": "2026",
+      "description": "Maryland county local income tax rates for calendar year 2026 (Department of Legislative Services, from the Comptroller), applied to Maryland taxable net income.",
+      "inputs": [
+       {
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "Maryland Department of Legislative Services",
+        "title": "Local Income Tax Rates in Maryland, CY 2022-CY 2026 (County Local Tax Rates 2026)",
+        "url": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/2026CountyLocalTaxRates.pdf"
+       }
+      ]
+     }
+    },
+    "name": "Howard County local income tax",
+    "tax_year": 2026
+   }
+  },
+  "local:MD:queen-annes-county": {
+   "local_income_tax": {
+    "base": "state_taxable_income",
+    "covers": {
+     "counties": [
+      "035"
+     ],
+     "level": "county",
+     "state": "MD"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "md_dls_local_rates_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.032
+        }
+       ]
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "md_dls_local_rates_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.032
+        }
+       ]
+      }
+     }
+    },
+    "jurisdiction": "local:MD:queen-annes-county",
+    "kind": "local_income_tax",
+    "methods": {
+     "md_dls_local_rates_2026": {
+      "as_of": "2026",
+      "description": "Maryland county local income tax rates for calendar year 2026 (Department of Legislative Services, from the Comptroller), applied to Maryland taxable net income.",
+      "inputs": [
+       {
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "Maryland Department of Legislative Services",
+        "title": "Local Income Tax Rates in Maryland, CY 2022-CY 2026 (County Local Tax Rates 2026)",
+        "url": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/2026CountyLocalTaxRates.pdf"
+       }
+      ]
+     }
+    },
+    "name": "Queen Anne's County local income tax",
+    "tax_year": 2026
+   }
+  },
+  "local:MI:detroit": {
+   "local_income_tax": {
+    "base": "wages",
+    "covers": {
+     "level": "city",
+     "place": "22000",
+     "state": "MI"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "detroit_income_tax",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.024
+        }
+       ]
+      },
+      "exemption": {
+       "method": "detroit_income_tax",
+       "tier": "observed",
+       "value": 1200
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "detroit_income_tax",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.024
+        }
+       ]
+      },
+      "exemption": {
+       "method": "detroit_income_tax",
+       "tier": "observed",
+       "value": 600
+      }
+     }
+    },
+    "jurisdiction": "local:MI:detroit",
+    "kind": "local_income_tax",
+    "methods": {
+     "detroit_income_tax": {
+      "as_of": "2026-12-07",
+      "description": "Detroit's 2.4% resident income tax (2013 and later) and $600 personal exemption per person (since 2005), City of Detroit.",
+      "inputs": [
+       {
+        "license": "City publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "City of Detroit",
+        "title": "Income Tax Information",
+        "url": "https://detroitmi.gov/taxonomy/term/2286"
+       }
+      ]
+     }
+    },
+    "name": "Detroit city income tax",
+    "tax_year": 2026
+   }
+  },
+  "local:NY:new-york-city": {
+   "local_income_tax": {
+    "base": "state_taxable_income",
+    "covers": {
+     "level": "city",
+     "place": "51000",
+     "state": "NY"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "nyc_rate_schedule",
+       "tier": "observed",
+       "value": [
+        {
+         "base": 0,
+         "over": 0,
+         "rate": 0.03078
+        },
+        {
+         "base": 665,
+         "over": 21600,
+         "rate": 0.03762
+        },
+        {
+         "base": 1545,
+         "over": 45000,
+         "rate": 0.03819
+        },
+        {
+         "base": 3264,
+         "over": 90000,
+         "rate": 0.03876
+        }
+       ]
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "nyc_rate_schedule",
+       "tier": "observed",
+       "value": [
+        {
+         "base": 0,
+         "over": 0,
+         "rate": 0.03078
+        },
+        {
+         "base": 369,
+         "over": 12000,
+         "rate": 0.03762
+        },
+        {
+         "base": 858,
+         "over": 25000,
+         "rate": 0.03819
+        },
+        {
+         "base": 1813,
+         "over": 50000,
+         "rate": 0.03876
+        }
+       ]
+      }
+     }
+    },
+    "jurisdiction": "local:NY:new-york-city",
+    "kind": "local_income_tax",
+    "methods": {
+     "nyc_rate_schedule": {
+      "as_of": "2026-06-12",
+      "description": "New York City resident tax rate schedule on New York taxable income (2025 IT-201 instructions; Tax Law § 1304(a) rates for years after 2016, unchanged for 2026).",
+      "inputs": [
+       {
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "New York State Department of Taxation and Finance",
+        "title": "Instructions for Form IT-201 (2025), New York City tax rate schedule, p. 40",
+        "url": "https://www.tax.ny.gov/pdf/current_forms/it/it201i.pdf"
+       },
+       {
+        "license": "State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "New York State Senate",
+        "title": "Tax Law § 1304",
+        "url": "https://www.nysenate.gov/legislation/laws/TAX/1304"
+       }
+      ]
+     }
+    },
+    "name": "New York City personal income tax",
+    "tax_year": 2026
+   }
+  },
+  "local:OH:columbus": {
+   "local_income_tax": {
+    "base": "wages",
+    "covers": {
+     "level": "city",
+     "place": "18000",
+     "state": "OH"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "columbus_income_tax",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.025
+        }
+       ]
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "columbus_income_tax",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.025
+        }
+       ]
+      }
+     }
+    },
+    "jurisdiction": "local:OH:columbus",
+    "kind": "local_income_tax",
+    "methods": {
+     "columbus_income_tax": {
+      "as_of": "2026-12-07",
+      "description": "Columbus's 2.5% municipal income tax on residents' wages, wherever earned (Income Tax Division).",
+      "inputs": [
+       {
+        "license": "City publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "City of Columbus, City Auditor, Income Tax Division",
+        "title": "General Income Tax Information",
+        "url": "https://www.columbus.gov/Government/City-Auditor/Income-Tax-Division/General-Income-Tax-Information"
+       }
+      ]
+     }
+    },
+    "name": "Columbus municipal income tax",
+    "tax_year": 2026
+   }
+  },
+  "local:OR:metro-shs": {
+   "local_income_tax": {
+    "base": "state_taxable_income",
+    "covers": {
+     "level": "city",
+     "place": "59000",
+     "state": "OR"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "metro_shs_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0
+        },
+        {
+         "over": 205000,
+         "rate": 0.01
+        }
+       ]
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "metro_shs_2026",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0
+        },
+        {
+         "over": 128000,
+         "rate": 0.01
+        }
+       ]
+      }
+     }
+    },
+    "jurisdiction": "local:OR:metro-shs",
+    "kind": "local_income_tax",
+    "methods": {
+     "metro_shs_2026": {
+      "as_of": "2026-12-07",
+      "description": "Metro SHS tax, 1% of Oregon taxable income over $128,000 single / $205,000 joint for 2026 (City of Portland Revenue Division).",
+      "inputs": [
+       {
+        "license": "City publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "City of Portland Revenue Division",
+        "title": "Personal tax (Metro SHS and Multnomah County PFA)",
+        "url": "https://www.portland.gov/revenue/personal-tax"
+       }
+      ]
+     }
+    },
+    "name": "Metro Supportive Housing Services income tax",
+    "tax_year": 2026
+   }
+  },
+  "local:OR:multnomah-pfa": {
+   "local_income_tax": {
+    "base": "state_taxable_income",
+    "covers": {
+     "level": "city",
+     "place": "59000",
+     "state": "OR"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "multnomah_pfa",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0
+        },
+        {
+         "over": 200000,
+         "rate": 0.015
+        },
+        {
+         "over": 400000,
+         "rate": 0.03
+        }
+       ]
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "multnomah_pfa",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0
+        },
+        {
+         "over": 125000,
+         "rate": 0.015
+        },
+        {
+         "over": 250000,
+         "rate": 0.03
+        }
+       ]
+      }
+     }
+    },
+    "jurisdiction": "local:OR:multnomah-pfa",
+    "kind": "local_income_tax",
+    "methods": {
+     "multnomah_pfa": {
+      "as_of": "2026-12-07",
+      "description": "Multnomah County PFA tax, 1.5% of taxable income over $125,000 single / $200,000 joint, plus 1.5% over $250,000 / $400,000 (City of Portland Revenue Division).",
+      "inputs": [
+       {
+        "license": "City publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "City of Portland Revenue Division",
+        "title": "Personal tax (Metro SHS and Multnomah County PFA)",
+        "url": "https://www.portland.gov/revenue/personal-tax"
+       }
+      ]
+     }
+    },
+    "name": "Multnomah County Preschool for All income tax",
+    "tax_year": 2026
+   }
+  },
+  "local:OR:portland-arts": {
+   "local_income_tax": {
+    "base": "state_taxable_income",
+    "covers": {
+     "level": "city",
+     "place": "59000",
+     "state": "OR"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "portland_arts_2026",
+       "tier": "observed",
+       "value": []
+      },
+      "flat_amount": {
+       "method": "portland_arts_2026",
+       "tier": "observed",
+       "value": 100
+      },
+      "flat_amount_income_floor": {
+       "method": "portland_arts_2026",
+       "tier": "observed",
+       "value": 40000
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "portland_arts_2026",
+       "tier": "observed",
+       "value": []
+      },
+      "flat_amount": {
+       "method": "portland_arts_2026",
+       "tier": "observed",
+       "value": 50
+      },
+      "flat_amount_income_floor": {
+       "method": "portland_arts_2026",
+       "tier": "observed",
+       "value": 20000
+      }
+     }
+    },
+    "jurisdiction": "local:OR:portland-arts",
+    "kind": "local_income_tax",
+    "methods": {
+     "portland_arts_2026": {
+      "as_of": "2026-12-07",
+      "description": "Portland Arts Tax for 2026, $50 single / $100 joint, owed at Oregon taxable income of at least $20,000 / $40,000 (Ordinance 192185).",
+      "inputs": [
+       {
+        "license": "City publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "City of Portland Revenue Division",
+        "title": "Arts Tax",
+        "url": "https://www.portland.gov/revenue/arts-tax"
+       }
+      ]
+     }
+    },
+    "name": "Portland Arts Tax",
+    "tax_year": 2026
+   }
+  },
+  "local:OR:statewide-transit": {
+   "local_income_tax": {
+    "base": "wages",
+    "covers": {
+     "level": "state",
+     "state": "OR"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "or_statewide_transit",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.001
+        }
+       ]
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "or_statewide_transit",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.001
+        }
+       ]
+      }
+     }
+    },
+    "jurisdiction": "local:OR:statewide-transit",
+    "kind": "local_income_tax",
+    "methods": {
+     "or_statewide_transit": {
+      "as_of": "2026-12-07",
+      "description": "Oregon's statewide transit tax, 0.1% of each employee's wages (ORS 320.550; Oregon Department of Revenue).",
+      "inputs": [
+       {
+        "license": "State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "Oregon Department of Revenue",
+        "title": "Statewide Transit Tax",
+        "url": "https://www.oregon.gov/dor/programs/businesses/Pages/Statewide-Transit-Tax.aspx"
+       }
+      ]
+     }
+    },
+    "name": "Oregon statewide transit tax",
+    "tax_year": 2026
+   }
+  },
+  "local:PA:philadelphia": {
+   "local_income_tax": {
+    "base": "wages",
+    "covers": {
+     "level": "city",
+     "place": "60000",
+     "state": "PA"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "phl_wage_tax_2026_blend",
+       "tier": "estimated",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.037375
+        }
+       ]
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "phl_wage_tax_2026_blend",
+       "tier": "estimated",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.037375
+        }
+       ]
+      }
+     }
+    },
+    "jurisdiction": "local:PA:philadelphia",
+    "kind": "local_income_tax",
+    "methods": {
+     "phl_wage_tax_2026_blend": {
+      "as_of": "2026-07-01",
+      "description": "Average of Philadelphia's resident Wage Tax rates for January-June 2026 (3.74%, from July 1, 2025) and July-December 2026 (3.735%, from July 1, 2026).",
+      "inputs": [
+       {
+        "license": "City publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "City of Philadelphia Department of Revenue",
+        "title": "Wage Tax (employers), Tax rates",
+        "url": "https://www.phila.gov/services/payments-assistance-taxes/business-taxes/wage-tax-employers/"
+       }
+      ]
+     }
+    },
+    "name": "Philadelphia Wage Tax",
+    "tax_year": 2026
+   }
+  },
   "state:AK": {
    "income_tax": {
     "filing_status": {

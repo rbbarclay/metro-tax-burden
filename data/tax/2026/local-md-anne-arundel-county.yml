@@ -1,0 +1,29 @@
+# Anne Arundel County local income tax (Maryland), tax year 2026. Base: Maryland taxable net income.
+# Graduated rates: Comptroller, 2026 Maryland Employer Withholding Guide, p. 9 (fetched 2026-12-07): "Anne Arundel Co.
+#   The local tax rates for taxable year 2025 are as follows: For taxpayers with filing statuses of Single, ...
+#   (1) .0270 of Maryland taxable net income of $1 through $50,000; (2) .0294 of Maryland taxable net income of $50,001
+#   through $400,000; and (3) .0320 of Maryland taxable net income of over $400,000; For taxpayers with filing statuses
+#   of Married Filing Jointly, ... (1) .0270 ... $1 through $75,000; (2) .0294 ... $75,001 through $480,000; and
+#   (3) .0320 ... over $480,000." The guide is effective January 2026 and gives these as the current rates; the
+#   Comptroller's 2025 legislative session tax alert lists no 2026 change for Anne Arundel, and DLS's CY 2026 column
+#   says "Varies" (graduated). Marked year 2025 as the guide labels them.
+kind: local_income_tax
+jurisdiction: local:MD:anne-arundel-county
+name: Anne Arundel County local income tax
+tax_year: 2026
+covers: {state: MD, level: county, counties: ["003"]}
+base: state_taxable_income
+methods:
+  md_aa_graduated:
+    description: Anne Arundel County's graduated local income tax (2.70% / 2.94% / 3.20%) on Maryland taxable net income, from the 2026 Maryland Employer Withholding Guide.
+    as_of: "2026-01"
+    inputs:
+      - source: Comptroller of Maryland
+        title: 2026 Maryland Employer Withholding Guide, p. 9
+        url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/withholding/2026/withholding-guide.pdf
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
+filing_status:
+  single:
+    brackets: {value: [{over: 0, rate: 0.027}, {over: 50000, rate: 0.0294}, {over: 400000, rate: 0.032}], year: 2025, tier: observed, method: md_aa_graduated}
+  married_joint:
+    brackets: {value: [{over: 0, rate: 0.027}, {over: 75000, rate: 0.0294}, {over: 480000, rate: 0.032}], year: 2025, tier: observed, method: md_aa_graduated}

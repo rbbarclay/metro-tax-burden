@@ -234,3 +234,47 @@ def test_recapture_is_allowed():
 def test_invalid_recapture_is_rejected(value, message):
     errors = taxtables.check_table("t", mutated(lambda t: single(t).update(recapture={**RECAPTURE, "value": value})))
     assert any(message in e for e in errors), errors
+
+
+LOCAL = {
+    "kind": "local_income_tax", "jurisdiction": "local:MI:detroit", "name": "Detroit city income tax", "tax_year": 2026,
+    "covers": {"state": "MI", "level": "city", "place": "22000"}, "base": "wages",
+    "methods": VALID["methods"],
+    "filing_status": {s: {"exemption": {"value": 600, "tier": "observed", "method": "xx_2026"},
+                          "brackets": {"value": [{"over": 0, "rate": 0.024}], "tier": "observed", "method": "xx_2026"}}
+                      for s in ("single", "married_joint")},
+}
+
+
+def local_mutated(fn):
+    t = copy.deepcopy(LOCAL)
+    fn(t)
+    return t
+
+
+def test_valid_local_tax_passes():
+    assert taxtables.check_table("t", LOCAL) == []
+    county = local_mutated(lambda t: t.update(jurisdiction="local:MD:x", base="state_taxable_income",
+                                              covers={"state": "MD", "level": "county", "counties": ["003"]}))
+    for s in county["filing_status"].values():
+        del s["exemption"]
+        s["flat_amount"] = {"value": 50, "tier": "observed", "method": "xx_2026"}
+        s["flat_amount_income_floor"] = {"value": 20000, "tier": "observed", "method": "xx_2026"}
+    assert taxtables.check_table("t", county) == []
+
+
+@pytest.mark.parametrize("change, message", [
+    (lambda t: t.update(base="income"), "base must be one of"),
+    (lambda t: t.update(covers={"state": "MI", "level": "city"}), "5-digit Census place"),
+    (lambda t: t.update(covers={"state": "MI", "level": "county", "counties": ["3"]}), "3-digit county FIPS"),
+    (lambda t: t.update(covers={"state": "MI", "level": "town", "place": "22000"}), "covers needs a state and a level"),
+    (lambda t: t.update(jurisdiction="local:OH:detroit"), "jurisdiction must start with local:MI:"),
+    (lambda t: t.pop("name"), "missing name"),
+    (lambda t: t.update(base="state_taxable_income"), "exemption applies only to a wages base"),
+    (lambda t: t["filing_status"]["single"].update(
+        flat_amount_income_floor={"value": 1, "tier": "observed", "method": "xx_2026"}), "needs flat_amount"),
+    (lambda t: t["filing_status"].pop("married_joint"), "filing_status must have exactly"),
+])
+def test_invalid_local_tax_is_rejected(change, message):
+    errors = taxtables.check_table("t", local_mutated(change))
+    assert any(message in e for e in errors), errors

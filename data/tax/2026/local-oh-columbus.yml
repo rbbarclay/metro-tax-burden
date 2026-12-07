@@ -1,0 +1,26 @@
+# Columbus municipal income tax, 2026. Base: wages ("Taxable income includes all salaries, wages, commissions and other
+#   compensation, before any deduction for such things like 401(k) deferrals, regardless of where it was earned").
+# Rate: City of Columbus Income Tax Division, General Income Tax Information (fetched 2026-12-07): "Columbus residents
+#   pay a total of 2.5% in taxes on all income earned, regardless of whether it was earned in Columbus or another city."
+# School district income tax: none applied; whether Columbus City Schools levies one is not yet confirmed
+#   (tax.ohio.gov refuses automated fetches).
+kind: local_income_tax
+jurisdiction: local:OH:columbus
+name: Columbus municipal income tax
+tax_year: 2026
+covers: {state: OH, level: city, place: "18000"}
+base: wages
+methods:
+  columbus_income_tax:
+    description: Columbus's 2.5% municipal income tax on residents' wages, wherever earned (Income Tax Division).
+    as_of: "2026-12-07"
+    inputs:
+      - source: City of Columbus, City Auditor, Income Tax Division
+        title: General Income Tax Information
+        url: https://www.columbus.gov/Government/City-Auditor/Income-Tax-Division/General-Income-Tax-Information
+        license: City publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
+filing_status:
+  single:
+    brackets: {value: [{over: 0, rate: 0.025}], tier: observed, method: columbus_income_tax}
+  married_joint:
+    brackets: {value: [{over: 0, rate: 0.025}], tier: observed, method: columbus_income_tax}

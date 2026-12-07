@@ -1,0 +1,26 @@
+# Multnomah County Preschool for All (PFA) personal income tax, tax year 2026. Base: Oregon (Multnomah County) taxable income.
+# Source: City of Portland Revenue Division, Personal tax page (fetched 2026-12-07): "The personal income tax rate is 1.5% on
+#   Multnomah County taxable income over $125,000 for individuals or $200,000 for joint filers, and an additional 1.5% on
+#   Multnomah County taxable income over $250,000 for individuals or $400,000 for joint filers. The rate will increase by
+#   0.8% in 2028." No inflation indexing is stated for PFA.
+# Applied to residents of Portland, the principal city (plan 13.8); most of Portland is in Multnomah County.
+kind: local_income_tax
+jurisdiction: local:OR:multnomah-pfa
+name: Multnomah County Preschool for All income tax
+tax_year: 2026
+covers: {state: OR, level: city, place: "59000"}
+base: state_taxable_income
+methods:
+  multnomah_pfa:
+    description: Multnomah County PFA tax, 1.5% of taxable income over $125,000 single / $200,000 joint, plus 1.5% over $250,000 / $400,000 (City of Portland Revenue Division).
+    as_of: "2026-12-07"
+    inputs:
+      - source: City of Portland Revenue Division
+        title: Personal tax (Metro SHS and Multnomah County PFA)
+        url: https://www.portland.gov/revenue/personal-tax
+        license: City publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
+filing_status:
+  single:
+    brackets: {value: [{over: 0, rate: 0}, {over: 125000, rate: 0.015}, {over: 250000, rate: 0.03}], tier: observed, method: multnomah_pfa}
+  married_joint:
+    brackets: {value: [{over: 0, rate: 0}, {over: 200000, rate: 0.015}, {over: 400000, rate: 0.03}], tier: observed, method: multnomah_pfa}

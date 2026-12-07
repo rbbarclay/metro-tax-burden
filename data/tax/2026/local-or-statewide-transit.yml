@@ -1,0 +1,25 @@
+# Oregon statewide transit tax, 2026: 0.1% of wages, withheld from employees (ORS 320.550). A state tax kept here
+#   (decided 2026-12-07) because it is not part of the Oregon income tax table.
+# Source: Oregon DOR, Statewide Transit Tax page (fetched 2026-12-07): "one-tenth of 1 percent or .001", "imposed on the
+#   wages of each employee", withheld from Oregon residents wherever they work; "Please continue to withhold at the rate of
+#   one-tenth of 1 percent or .001." No wage cap is stated.
+kind: local_income_tax
+jurisdiction: local:OR:statewide-transit
+name: Oregon statewide transit tax
+tax_year: 2026
+covers: {state: OR, level: state}
+base: wages
+methods:
+  or_statewide_transit:
+    description: Oregon's statewide transit tax, 0.1% of each employee's wages (ORS 320.550; Oregon Department of Revenue).
+    as_of: "2026-12-07"
+    inputs:
+      - source: Oregon Department of Revenue
+        title: Statewide Transit Tax
+        url: https://www.oregon.gov/dor/programs/businesses/Pages/Statewide-Transit-Tax.aspx
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
+filing_status:
+  single:
+    brackets: {value: [{over: 0, rate: 0.001}], tier: observed, method: or_statewide_transit}
+  married_joint:
+    brackets: {value: [{over: 0, rate: 0.001}], tier: observed, method: or_statewide_transit}

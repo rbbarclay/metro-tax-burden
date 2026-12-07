@@ -1,0 +1,39 @@
+# New York City resident personal income tax, tax year 2026. Base: New York taxable income (the same deductions as
+#   the state return; IT-201 line 47 "NYC taxable income").
+# Schedule: 2025 IT-201 instructions, p. 40, "New York City tax rate schedule" (fetched 2026-12-07), quoted rows:
+#   joint: "$0 $21,600 3.078% of line 47"; "21,600 45,000 $665 plus 3.762% of the excess over $21,600";
+#   "45,000 90,000 1,545 plus 3.819%"; "90,000 ... 3,264 plus 3.876%".
+#   single: "$0 $12,000 3.078%"; "12,000 25,000 $369 plus 3.762%"; "25,000 50,000 858 plus 3.819%"; "50,000 ... 1,813 plus 3.876%".
+# These are Tax Law § 1304(a)'s base rates for taxable years after 2016 (2.7% / 3.3% / 3.35% / 3.4%, nysenate.gov,
+#   revision of 2026-06-12) plus the city's additional tax (x 1.14); no change for 2026, so they apply as current law.
+# Not applied: the NYC household credit and school tax credit (plan 13.1, no credits).
+kind: local_income_tax
+jurisdiction: local:NY:new-york-city
+name: New York City personal income tax
+tax_year: 2026
+covers: {state: NY, level: city, place: "51000"}
+base: state_taxable_income
+methods:
+  nyc_rate_schedule:
+    description: New York City resident tax rate schedule on New York taxable income (2025 IT-201 instructions; Tax Law § 1304(a) rates for years after 2016, unchanged for 2026).
+    as_of: "2026-06-12"
+    inputs:
+      - source: New York State Department of Taxation and Finance
+        title: Instructions for Form IT-201 (2025), New York City tax rate schedule, p. 40
+        url: https://www.tax.ny.gov/pdf/current_forms/it/it201i.pdf
+        license: State publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
+      - source: New York State Senate
+        title: Tax Law § 1304
+        url: https://www.nysenate.gov/legislation/laws/TAX/1304
+        license: State statute (public law); tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
+filing_status:
+  single:
+    brackets:
+      value: [{over: 0, rate: 0.03078, base: 0}, {over: 12000, rate: 0.03762, base: 369}, {over: 25000, rate: 0.03819, base: 858}, {over: 50000, rate: 0.03876, base: 1813}]
+      tier: observed
+      method: nyc_rate_schedule
+  married_joint:
+    brackets:
+      value: [{over: 0, rate: 0.03078, base: 0}, {over: 21600, rate: 0.03762, base: 665}, {over: 45000, rate: 0.03819, base: 1545}, {over: 90000, rate: 0.03876, base: 3264}]
+      tier: observed
+      method: nyc_rate_schedule

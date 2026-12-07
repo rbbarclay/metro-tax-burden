@@ -148,3 +148,36 @@ export function salesTax(spending, rate) {
   if (spending == null || rate?.value == null) return null;
   return { amount: spending * rate.value, rate: rate.value, approximate: rate.tier === "estimated" };
 }
+
+/**
+ * One local income tax table's annual tax (plan 11.5). Its base is the wage less any exemption, or,
+ * for `base: "state_taxable_income"`, the state's taxable income (`taxableIncome` of the state's table),
+ * which the caller passes as `stateTaxable`. A flat amount (e.g. Portland's Arts Tax) is added when the
+ * base is at least its income floor.
+ */
+export function localTableTax(table, wage, status, stateTaxable) {
+  const fs = table.filing_status[status];
+  let base;
+  if (table.base === "wages") {
+    base = Math.max(0, wage - (fs.exemption ? v(fs.exemption) : 0));
+  } else {
+    if (stateTaxable === undefined) throw new Error(`${table.jurisdiction} is charged on state taxable income; pass stateTaxable`);
+    base = stateTaxable;
+  }
+  const floor = fs.flat_amount_income_floor ? v(fs.flat_amount_income_floor) : 0;
+  const flat = fs.flat_amount && base >= floor ? v(fs.flat_amount) : 0;
+  return bracketTax(v(fs.brackets), base) + flat;
+}
+
+/**
+ * Local income tax for one metro's state side from local_tax.json: each listed jurisdiction's tax
+ * times its weight (1 for a statewide or principal-city tax; the population share for a county tax).
+ * `tables` is the bundle's `tables`. `noneListed` is true when no local tax applies (show "none listed").
+ */
+export function localIncomeTax(tables, side, wage, status, stateTaxable) {
+  const items = side.jurisdictions.map((j) => ({
+    jurisdiction: j.jurisdiction, name: j.name, level: j.level, weight: j.weight.value,
+    amount: j.weight.value * localTableTax(tables[j.jurisdiction].local_income_tax, wage, status, stateTaxable),
+  }));
+  return { total: items.reduce((sum, i) => sum + i.amount, 0), items, noneListed: side.status === "none_listed" };
+}
