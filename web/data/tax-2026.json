@@ -1014,6 +1014,66 @@
     "tax_year": 2026
    }
   },
+  "local:MO:kansas-city": {
+   "local_income_tax": {
+    "base": "wages",
+    "covers": {
+     "level": "city",
+     "place": "38000",
+     "state": "MO"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "kcmo_earnings_tax",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.01
+        }
+       ]
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "kcmo_earnings_tax",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.01
+        }
+       ]
+      }
+     }
+    },
+    "jurisdiction": "local:MO:kansas-city",
+    "kind": "local_income_tax",
+    "methods": {
+     "kcmo_earnings_tax": {
+      "as_of": "2026-02",
+      "description": "Kansas City, Missouri's 1% earnings tax on residents' earned income, wherever earned (City of Kansas City).",
+      "inputs": [
+       {
+        "license": "City publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "City of Kansas City, Missouri",
+        "title": "Have You Paid Your KCMO Earnings Tax (E-Tax)?",
+        "url": "https://www.kcmo.gov"
+       },
+       {
+        "license": "City publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "City of Kansas City, Missouri",
+        "title": "Earnings Tax election flyer (REV 02/26)",
+        "url": "https://www.kcmo.gov"
+       }
+      ]
+     }
+    },
+    "name": "Kansas City earnings tax",
+    "tax_year": 2026
+   }
+  },
   "local:NY:new-york-city": {
    "local_income_tax": {
     "base": "state_taxable_income",

@@ -1,0 +1,33 @@
+# Kansas City, Missouri earnings tax, 2026. Base: wages ("earned income such as salaries, wages, commissions, tips and
+#   other compensation"), whether or not earned in the city.
+# Source: City of Kansas City, MO, "Have You Paid Your KCMO Earnings Tax (E-Tax)?" (page saved by the user 2026-12-07;
+#   kcmo.gov refuses automated fetches): "The earnings tax (sometimes referred to as "e-tax") is a 1 percent tax on an
+#   individual's earned income"; "All Kansas City, Missouri, residents are required to pay the earnings tax, even if they
+#   work outside the city."
+# Renewal: the city's flyer (REV 02/26) gives the April 7, 2026 ballot question, "Shall the earnings tax of 1% ... be
+#   continued for a period of five (5) years commencing January 1 immediately following the date of this election?"; it
+#   decides 2027 onward, not 2026. RECHECK the result before the 2027 tables.
+kind: local_income_tax
+jurisdiction: local:MO:kansas-city
+name: Kansas City earnings tax
+tax_year: 2026
+covers: {state: MO, level: city, place: "38000"}
+base: wages
+methods:
+  kcmo_earnings_tax:
+    description: Kansas City, Missouri's 1% earnings tax on residents' earned income, wherever earned (City of Kansas City).
+    as_of: "2026-02"
+    inputs:
+      - source: City of Kansas City, Missouri
+        title: Have You Paid Your KCMO Earnings Tax (E-Tax)?
+        url: https://www.kcmo.gov
+        license: City publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
+      - source: City of Kansas City, Missouri
+        title: Earnings Tax election flyer (REV 02/26)
+        url: https://www.kcmo.gov
+        license: City publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
+filing_status:
+  single:
+    brackets: {value: [{over: 0, rate: 0.01}], tier: observed, method: kcmo_earnings_tax}
+  married_joint:
+    brackets: {value: [{over: 0, rate: 0.01}], tier: observed, method: kcmo_earnings_tax}

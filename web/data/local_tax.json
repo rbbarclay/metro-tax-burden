@@ -337,8 +337,19 @@
       "name": "Kansas City",
       "place": "38000"
      },
-     "status": "none_listed",
-     "jurisdictions": []
+     "status": "listed",
+     "jurisdictions": [
+      {
+       "jurisdiction": "local:MO:kansas-city",
+       "name": "Kansas City earnings tax",
+       "level": "city",
+       "weight": {
+        "value": 1,
+        "tier": "estimated",
+        "method": "local_principal_city"
+       }
+      }
+     ]
     },
     "KS": {
      "principal_city": {

@@ -346,3 +346,8 @@ test("localIncomeTax: Louisville's occupational license tax, 2.2% of wages for r
   near(result.total, 60000 * 0.022);
   assert.equal(result.items[0].jurisdiction, "local:KY:louisville");
 });
+
+test("localIncomeTax: Kansas City MO earnings tax 1%; none listed on the Kansas side", () => {
+  near(localIncomeTax(bundle.tables, local["28140"].states.MO, 60000, "single").total, 600);
+  assert.equal(localIncomeTax(bundle.tables, local["28140"].states.KS, 60000, "single").noneListed, true);
+});
