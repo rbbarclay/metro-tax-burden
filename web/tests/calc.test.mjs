@@ -361,7 +361,8 @@ test("localIncomeTax: Philadelphia metro by state side: wage tax (PA), Wilmingto
 });
 
 // ---- Burden calculation (plan 11.6, section 3).
-const DATA = { bundle, metros: { metros }, property: { metros: property }, sales: { metros: sales }, local: { metros: local } };
+const file = (name) => JSON.parse(readFileSync(new URL(`../data/${name}`, import.meta.url), "utf8"));
+const DATA = { bundle, metros: file("metros.json"), property: file("property_tax.json"), sales: file("sales_tax.json"), local: file("local_tax.json") };
 const run = (inputs) => burden({ status: "single", housing: { tenure: "rent" }, ...inputs }, DATA);
 const amounts = (b) => Object.fromEntries(b.components.map((c) => [c.key, c.amount]));
 
@@ -432,4 +433,18 @@ test("burden: partial totals list what they leave out; lower bounds; uncovered a
   assert.equal(median.context.wage.source, "metro_median");
   assert.equal(run({ cbsa: "37980", state: "DE", wage: { hourly: 30 } }).context.stateIsDefault, false);
   assert.throws(() => run({ cbsa: "18140", state: "IN", wage: { hourly: 30 } }), /not one of/);
+});
+
+test("burden: components carry a tier and method entries for badges and method panels", () => {
+  const b = run({ cbsa: "37980", wage: { hourly: 30 }, housing: { tenure: "own" }, taxableSpending: 20000 });
+  const c = Object.fromEntries(b.components.map((x) => [x.key, x]));
+  for (const k of ["federal_income", "fica", "state_income", "local_income", "property", "sales"]) {
+    assert.ok(["observed", "estimated"].includes(c[k].tier), k);
+    assert.ok(c[k].methods.length > 0 && c[k].methods.every((m) => m.description && m.as_of && m.inputs), k);
+  }
+  assert.equal(c.local_income.tier, "estimated");        // Philadelphia's averaged 2026 rate; principal-city weight
+  assert.equal(c.property.tier, "estimated");
+  assert.equal(run({ cbsa: "37980", wage: { hourly: 30 } }).components.find((x) => x.key === "property").tier, null); // renter
+  assert.equal(run({ cbsa: "42660", wage: { hourly: 30 } }).components.find((x) => x.key === "local_income").tier, null); // none listed
+  assert.equal(run({ cbsa: "37980" }).context.wageMethods.length, 1);
 });

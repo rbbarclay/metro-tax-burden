@@ -186,6 +186,15 @@ export const TAX_YEAR = 2026;
 export const ACS_YEAR = 2025; // property data: ACS 1-year estimates paired with the tax year (plan 13.4)
 const STATE_AND_LOCAL = ["state_income", "local_income", "property", "sales"];
 
+/** A table's tier for display: "estimated" if any figure in it is, else "observed". */
+function tableTier(table) {
+  let estimated = false;
+  JSON.stringify(table, (k, val) => { if (k === "tier" && val === "estimated") estimated = true; return val; });
+  return estimated ? "estimated" : "observed";
+}
+const methodsOf = (table) => Object.values(table.methods ?? {});
+const unique = (list) => [...new Set(list.filter(Boolean))];
+
 /** A total over the components that have an amount, with what it leaves out (plan 11.6). */
 function totalOf(components, hourly, annual) {
   const amount = components.reduce((sum, c) => sum + (c.status === "ok" ? c.amount : 0), 0);
@@ -207,7 +216,8 @@ function totalOf(components, hourly, annual) {
  *                    tax table not entered yet
  *   missing          no data (e.g. Puerto Rico's income tax, a metro without property data)
  * `lowerBound` totals are "at least" (top-coded property tax). Effective rate = total ÷ gross wage;
- * hours of work per month = total ÷ 12 ÷ hourly wage.
+ * hours of work per month = total ÷ 12 ÷ hourly wage. Each component with a value also has a `tier`
+ * and `methods` (method entries {description, as_of, inputs}) for its badge and "How is this calculated?".
  *
  * inputs: {cbsa, state?, wage: {hourly?, annual?}, status, housing: {tenure, homeValue?}, taxableSpending?}
  * data:   {bundle, metros, property, sales, local}: the parsed web/data files' top-level objects
@@ -224,15 +234,16 @@ export function burden(inputs, data) {
   const components = [];
 
   const federal = incomeTax(tables.US.income_tax, wage.annual, status);
-  components.push({ key: "federal_income", status: "ok", amount: federal });
-  components.push({ key: "fica", status: "ok", amount: fica(tables.US.fica, wage.annual, status).total });
+  const meta = (table) => ({ tier: tableTier(table), methods: methodsOf(table) });
+  components.push({ key: "federal_income", status: "ok", amount: federal, ...meta(tables.US.income_tax) });
+  components.push({ key: "fica", status: "ok", amount: fica(tables.US.fica, wage.annual, status).total, ...meta(tables.US.fica) });
 
   // State income tax; Oregon subtracts federal tax. Its taxable income is the base of some local taxes.
   const stateTable = tables[`state:${state}`]?.income_tax;
   let stateTaxable;
   if (stateTable) {
     stateTaxable = taxableIncome(stateTable, wage.annual, status, federal);
-    components.push({ key: "state_income", status: "ok", amount: incomeTax(stateTable, wage.annual, status, federal) });
+    components.push({ key: "state_income", status: "ok", amount: incomeTax(stateTable, wage.annual, status, federal), ...meta(stateTable) });
   } else {
     components.push({ key: "state_income", status: state === "PR" ? "missing" : "not_yet_covered", amount: null });
   }
@@ -245,19 +256,28 @@ export function burden(inputs, data) {
     components.push({ key: "local_income", status: "missing", amount: null });
   } else {
     const local = localIncomeTax(tables, side, wage.annual, status, stateTaxable);
+    const localTables = side.jurisdictions.map((j) => tables[j.jurisdiction].local_income_tax);
+    const estimated = side.jurisdictions.some((j) => j.weight.tier === "estimated") || localTables.some((t) => tableTier(t) === "estimated");
     components.push({ key: "local_income", status: "ok", amount: local.total, items: local.items, noneListed: local.noneListed,
       principalCity: side.jurisdictions.some((j) => j.level === "city") ? side.principal_city.name : null,
-      approximate: side.jurisdictions.some((j) => j.level === "county") });
+      approximate: side.jurisdictions.some((j) => j.level === "county"),
+      tier: local.noneListed ? null : estimated ? "estimated" : "observed",
+      methods: unique([...localTables.flatMap(methodsOf), ...side.jurisdictions.map((j) => data.local.methods[j.weight.method])]) });
   }
 
   const propertyMetro = data.property.metros[cbsa];
   const property = propertyMetro ? propertyTax(housing, propertyMetro) : null;
-  components.push(property ? { key: "property", status: "ok", ...property } : { key: "property", status: "missing", amount: null });
+  if (!property) components.push({ key: "property", status: "missing", amount: null });
+  else if (property.source === "renter") components.push({ key: "property", status: "ok", ...property, tier: null, methods: [] });
+  else components.push({ key: "property", status: "ok", ...property, tier: propertyMetro.rate.tier,
+    methods: unique([data.property.methods[propertyMetro.rate.method],
+      property.source === "metro_median" && data.property.methods[propertyMetro.home_value.method]]) });
 
   const salesRate = data.sales.metros[cbsa]?.states[state]?.rate;
+  const salesMeta = salesRate && { tier: salesRate.tier, methods: unique([data.sales.methods[salesRate.method]]) };
   if (!salesRate) components.push({ key: "sales", status: "not_yet_covered", amount: null });
-  else if (taxableSpending == null) components.push({ key: "sales", status: "needs_input", amount: null, rate: salesRate.value });
-  else components.push({ key: "sales", status: "ok", ...salesTax(taxableSpending, salesRate) });
+  else if (taxableSpending == null) components.push({ key: "sales", status: "needs_input", amount: null, rate: salesRate.value, ...salesMeta });
+  else components.push({ key: "sales", status: "ok", ...salesTax(taxableSpending, salesRate), ...salesMeta });
 
   return {
     components,
@@ -265,7 +285,8 @@ export function burden(inputs, data) {
     stateAndLocal: totalOf(components.filter((c) => STATE_AND_LOCAL.includes(c.key)), wage.hourly, wage.annual),
     context: {
       metro: metro.name, state, stateIsDefault: state === metro.default_state,
-      wage, filingStatus: status, oneEarner: status === "married_joint", // plan 13.11
+      wage, wageMethods: wage.source === "metro_median" ? unique([data.metros.methods[metro.median_hourly_wage.method]]) : [],
+      filingStatus: status, oneEarner: status === "married_joint", // plan 13.11
       housing: housing.tenure, taxYear: TAX_YEAR, acsYear: ACS_YEAR, tier: "scenario",
     },
   };

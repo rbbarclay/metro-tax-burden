@@ -4,22 +4,139 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Metro Tax Burden</title>
-  <style>
-    :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #555555; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #121212; --fg: #eeeeee; --muted: #aaaaaa; }
-    }
-    body { margin: 0; padding: 2rem 16px; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; }
-    main { max-width: 40rem; margin: 0 auto; }
-    .note { color: var(--muted); }
-  </style>
+  <meta name="description" content="Estimated state and local tax burden in U.S. metro areas, as dollars, effective rate, and hours of work.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
 </head>
 <body>
+  <header class="site-header">
+    <h1>Metro Tax Burden</h1>
+    <p class="tagline">Estimated state and local taxes in U.S. metro areas, as dollars, effective rate, and hours of work.</p>
+    <p class="nav-links"><a href="methodology.html">Methodology, sources, and limitations →</a></p>
+  </header>
+
   <main>
-    <h1>Metro tax burden</h1>
-    <p>Estimates the total state and local tax burden a household would pay in each U.S. metro area, shown as dollars, effective rate, and hours of work.</p>
-    <p>In progress. No estimates are available yet.</p>
-    <p class="note">Estimate for planning. Not tax advice.</p>
+    <!-- Not a <form> and inputs have no name attribute: nothing entered can be submitted or placed in a URL (plan section 10). -->
+    <section class="controls" aria-label="Inputs">
+      <div class="field">
+        <label for="metro">Metro area</label>
+        <select id="metro" disabled><option>Loading metros…</option></select>
+        <p class="hint" id="pilot-note">The first 10 metros. More are coming.</p>
+      </div>
+
+      <div class="field" id="state-field" hidden>
+        <label for="state">State you live in</label>
+        <select id="state"></select>
+        <p class="hint">This metro spans states. State and local taxes follow the state you pick.</p>
+      </div>
+
+      <div class="field">
+        <label for="wage">Your wage <span class="hint">(optional, pre-tax)</span></label>
+        <div class="wage-row">
+          <span class="prefix" aria-hidden="true">$</span>
+          <input id="wage" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"
+                 placeholder="Leave blank to use the metro median" aria-describedby="wage-help wage-error">
+          <fieldset class="unit" aria-label="Wage period">
+            <label><input type="radio" id="unit-hour" checked> per hour</label>
+            <label><input type="radio" id="unit-year"> per year</label>
+          </fieldset>
+        </div>
+        <p id="wage-error" class="error" role="alert" hidden></p>
+        <p id="wage-help" class="hint">Annual pay is converted at 2,080 hours a year (40 hours × 52 weeks).</p>
+      </div>
+
+      <div class="field">
+        <label for="status">Filing status</label>
+        <select id="status">
+          <option value="single">Single</option>
+          <option value="married_joint">Married filing jointly (one earner)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="housing-label">Housing</span>
+        <fieldset class="choice-row" aria-labelledby="housing-label">
+          <label><input type="radio" id="tenure-rent" checked> Rent</label>
+          <label><input type="radio" id="tenure-own"> Own</label>
+        </fieldset>
+        <div class="subfield" id="home-field" hidden>
+          <label for="home-value">Home value <span class="hint">(optional)</span></label>
+          <div class="money-row">
+            <span class="prefix" aria-hidden="true">$</span>
+            <input id="home-value" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="home-error">
+          </div>
+          <p id="home-error" class="error" role="alert" hidden></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="spending">Taxable spending per year <span class="hint">(needed for sales tax)</span></label>
+        <div class="money-row">
+          <span class="prefix" aria-hidden="true">$</span>
+          <input id="spending" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"
+                 placeholder="For example, 15,000" aria-describedby="spending-help spending-error">
+        </div>
+        <p id="spending-error" class="error" role="alert" hidden></p>
+        <p id="spending-help" class="hint">What you spend a year on things subject to sales tax. What counts as taxable
+          differs by state, so there's no default.</p>
+      </div>
+      <p class="hint">What you enter stays in this browser tab. It is never saved, sent anywhere, or put in the page address.</p>
+    </section>
+
+    <div class="wage-used">
+      <p id="wage-used" aria-live="polite"></p>
+      <details class="method" id="wage-method" hidden><summary>How is this calculated?</summary><div></div></details>
+    </div>
+
+    <section class="cards headline" aria-live="polite" aria-label="Totals">
+      <article class="card lead" id="card-sl">
+        <h2>State and local taxes <span class="tier tier-scenario"></span></h2>
+        <p class="big" id="sl-amount">—</p>
+        <p class="per">per year</p>
+        <p class="figures" id="sl-figures"></p>
+        <p class="partial" id="sl-partial" hidden></p>
+      </article>
+      <article class="card" id="card-total">
+        <h2>All taxes <span class="card-sub">with federal and FICA</span> <span class="tier tier-scenario"></span></h2>
+        <p class="big" id="total-amount">—</p>
+        <p class="per">per year</p>
+        <p class="figures" id="total-figures"></p>
+        <p class="partial" id="total-partial" hidden></p>
+      </article>
+    </section>
+
+    <p class="context" id="context"></p>
+
+    <section class="breakdown" aria-labelledby="breakdown-h">
+      <h2 id="breakdown-h">Breakdown</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Tax</th><th scope="col" class="num">Per year</th><th scope="col" class="num">Share of income</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="limits" aria-labelledby="limits-h">
+      <h2 id="limits-h">Keep in mind</h2>
+      <ul>
+        <li>Federal and state income tax use the <strong>standard deduction</strong> and personal exemptions only:
+          no itemized deductions and no credits (except state exemption credits).</li>
+        <li>City income taxes use the <strong>principal city's rate</strong>; suburbs may differ.</li>
+        <li>Sales tax is an <strong>approximation</strong> where rates vary across the metro, weighted by population.</li>
+        <li>Renters show $0 property tax, though landlords' property taxes may be passed through in rent.</li>
+        <li>Tax rates are for <strong>tax year 2026</strong>; property data is from the 2025 American Community Survey.</li>
+      </ul>
+      <p><a href="methodology.html">All definitions, sources, and limitations →</a></p>
+    </section>
+
+    <p class="note-banner">Estimate for planning. Not tax advice.</p>
   </main>
+
+  <footer class="site-footer">
+    <p>Data: federal, state, and local tax agencies; U.S. Census Bureau (American Community Survey, population estimates,
+      metro delineations); U.S. Bureau of Labor Statistics (OEWS).</p>
+    <p>Code: <a href="https://github.com/rbbarclay/metro-tax-burden">github.com/rbbarclay/metro-tax-burden</a></p>
+  </footer>
 </body>
 </html>

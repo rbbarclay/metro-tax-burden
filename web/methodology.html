@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology · Metro Tax Burden</title>
+  <meta name="description" content="How Metro Tax Burden estimates state and local taxes: definitions, sources, and limitations.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="methodology.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <p class="back"><a href="index.html">← Back to the calculator</a></p>
+    <h1>Methodology</h1>
+    <p class="tagline">How the estimates are built, where the data comes from, and what they leave out.</p>
+  </header>
+
+  <main class="prose">
+    <p class="toc"><a href="#definitions">Definitions</a> · <a href="#components">Each tax</a> ·
+      <a href="#local-taxes">Local taxes included</a> · <a href="#limitations">Limitations</a> ·
+      <a href="#sources">Sources</a> · <a href="#privacy">Privacy</a></p>
+
+    <section id="definitions">
+      <h2>Definitions</h2>
+      <ul>
+        <li><strong>State and local taxes:</strong> state income tax, local income taxes, property tax, and sales tax.
+          This is the site's main figure.</li>
+        <li><strong>All taxes:</strong> state and local taxes plus federal income tax and Social Security and Medicare (FICA).</li>
+        <li><strong>Effective rate:</strong> total tax ÷ gross pay for the year.</li>
+        <li><strong>Hours of work:</strong> total tax ÷ 12 ÷ hourly wage: how many hours of work a month go to these taxes.</li>
+        <li><strong>Wage:</strong> what you enter (hourly, or annual ÷ 2,080 hours), or, if you leave it blank, the metro's
+          median hourly wage for all occupations (BLS Occupational Employment and Wage Statistics). Because of the
+          fallback, federal tax and FICA differ by metro unless you enter a wage.</li>
+        <li><strong>Partial totals:</strong> when a tax can't be calculated yet (for example, sales tax before you enter
+          taxable spending), totals add up what is available and say what they leave out.</li>
+      </ul>
+      <h3>Labels on each figure</h3>
+      <ul>
+        <li><span class="tier tier-observed">Observed</span> Published directly by the tax agency or survey for this place and period.</li>
+        <li><span class="tier tier-estimated">Estimated</span> Approximated from published figures: a population-weighted
+          average, an averaged rate, or a ratio of two medians.</li>
+        <li><span class="tier tier-scenario">Scenario</span> Calculated from your inputs and the stated assumptions. Every total is a scenario.</li>
+      </ul>
+    </section>
+
+    <section id="components">
+      <h2>Each tax</h2>
+      <h3>Federal income tax and FICA</h3>
+      <p>Tax year 2026 brackets and the standard deduction for your filing status. FICA is Social Security (up to the
+        wage base) plus Medicare, including the additional Medicare tax above its threshold. "Married filing jointly"
+        means a one-earner couple: the wage is one person's pay.</p>
+      <h3>State income tax</h3>
+      <p>Each state's 2026 brackets, standard deduction, and personal exemption for your filing status, from the state's
+        own forms, withholding guides, or statutes. Where a figure for 2026 wasn't published yet, the 2025 figure is used and
+        labeled. Oregon subtracts federal income tax, as its return does. A few states give the personal exemption as a
+        credit; it is applied as part of the exemption: <span id="credit-states">…</span>.</p>
+      <h3>Local income tax</h3>
+      <p>City, county, and statewide local income taxes on wages, from each jurisdiction's own publications. City taxes
+        use the principal city's rate for the whole state side of the metro: <em>principal city rate; suburbs may
+        differ</em>. County taxes are weighted by each county's share of the metro's population in that state. Where no
+        local income tax is included, the result says "none listed", not "none".</p>
+      <h3>Property tax</h3>
+      <p>Owners: home value × the metro's effective property tax rate, which is the median real estate taxes paid ÷ the
+        median home value for owner-occupied homes (Census American Community Survey, 2025 1-year estimates). Leave the
+        home value blank to use the metro's median. Where the Census reports median taxes paid only as "$10,000 or more",
+        the rate is a lower bound and totals say "at least": <span id="lower-bound">…</span>. Renters show $0.</p>
+      <h3>Sales tax</h3>
+      <p>Your taxable spending × the combined state and local sales tax rate for the state side of the metro. Where rates
+        differ across the metro, the rate is an average of county and city rates weighted by population (Census Vintage
+        2025 estimates), so it is labeled an approximation. There is no default spending amount, because what counts as
+        taxable differs by state.</p>
+    </section>
+
+    <section id="local-taxes">
+      <h2>Local taxes included</h2>
+      <p>By metro and state. Only the pilot metros are covered so far.</p>
+      <div id="local-list"><p>Loading…</p></div>
+    </section>
+
+    <section id="limitations">
+      <h2>Limitations</h2>
+      <ul>
+        <li><strong>Deductions and credits:</strong> income taxes use the standard deduction and personal exemptions only.
+          Itemized deductions, the SALT deduction, and tax credits (such as the earned income and child tax credits) are left
+          out, except state personal exemption credits.</li>
+        <li><strong>Renters:</strong> renters show no property tax, but landlords' property taxes may be passed through in rent.</li>
+        <li><strong>Different periods:</strong> tax rates are for tax year 2026; property taxes paid and home values are
+          from the 2025 American Community Survey; median wages are from May 2025.</li>
+        <li><strong>Sales tax approximation:</strong> a population-weighted average rate stands in for the rate where you
+          shop; local rates within a metro vary.</li>
+        <li><strong>Local tax coverage:</strong> city taxes use the principal city's rate; suburbs may have their own taxes
+          or none. School district income taxes and other local levies not listed above are left out.</li>
+        <li><strong>One earner, wages only:</strong> the wage is one person's pay; other income is not modeled.</li>
+        <li><strong>Coverage:</strong> only the pilot metros are available so far.</li>
+      </ul>
+    </section>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <ul id="source-list"><li>Loading…</li></ul>
+      <p>Every source, with its reuse terms, is listed in
+        <a href="https://github.com/rbbarclay/metro-tax-burden/blob/main/DATA.md">DATA.md</a>. Each figure's
+        "How is this calculated?" panel on the calculator names its source and date.</p>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy</h2>
+      <p>Everything you enter stays in your browser tab. It is never saved, sent anywhere, or put in the page address.
+        The page loads only its own data files.</p>
+    </section>
+
+    <p class="note-banner">Estimate for planning. Not tax advice.</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>Code: <a href="https://github.com/rbbarclay/metro-tax-burden">github.com/rbbarclay/metro-tax-burden</a></p>
+  </footer>
+</body>
+</html>
