@@ -56,12 +56,12 @@ Estimate the total state and local tax burden a household would pay in each U.S.
   - Places matched by name (MO by name via the DOR breakdown report, then code; Missouri's city codes aren't always Census FIPS). Unmatched places get the county rate and are listed; the build fails over 1% of a state side's population. Now: 9 unmatched, the largest Shoreacres TX (1,535).
   - Pilot rates: New York NY 8.785% / NJ 6.625%; Philadelphia PA 6.743% / NJ 6.625% / DE 0% / MD 6%; Columbus 7.653%; Detroit 6%; Baltimore 6%; Louisville KY 6% / IN 7%; Kansas City MO 8.427% / KS 9.256%; Portland OR 0% / WA 8.472%; Seattle 10.130%; Houston 7.835%.
   - `salesTax(spending, rate)` in `web/calc.js`: null until spending is entered (plan 13.6), else spending × rate, with `approximate` when the rate is `estimated`.
-- **M5 local income tax, pilot metros (2026-12-07), Wilmington pending:**
+- **M5 local income tax, pilot metros (done 2026-12-07):**
   - New table kind `local_income_tax` (`data/tax/2026/local-*.yml`, validated, snapshot-hashed and bundled by `taxtables.py`): `covers` (state; city by Census place FIPS, counties by FIPS, or the whole state), `base` (wages, or the state's taxable income), per filing status `brackets`, optional `exemption` (wages base), `flat_amount` and `flat_amount_income_floor`.
-  - 22 tables: NYC; Kansas City MO (1%); Louisville (2.2% of wages, 2025 Form OL-3); Philadelphia (3.7375%, the average of the two 2026 rates, `estimated`); Columbus; Detroit; 8 Maryland counties; 4 Indiana counties; Metro SHS, Multnomah PFA and the Portland Arts Tax; Oregon's statewide transit tax (0.1% of wages, a state tax kept here). Figures and sources in DATA.md.
+  - 23 tables: NYC; Wilmington (1.25%); Kansas City MO (1%); Louisville (2.2% of wages, 2025 Form OL-3); Philadelphia (3.7375%, the average of the two 2026 rates, `estimated`); Columbus; Detroit; 8 Maryland counties; 4 Indiana counties; Metro SHS, Multnomah PFA and the Portland Arts Tax; Oregon's statewide transit tax (0.1% of wages, a state tax kept here). Figures and sources in DATA.md.
   - `pipeline/local_tax.py` writes `web/data/local_tax.json`: per pilot metro and state side, the principal city (first title city in that state per OMB List 2: Wilmington for DE, Camden for NJ, none for Philadelphia's MD side), the applicable jurisdictions with weights (1 for statewide or principal-city taxes; county population share for county taxes) and status `listed` / `none_listed`.
   - `localTableTax` and `localIncomeTax(tables, side, wage, status, stateTaxable)` in `web/calc.js`; state-taxable-income bases take the state's `taxableIncome` (Oregon's needs federal tax, M6).
-  - **Pending (sites block automated fetches; need the user's downloads):** Wilmington wage tax. Also confirm Columbus City Schools has no school district income tax.
+  - Louisville, Kansas City MO and Wilmington came from documents the user downloaded (the sites block automated fetches). Still to confirm: Columbus City Schools has no school district income tax.
 - Check tables and rebuild the site bundle: `.venv/bin/python pipeline/taxtables.py --build` (add `--update-snapshot` after a deliberate table change)
 - Build property tax: `.venv/bin/python pipeline/property_tax.py` (downloads the ACS files on first run)
 - Build sales tax: `.venv/bin/python pipeline/sales_tax.py` (downloads the rate and population files on first run; needs List 1 from the metros build)
@@ -106,7 +106,7 @@ Full list in plan section 13. In short:
   - [x] Median-wage fallback (OEWS)
 - [x] M3: Property tax (ACS B25103 ÷ B25077), all 393 metros (New York and San Jose as lower bounds)
 - [x] M4: Sales tax, pilot metros
-- [ ] M5: Local income tax, pilot metros (22 tables in; Wilmington pending)
+- [x] M5: Local income tax, pilot metros
 - [ ] M6: Burden calculation
 - [ ] M7: Front end and methodology page
   - Label city taxes "principal city rate; suburbs may differ"; show "none listed" where no local tax applies.

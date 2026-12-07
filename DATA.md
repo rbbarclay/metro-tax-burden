@@ -105,12 +105,13 @@ Hand-entered tables, one per jurisdiction, each quoting its source in the YAML h
 | Indiana counties (Louisville's IN side) | State taxable income | Clark 2%, Floyd 1.89%, Harrison 1%, Washington 2% | DOR Departmental Notice #1 (R47 / 10-26), effective Oct. 1, 2026, unchanged since Jan. 1 |
 | Louisville Metro | Wages (W-2 box 5 or 18; no cap) | 2.2% for residents: 1.45% Louisville Metro and TARC + 0.75% school boards (2025 rates, `year: 2025`) | Form OL-3, Tax Year 2025 (downloaded by the user; louisvilleky.gov refuses automated fetches) |
 | Kansas City, MO | Wages | 1% (the April 7, 2026 renewal vote covers 2027 onward) | "Have You Paid Your KCMO Earnings Tax (E-Tax)?" page and earnings tax election flyer (REV 02/26), saved by the user; kcmo.gov refuses automated fetches |
+| Wilmington, DE | Wages | 1.25% | Earned Income Tax Regulations of the City of Wilmington, sections 201 and 205 (revised 5/25/2023), downloaded by the user; wilmingtonde.gov refuses automated fetches |
 | Metro SHS (Portland) | Oregon taxable income | 1% over $128,000 single / $205,000 joint (indexed from 2026) | portland.gov/revenue/personal-tax |
 | Multnomah PFA (Portland) | Oregon taxable income | 1.5% over $125,000 / $200,000, plus 1.5% over $250,000 / $400,000 | portland.gov/revenue/personal-tax |
 | Portland Arts Tax | Flat | $50 single / $100 joint at Oregon taxable income of at least $20,000 / $40,000 (Ordinance 192185) | portland.gov/revenue/arts-tax |
 | Oregon statewide transit tax | Wages | 0.1% | oregon.gov/dor Statewide Transit Tax page (ORS 320.550) |
 
-- **Not yet entered (site refuses automated fetches):** Wilmington wage tax (wilmingtonde.gov, 403). Until entered, those sides show "none listed". Also unconfirmed: whether Columbus City Schools levies a school district income tax (tax.ohio.gov).
+- **Unconfirmed:** whether Columbus City Schools levies a school district income tax (tax.ohio.gov).
 - **Principal cities:** Census List 2 (`https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list2_2023.xlsx`), downloaded 2026-12-07. U.S. government work.
 - **Weights:** Census Vintage 2025 county estimates (as for sales tax).
 

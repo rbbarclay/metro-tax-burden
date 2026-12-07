@@ -106,8 +106,19 @@
       "name": "Wilmington",
       "place": "77580"
      },
-     "status": "none_listed",
-     "jurisdictions": []
+     "status": "listed",
+     "jurisdictions": [
+      {
+       "jurisdiction": "local:DE:wilmington",
+       "name": "Wilmington earned income tax",
+       "level": "city",
+       "weight": {
+        "value": 1,
+        "tier": "estimated",
+        "method": "local_principal_city"
+       }
+      }
+     ]
     },
     "MD": {
      "principal_city": null,

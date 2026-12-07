@@ -351,3 +351,11 @@ test("localIncomeTax: Kansas City MO earnings tax 1%; none listed on the Kansas 
   near(localIncomeTax(bundle.tables, local["28140"].states.MO, 60000, "single").total, 600);
   assert.equal(localIncomeTax(bundle.tables, local["28140"].states.KS, 60000, "single").noneListed, true);
 });
+
+test("localIncomeTax: Philadelphia metro by state side: wage tax (PA), Wilmington 1.25% (DE), Cecil County (MD), none (NJ)", () => {
+  const sides = local["37980"].states;
+  near(localIncomeTax(bundle.tables, sides.PA, 60000, "single").total, 60000 * 0.037375);
+  near(localIncomeTax(bundle.tables, sides.DE, 60000, "single").total, 750);
+  near(localIncomeTax(bundle.tables, sides.MD, 60000, "single", 50000).total, 50000 * 0.0274);
+  assert.equal(localIncomeTax(bundle.tables, sides.NJ, 60000, "single").noneListed, true);
+});

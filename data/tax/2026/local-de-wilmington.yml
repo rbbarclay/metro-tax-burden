@@ -1,0 +1,27 @@
+# Wilmington, Delaware earned income tax (wage tax), 2026. Base: wages.
+# Source: Earned Income Tax Regulations of the City of Wilmington (Revised: 5/25/2023; downloaded by the user 2026-12-07,
+#   wilmingtonde.gov refuses automated fetches). Section 201: "An annual tax for general revenue purposes is imposed on
+#   residents of the City regardless of the place where their services are performed ... on salaries, wages, commissions,
+#   and other compensation earned on and after July 1, 1978, at the rate of one and one quarter percent (1.25%)."
+#   Section 205: "The entire compensation received by a resident employee for services rendered is subject to the tax."
+# Applies when the user picks Delaware in the Philadelphia metro (Wilmington is the DE side's principal city, decided 2026-12-07).
+kind: local_income_tax
+jurisdiction: local:DE:wilmington
+name: Wilmington earned income tax
+tax_year: 2026
+covers: {state: DE, level: city, place: "77580"}
+base: wages
+methods:
+  wilmington_eit:
+    description: Wilmington's 1.25% earned income tax on residents' compensation, wherever earned (Earned Income Tax Regulations, sections 201 and 205, revised 5/25/2023).
+    as_of: "2023-05-25"
+    inputs:
+      - source: City of Wilmington, Delaware
+        title: Earned Income Tax Regulations of the City of Wilmington (revised 5/25/2023)
+        url: https://www.wilmingtonde.gov/government/city-departments/finance
+        license: City publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
+filing_status:
+  single:
+    brackets: {value: [{over: 0, rate: 0.0125}], tier: observed, method: wilmington_eit}
+  married_joint:
+    brackets: {value: [{over: 0, rate: 0.0125}], tier: observed, method: wilmington_eit}

@@ -204,6 +204,60 @@
     "tax_year": 2026
    }
   },
+  "local:DE:wilmington": {
+   "local_income_tax": {
+    "base": "wages",
+    "covers": {
+     "level": "city",
+     "place": "77580",
+     "state": "DE"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "wilmington_eit",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.0125
+        }
+       ]
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "wilmington_eit",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.0125
+        }
+       ]
+      }
+     }
+    },
+    "jurisdiction": "local:DE:wilmington",
+    "kind": "local_income_tax",
+    "methods": {
+     "wilmington_eit": {
+      "as_of": "2023-05-25",
+      "description": "Wilmington's 1.25% earned income tax on residents' compensation, wherever earned (Earned Income Tax Regulations, sections 201 and 205, revised 5/25/2023).",
+      "inputs": [
+       {
+        "license": "City publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "City of Wilmington, Delaware",
+        "title": "Earned Income Tax Regulations of the City of Wilmington (revised 5/25/2023)",
+        "url": "https://www.wilmingtonde.gov/government/city-departments/finance"
+       }
+      ]
+     }
+    },
+    "name": "Wilmington earned income tax",
+    "tax_year": 2026
+   }
+  },
   "local:IN:clark-county": {
    "local_income_tax": {
     "base": "state_taxable_income",
