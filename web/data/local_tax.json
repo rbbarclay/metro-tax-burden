@@ -267,8 +267,19 @@
       "name": "Louisville/Jefferson County",
       "place": "48006"
      },
-     "status": "none_listed",
-     "jurisdictions": []
+     "status": "listed",
+     "jurisdictions": [
+      {
+       "jurisdiction": "local:KY:louisville",
+       "name": "Louisville Metro occupational license tax",
+       "level": "city",
+       "weight": {
+        "value": 1,
+        "tier": "estimated",
+        "method": "local_principal_city"
+       }
+      }
+     ]
     },
     "IN": {
      "principal_city": null,

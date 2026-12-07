@@ -428,6 +428,62 @@
     "tax_year": 2026
    }
   },
+  "local:KY:louisville": {
+   "local_income_tax": {
+    "base": "wages",
+    "covers": {
+     "level": "city",
+     "place": "48006",
+     "state": "KY"
+    },
+    "filing_status": {
+     "married_joint": {
+      "brackets": {
+       "method": "louisville_olt_2025",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.022
+        }
+       ],
+       "year": 2025
+      }
+     },
+     "single": {
+      "brackets": {
+       "method": "louisville_olt_2025",
+       "tier": "observed",
+       "value": [
+        {
+         "over": 0,
+         "rate": 0.022
+        }
+       ],
+       "year": 2025
+      }
+     }
+    },
+    "jurisdiction": "local:KY:louisville",
+    "kind": "local_income_tax",
+    "methods": {
+     "louisville_olt_2025": {
+      "as_of": "2025",
+      "description": "Louisville Metro occupational license tax for residents, 1.45% (Louisville Metro and TARC) plus 0.75% (school boards) of wages, from the 2025 Form OL-3.",
+      "inputs": [
+       {
+        "license": "Local government publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)",
+        "source": "Louisville Metro Revenue Commission",
+        "title": "Form OL-3, Occupational License Tax Return, Tax Year 2025",
+        "url": "https://louisvilleky.gov/government/revenue-commission"
+       }
+      ]
+     }
+    },
+    "name": "Louisville Metro occupational license tax",
+    "tax_year": 2026
+   }
+  },
   "local:MD:anne-arundel-county": {
    "local_income_tax": {
     "base": "state_taxable_income",

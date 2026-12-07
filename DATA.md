@@ -103,12 +103,13 @@ Hand-entered tables, one per jurisdiction, each quoting its source in the YAML h
 | Detroit | Wages less $600 per person | 2.4% | detroitmi.gov Income Tax Information ("2013 and subsequent years ... unless otherwise notified"); **recheck** against the 2026 return |
 | Maryland counties (Baltimore metro; Cecil for Philadelphia's MD side) | MD taxable income | Baltimore City, Baltimore Co., Howard, Queen Anne's 3.20%; Harford 3.06%; Carroll 3.03%; Cecil 2.74%; Anne Arundel 2.70% / 2.94% / 3.20% (single over $50,000 / $400,000; joint $75,000 / $480,000) | DLS "Local Income Tax Rates in Maryland", CY 2026 column (dls.maryland.gov); Anne Arundel from the Comptroller's 2026 Employer Withholding Guide p. 9 (labeled taxable year 2025; no 2026 change in the Comptroller's alert) |
 | Indiana counties (Louisville's IN side) | State taxable income | Clark 2%, Floyd 1.89%, Harrison 1%, Washington 2% | DOR Departmental Notice #1 (R47 / 10-26), effective Oct. 1, 2026, unchanged since Jan. 1 |
+| Louisville Metro | Wages (W-2 box 5 or 18; no cap) | 2.2% for residents: 1.45% Louisville Metro and TARC + 0.75% school boards (2025 rates, `year: 2025`) | Form OL-3, Tax Year 2025 (downloaded by the user; louisvilleky.gov refuses automated fetches) |
 | Metro SHS (Portland) | Oregon taxable income | 1% over $128,000 single / $205,000 joint (indexed from 2026) | portland.gov/revenue/personal-tax |
 | Multnomah PFA (Portland) | Oregon taxable income | 1.5% over $125,000 / $200,000, plus 1.5% over $250,000 / $400,000 | portland.gov/revenue/personal-tax |
 | Portland Arts Tax | Flat | $50 single / $100 joint at Oregon taxable income of at least $20,000 / $40,000 (Ordinance 192185) | portland.gov/revenue/arts-tax |
 | Oregon statewide transit tax | Wages | 0.1% | oregon.gov/dor Statewide Transit Tax page (ORS 320.550) |
 
-- **Not yet entered (sites refuse automated fetches):** Louisville Metro occupational license tax (louisvilleky.gov, 403), Kansas City MO earnings tax (kcmo.gov, 403), Wilmington wage tax (wilmingtonde.gov, 403). Until entered, those sides show "none listed". Also unconfirmed: whether Columbus City Schools levies a school district income tax (tax.ohio.gov).
+- **Not yet entered (sites refuse automated fetches):** Kansas City MO earnings tax (kcmo.gov, 403), Wilmington wage tax (wilmingtonde.gov, 403). Until entered, those sides show "none listed". Also unconfirmed: whether Columbus City Schools levies a school district income tax (tax.ohio.gov).
 - **Principal cities:** Census List 2 (`https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list2_2023.xlsx`), downloaded 2026-12-07. U.S. government work.
 - **Weights:** Census Vintage 2025 county estimates (as for sales tax).
 

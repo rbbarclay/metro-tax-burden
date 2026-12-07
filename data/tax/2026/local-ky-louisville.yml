@@ -1,0 +1,29 @@
+# Louisville Metro occupational license tax, resident rate. Base: wages ("the greater of box 5 or box 18 from your form
+#   W-2", i.e. Medicare or local wages: no cap, 401(k) deferrals included).
+# Source: Louisville Metro Revenue Commission, Form OL-3, Occupational License Tax Return, Tax Year 2025 (downloaded by the
+#   user 2026-12-07; louisvilleky.gov refuses automated fetches): "COLUMN A: Tax Rate = (.0145) Louisville Metro & Mass
+#   Transit COLUMN B: Tax rate = (.0075) School Board"; "Non-Resident Individuals Do Not Complete Column B". Resident total
+#   2.2% (Louisville Metro 1.25% + TARC 0.20% + school boards 0.75%). The 2026 return isn't out; the 2025 rates are used
+#   (plan 13.12).
+# Wages are apportioned by days worked in Louisville Metro (line 1(d)); the full rate assumes the person works there too,
+#   like the other principal-city taxes (plan 13.8).
+kind: local_income_tax
+jurisdiction: local:KY:louisville
+name: Louisville Metro occupational license tax
+tax_year: 2026
+covers: {state: KY, level: city, place: "48006"}
+base: wages
+methods:
+  louisville_olt_2025:
+    description: Louisville Metro occupational license tax for residents, 1.45% (Louisville Metro and TARC) plus 0.75% (school boards) of wages, from the 2025 Form OL-3.
+    as_of: "2025"
+    inputs:
+      - source: Louisville Metro Revenue Commission
+        title: Form OL-3, Occupational License Tax Return, Tax Year 2025
+        url: https://louisvilleky.gov/government/revenue-commission
+        license: Local government publication; tax figures are facts of law, not copyrightable (owner decision 2026-12-01)
+filing_status:
+  single:
+    brackets: {value: [{over: 0, rate: 0.022}], year: 2025, tier: observed, method: louisville_olt_2025}
+  married_joint:
+    brackets: {value: [{over: 0, rate: 0.022}], year: 2025, tier: observed, method: louisville_olt_2025}

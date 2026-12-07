@@ -340,3 +340,9 @@ test("localIncomeTax: weighted county taxes (Baltimore), principal city (Columbu
   const houston = localIncomeTax(bundle.tables, local["26420"].states.TX, 60000, "single");
   assert.deepEqual(houston, { total: 0, items: [], noneListed: true });
 });
+
+test("localIncomeTax: Louisville's occupational license tax, 2.2% of wages for residents (OL-3)", () => {
+  const result = localIncomeTax(bundle.tables, local["31140"].states.KY, 60000, "single");
+  near(result.total, 60000 * 0.022);
+  assert.equal(result.items[0].jurisdiction, "local:KY:louisville");
+});
